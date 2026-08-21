@@ -1239,7 +1239,11 @@ INCLUDE "gfx/title/title_bg_silver.pal"
 ENDC
 
 GSTitleOBPals:
+IF DEF(_GOLD)
 INCLUDE "gfx/title/title_fg.pal"
+ELIF DEF(_SILVER)
+INCLUDE "gfx/title/title_fg_silver.pal"
+ENDC
 
 PokegearPals:
 INCLUDE "gfx/pokegear/pokegear.pal"

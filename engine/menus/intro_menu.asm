@@ -915,7 +915,7 @@ RunTitleScreen:
 	ret
 
 ScrollTitleScreenClouds:
-IF DEF(_GOLD)
+IF DEF(_GOLD) || DEF(_SILVER)
 	ldh a, [hVBlankCounter]
 	and $7
 	ret nz
@@ -955,11 +955,7 @@ TitleScreenTimer:
 
 ; Start a timer
 	ld hl, wTitleScreenTimer
-IF DEF(_GOLD)
 	ld de, 84 * 60 + 16
-ELIF DEF(_SILVER)
-	ld de, 73 * 60 + 36
-ENDC
 	ld [hl], e
 	inc hl
 	ld [hl], d
@@ -1067,21 +1063,31 @@ ResetClock:
 	jp Init
 
 UpdateTitleTrailSprite:
-	; Only update every 4 seconds, when the low 2 bits of [wTitleScreenTimer] are 0.
+	; Only update every 4 frames, when the low 2 bits of [wTitleScreenTimer] are 0.
 	ld a, [wTitleScreenTimer]
 	and %00000011
 	ret nz
+IF DEF(_SILVER)
+; Spawn a little less often than Gold
+	ld a, [wTitleScreenTimer]
+	and %00001000
+	ret nz
+ENDC
 IF DEF(_GOLD)
 	ld bc, wSpriteAnim10
 	ld hl, SPRITEANIMSTRUCT_FRAME
 	add hl, bc
-	ld l, [hl]
+	ld a, [hl]
+ELIF DEF(_SILVER)
+	call GetSilverTitleTrailPhase
+ENDC
+	ld l, a
 	ld h, 0
 	add hl, hl
 	add hl, hl
 	ld de, .TitleTrailCoords
 	add hl, de
-	; Every 8 seconds (i.e. every other update), get the second coords; else, get the first coords
+	; Every 8 frames (i.e. every other update), get the second coords; else, get the first coords
 	ld a, [wTitleScreenTimer]
 	and %00000100
 	srl a
@@ -1095,14 +1101,11 @@ IF DEF(_GOLD)
 	ret z
 	ld e, a
 	ld d, [hl]
-ELIF DEF(_SILVER)
-	depixel 15, 11, 4, 0
-ENDC
 	ld a, SPRITE_ANIM_OBJ_GS_TITLE_TRAIL
 	call InitSpriteAnimStruct
 	ret
 
-IF DEF(_GOLD)
+IF DEF(_GOLD) || DEF(_SILVER)
 .TitleTrailCoords:
 MACRO trail_coords
 	rept _NARG / 2
@@ -1121,6 +1124,45 @@ ENDM
 	trail_coords 11, 17, 11, 15
 	trail_coords  0,  0, 11, 15
 	trail_coords  0,  0, 11, 11
+ENDC
+
+IF DEF(_SILVER)
+; Ho-Oh wing phase (58 frames) for trail coords — mascot stays on one OAM frame
+GetSilverTitleTrailPhase:
+	ldh a, [hVBlankCounter]
+.mod58
+	cp 58
+	jr c, .have_mod
+	sub 58
+	jr .mod58
+.have_mod
+	cp 10
+	jr c, .phase0
+	cp 19
+	jr c, .phase1
+	cp 29
+	jr c, .phase2
+	cp 39
+	jr c, .phase3
+	cp 48
+	jr c, .phase4
+	ld a, 5
+	ret
+.phase0
+	xor a
+	ret
+.phase1
+	ld a, 1
+	ret
+.phase2
+	ld a, 2
+	ret
+.phase3
+	ld a, 3
+	ret
+.phase4
+	ld a, 4
+	ret
 ENDC
 
 Copyright:

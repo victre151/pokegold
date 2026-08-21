@@ -34,16 +34,16 @@ TitleScreen:
 	ld a, BANK(TitleScreenGFX2)
 	call FarDecompress
 
-; Decompress Ho-Oh/Lugia sprite
+; Decompress Ho-Oh/Celebi sprite
 	ld hl, TitleScreenGFX4
 	ld de, vTiles0
 	ld a, BANK(TitleScreenGFX4)
 	call FarDecompress
 
-; Ho-Oh/Lugia title trail.
+; Ho-Oh/Celebi title trail.
 ; This should only copy 4 tiles; there are 4 extra whitespace tiles in Gold
 ; before Ho-Oh gfx, but Silver reads the first 64 bytes of the compressed
-; Lugia gfx and writes them to VRAM (but never displays them on screen).
+; Celebi gfx and writes them to VRAM (but never displays them on screen).
 	ld hl, TitleScreenGFX3
 	ld de, vTiles1 tile $78
 	ld bc, 8 tiles
@@ -155,7 +155,7 @@ FillTitleScreenPals:
 	ld a, 1
 	call DrawTitleGraphic
 	hlbgcoord 5, 6, vBGMap2
-	lb bc, 1, 10
+	lb bc, 2, 11
 	ld a, 3
 	call DrawTitleGraphic
 	hlbgcoord 0, 12, vBGMap2

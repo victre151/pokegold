@@ -51,9 +51,9 @@ INCBIN "gfx/title/hooh_gold.2bpp.lz"
 
 ELIF DEF(_SILVER)
 TitleScreenGFX3::
-INCBIN "gfx/title/title_trail_silver.2bpp"
+INCBIN "gfx/title/title_trail_gold.2bpp"
 TitleScreenGFX4::
-INCBIN "gfx/title/lugia_silver.2bpp.lz"
+INCBIN "gfx/title/celebi_silver.2bpp.lz"
 ENDC
 
 

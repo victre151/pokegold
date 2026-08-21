@@ -724,7 +724,7 @@ AnimSeq_GSTitleTrail:
 	dw .zero
 	dw .one
 
-IF DEF(_GOLD)
+IF DEF(_GOLD) || DEF(_SILVER)
 .zero
 	call AnimSeqs_IncAnonJumptableIndex
 
@@ -752,7 +752,11 @@ IF DEF(_GOLD)
 
 	ld hl, SPRITEANIMSTRUCT_VAR2
 	add hl, bc
+IF DEF(_SILVER)
+	add 3
+ELSE
 	add 4
+ENDC
 
 	ld hl, SPRITEANIMSTRUCT_XCOORD
 	add hl, bc
@@ -772,43 +776,16 @@ IF DEF(_GOLD)
 	ld hl, SPRITEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, [hl]
+IF DEF(_SILVER)
+	add 2
+ELSE
 	add 3
+ENDC
 	ld [hl], a
 	call AnimSeqs_Sine
 
 	ld hl, SPRITEANIMSTRUCT_YOFFSET
 	add hl, bc
-	ld [hl], a
-	ret
-
-ELIF DEF(_SILVER)
-.zero
-	ld a, [wIntroSceneTimer]
-	and $30
-	swap a
-	add 3
-	ld d, a
-	ld hl, SPRITEANIMSTRUCT_VAR1
-	add hl, bc
-	ld a, [wIntroSceneTimer]
-	and $30
-	swap a
-	add 7
-	add [hl]
-	ld [hl], a
-	call AnimSeqs_Sine
-
-	ld hl, SPRITEANIMSTRUCT_YOFFSET
-	add hl, bc
-	ld [hl], a
-
-.one
-	ld hl, SPRITEANIMSTRUCT_XCOORD
-	add hl, bc
-	ld a, [hl]
-	cp $a4
-	jr nc, .delete
-	add 4
 	ld [hl], a
 	ret
 ENDC
@@ -821,15 +798,9 @@ AnimSeq_GSIntroHoOhLugia:
 	ld hl, SPRITEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, [hl]
-IF DEF(_GOLD)
 	inc a
 	ld [hl], a
 	ld d, 2
-ELIF DEF(_SILVER)
-	dec a
-	ld [hl], a
-	ld d, 8
-ENDC
 	call AnimSeqs_Sine
 
 	ld hl, SPRITEANIMSTRUCT_YOFFSET

@@ -54,7 +54,7 @@ gfx/title/logo_bottom_gold.2bpp.lz: LZFLAGS += --skip-initial-byte --prefer-alte
 gfx/title/logo_bottom_silver.2bpp.lz: LZFLAGS += --skip-initial-byte --prefer-alternate --align 1
 gfx/title/logo_top_gold.2bpp.lz: LZFLAGS += --skip-initial-byte --prefer-alternate --align 1
 gfx/title/logo_top_silver.2bpp.lz: LZFLAGS += --skip-initial-byte --prefer-alternate --align 1
-gfx/title/lugia_silver.2bpp.lz: LZFLAGS += --align 4
+gfx/title/celebi_silver.2bpp.lz: LZFLAGS += --align 3
 
 gfx/unown_puzzle/%.lz: LZFLAGS += --align 4
 gfx/unown_puzzle/start_cancel.2bpp.lz: LZFLAGS += --prefer-alternate --align 1

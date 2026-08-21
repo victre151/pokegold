@@ -304,7 +304,7 @@ gfx/mystery_gift/question_mark.1bpp: tools/gfx += --remove-whitespace
 gfx/title/logo_bottom_gold.2bpp: tools/gfx += --trim-whitespace
 gfx/title/logo_bottom_silver.2bpp: tools/gfx += --trim-whitespace
 gfx/title/hooh_gold.2bpp: tools/gfx += --interleave --png=$<
-gfx/title/lugia_silver.2bpp: tools/gfx += --interleave --png=$<
+gfx/title/celebi_silver.2bpp: tools/gfx += --interleave --png=$<
 
 gfx/trade/ball.2bpp: tools/gfx += --remove-whitespace
 gfx/trade/game_boy.2bpp: tools/gfx += --remove-duplicates --preserve=0x23,0x27
