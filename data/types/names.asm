@@ -4,13 +4,15 @@ TypeNames:
 	dw Normal
 	dw Fighting
 	dw Flying
-	dw Poison
 	dw Ground
 	dw Rock
 	dw Bird
 	dw Bug
-	dw Ghost
+	dw Dragon
+	dw Ice
+	dw Grass
 	dw Steel
+	dw Dark
 	assert_table_length UNUSED_TYPES
 	dw Normal
 	dw Normal
@@ -25,12 +27,10 @@ TypeNames:
 	assert_table_length UNUSED_TYPES_END
 	dw Fire
 	dw Water
-	dw Grass
 	dw Electric
 	dw Psychic
-	dw Ice
-	dw Dragon
-	dw Dark
+	dw Ghost
+	dw Poison
 	assert_table_length TYPES_END
 
 Normal:    db "NORMAL@"
