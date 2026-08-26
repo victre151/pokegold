@@ -1,6 +1,6 @@
 	db TENTACOOL ; 072
 
-	db  40,  40,  35,  70,  50, 100
+	db  40,  45,  35,  65,  80,  60 ; 325BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, POISON ; type

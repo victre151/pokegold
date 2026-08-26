@@ -1,6 +1,6 @@
 	db SPEAROW ; 021
 
-	db  40,  60,  30,  70,  31,  31
+	db  50,  70,  40,  75,  45,  30 ; 310BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FLYING, FLYING ; type

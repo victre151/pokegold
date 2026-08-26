@@ -1,6 +1,6 @@
 	db WEEPINBELL ; 070
 
-	db  65,  90,  50,  55,  85,  45
+	db  65,  90,  50,  55,  80,  40 ; 380BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GRASS, GRASS ; type

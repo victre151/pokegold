@@ -1,6 +1,6 @@
 	db SUNFLORA ; 192
 
-	db  75,  75,  55,  30, 105,  85
+	db 110,  75,  85,  30,  80,  95 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GRASS, FIRE ; type

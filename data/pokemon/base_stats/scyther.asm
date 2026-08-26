@@ -1,6 +1,6 @@
 	db SCYTHER ; 123
 
-	db  70, 110,  80, 105,  55,  80
+	db  45,  85,  65,  75,  25,  50 ; 345BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db BUG, BUG ; type

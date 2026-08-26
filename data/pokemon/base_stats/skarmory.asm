@@ -1,6 +1,6 @@
 	db SKARMORY ; 227
 
-	db  65,  80, 140,  70,  40,  70
+	db  70,  75, 105,  85,  40,  90 ; 465BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db STEEL, FLYING ; type

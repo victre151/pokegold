@@ -1,6 +1,6 @@
 	db URSARING ; 217
 
-	db  90, 130,  75,  55,  75,  75
+	db  85, 115,  90,  55,  40,  95 ; 480BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db NORMAL, NORMAL ; type

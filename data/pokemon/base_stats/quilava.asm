@@ -1,6 +1,6 @@
 	db QUILAVA ; 156
 
-	db  58,  64,  58,  80,  80,  65
+	db  75,  70,  50,  40,  85,  65 ; 385BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIRE, DARK ; type

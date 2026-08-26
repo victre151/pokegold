@@ -1,6 +1,6 @@
 	db MAROWAK ; 105
 
-	db  60,  80, 110,  45,  50,  80
+	db  85,  95, 100,  40,  80,  75 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GROUND, GHOST ; type

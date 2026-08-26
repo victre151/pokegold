@@ -1,6 +1,6 @@
 	db ABRA ; 063
 
-	db  25,  20,  15,  90, 105,  55
+	db  50,  25,  35,  80,  55,  30 ; 275BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db PSYCHIC_TYPE, PSYCHIC_TYPE ; type

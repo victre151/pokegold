@@ -1,6 +1,6 @@
 	db DIGLETT ; 050
 
-	db  10,  55,  25,  95,  35,  45
+	db  25,  75,  30,  95,  45,  40 ; 310BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GROUND, GROUND ; type

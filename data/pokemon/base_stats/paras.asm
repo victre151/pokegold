@@ -1,6 +1,6 @@
 	db PARAS ; 046
 
-	db  35,  70,  55,  25,  45,  55
+	db  55,  70,  65,  20,  60,  40 ; 310BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db BUG, GRASS ; type

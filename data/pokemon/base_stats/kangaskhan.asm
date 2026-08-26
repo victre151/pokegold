@@ -1,6 +1,6 @@
 	db KANGASKHAN ; 115
 
-	db 105,  95,  80,  90,  40,  80
+	db 105,  95,  80,  90,  35,  75 ; 480BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GROUND, FIGHTING ; type

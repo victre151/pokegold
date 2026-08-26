@@ -1,6 +1,6 @@
 	db REMORAID ; 223
 
-	db  35,  65,  35,  65,  65,  35
+	db  55,  65,  50,  30,  70,  40 ; 310BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, WATER ; type

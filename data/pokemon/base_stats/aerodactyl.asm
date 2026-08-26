@@ -1,6 +1,6 @@
 	db AERODACTYL ; 142
 
-	db  80, 105,  65, 130,  60,  75
+	db  85, 105,  70, 115,  60,  45 ; 480BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ROCK, DRAGON ; type

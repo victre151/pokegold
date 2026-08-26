@@ -1,6 +1,6 @@
 	db BEEDRILL ; 015
 
-	db  65,  80,  40,  75,  45,  80
+	db  55,  90,  80, 100,  85,  70 ; 480BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db BUG, POISON ; type

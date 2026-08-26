@@ -1,6 +1,6 @@
 	db RAPIDASH ; 078
 
-	db  65, 100,  70, 105,  80,  80
+	db  65,  80,  75, 115,  90,  70 ; 495BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIRE, FIRE ; type

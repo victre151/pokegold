@@ -1,6 +1,6 @@
 	db DRAGONITE ; 149
 
-	db  91, 134,  95,  80, 100, 100
+	db  85, 125,  95,  80, 105,  90 ; 580BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db DRAGON, FLYING ; type

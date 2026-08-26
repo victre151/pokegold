@@ -1,6 +1,6 @@
 	db CYNDAQUIL ; 155
 
-	db  39,  52,  43,  65,  60,  50
+	db  55,  45,  35,  20,  75,  40 ; 270BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIRE, FIRE ; type

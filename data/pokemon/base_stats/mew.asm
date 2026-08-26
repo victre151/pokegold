@@ -1,6 +1,6 @@
 	db MEW ; 151
 
-	db 100, 100, 100, 100, 100, 100
+	db 115, 115, 115, 115, 110, 110 ; 680BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GHOST, NORMAL ; type

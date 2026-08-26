@@ -1,6 +1,6 @@
 	db HOPPIP ; 187
 
-	db  35,  35,  40,  50,  35,  55
+	db  35,  40,  60,  70,  20,  50 ; 275BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GRASS, FLYING ; type

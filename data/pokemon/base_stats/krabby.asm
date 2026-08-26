@@ -1,6 +1,6 @@
 	db KRABBY ; 098
 
-	db  30, 105,  90,  50,  25,  25
+	db  45,  40,  90,  50,  60,  55 ; 340BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db BUG, WATER ; type

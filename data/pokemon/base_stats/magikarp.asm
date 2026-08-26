@@ -1,6 +1,6 @@
 	db MAGIKARP ; 129
 
-	db  20,  10,  55,  80,  15,  20
+		db  55,  70,  40,  45,  65,  35 ; 310BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, WATER ; type

@@ -1,6 +1,6 @@
 	db MAGBY ; 240
 
-	db  45,  75,  37,  83,  70,  55
+	db  65,  55,  60,  30,  50,  40 ; 300BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIRE, FIRE ; type

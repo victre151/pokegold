@@ -1,6 +1,6 @@
 	db CROCONAW ; 159
 
-	db  65,  80,  80,  58,  59,  63
+	db  55,  95,  65,  45,  75,  50 ; 385BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, FIGHTING ; type

@@ -1,6 +1,6 @@
 	db HYPNO ; 097
 
-	db  85,  73,  70,  67,  73, 115
+	db  85,  80,  70,  60, 115,  65 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db PSYCHIC_TYPE, GHOST ; type

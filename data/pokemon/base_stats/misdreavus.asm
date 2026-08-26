@@ -1,6 +1,6 @@
 	db MISDREAVUS ; 200
 
-	db  60,  60,  60,  85,  85,  85
+	db  60,  45,  65,  80,  90,  95 ; 435BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GHOST, GHOST ; type

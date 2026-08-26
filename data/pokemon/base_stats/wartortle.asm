@@ -1,6 +1,6 @@
 	db WARTORTLE ; 008
 
-	db  59,  63,  80,  58,  65,  80
+	db  75,  55,  80,  50,  65,  60 ; 385BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, GROUND ; type

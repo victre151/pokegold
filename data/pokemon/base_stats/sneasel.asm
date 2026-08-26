@@ -1,6 +1,6 @@
 	db SNEASEL ; 215
 
-	db  55,  95,  55, 115,  35,  75
+	db  60,  95,  55, 115,  35,  70 ; 430BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db DARK, ICE ; type

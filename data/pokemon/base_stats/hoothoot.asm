@@ -1,6 +1,6 @@
 	db HOOTHOOT ; 163
 
-	db  60,  30,  30,  50,  36,  56
+	db  65,  50,  30,  40,  55,  70 ; 310BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FLYING, FLYING ; type

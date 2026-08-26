@@ -1,6 +1,6 @@
 	db GASTLY ; 092
 
-	db  30,  35,  30,  80, 100,  35
+	db  65,  25,  55,  45,  85,  20 ; 295BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GHOST, GHOST ; type

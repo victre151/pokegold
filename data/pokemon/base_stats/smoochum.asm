@@ -1,6 +1,6 @@
 	db SMOOCHUM ; 238
 
-	db  45,  30,  15,  65,  85,  65
+	db  45,  50,  30,  70,  65,  40 ; 300BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db PSYCHIC_TYPE, PSYCHIC_TYPE ; type

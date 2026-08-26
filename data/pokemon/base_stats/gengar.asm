@@ -1,6 +1,6 @@
 	db GENGAR ; 094
 
-	db  60,  65,  60, 110, 130,  75
+	db  95,  55,  85,  75, 115,  70 ; 495BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GHOST, GHOST ; type

@@ -1,6 +1,6 @@
 	db VENOMOTH ; 049
 
-	db  70,  65,  60,  90,  90,  75
+	db  70,  75,  60, 100,  95,  65 ; 465BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db POISON, PSYCHIC_TYPE ; type

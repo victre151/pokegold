@@ -1,6 +1,6 @@
 	db ENTEI ; 244
 
-	db 115, 115,  85, 100,  90,  75
+	db 130, 100,  80,  95, 110, 105 ; 620BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIRE, GROUND ; type

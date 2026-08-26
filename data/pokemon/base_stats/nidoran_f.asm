@@ -1,6 +1,6 @@
 	db NIDORAN_F ; 029
 
-	db  55,  47,  52,  41,  40,  40
+	db  65,  45,  70,  30,  25,  40 ; 275
 	;   hp  atk  def  spd  sat  sdf
 
 	db POISON, POISON ; type

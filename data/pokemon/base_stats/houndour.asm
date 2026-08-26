@@ -1,6 +1,6 @@
 	db HOUNDOUR ; 228
 
-	db  45,  60,  30,  65,  80,  50
+	db  60,  65,  25,  70,  80,  30 ; 330BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIRE, FIRE ; type

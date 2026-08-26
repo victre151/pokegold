@@ -1,6 +1,6 @@
 	db LUGIA ; 249
 
-	db 106,  90, 130, 110,  90, 154
+	db 110,  85, 130, 105,  95, 155 ; 680BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, DARK ; type

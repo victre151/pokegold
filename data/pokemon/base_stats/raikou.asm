@@ -1,6 +1,6 @@
 	db RAIKOU ; 243
 
-	db  90,  85,  75, 115, 115, 100
+	db  90, 115,  85, 130, 105,  95 ; 620BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ELECTRIC, DARK ; type

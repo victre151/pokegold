@@ -1,6 +1,6 @@
 	db PHANPY ; 231
 
-	db  90,  60,  60,  40,  40,  40
+	db  55,  70,  80,  45,  30,  50 ; 330
 	;   hp  atk  def  spd  sat  sdf
 
 	db GROUND, GROUND ; type

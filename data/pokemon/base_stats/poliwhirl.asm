@@ -1,6 +1,6 @@
 	db POLIWHIRL ; 061
 
-	db  65,  65,  65,  90,  50,  50
+	db  70,  75,  85,  50,  55,  35 ; 370BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, WATER ; type

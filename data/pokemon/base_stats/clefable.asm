@@ -1,6 +1,6 @@
 	db CLEFABLE ; 036
 
-	db  95,  70,  73,  60,  85,  90
+	db  85,  90,  80,  70, 100,  75 ; 500BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db PSYCHIC_TYPE, PSYCHIC_TYPE ; type

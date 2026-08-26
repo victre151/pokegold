@@ -1,6 +1,6 @@
 	db MAGNETON ; 082
 
-	db  50,  60,  95,  70, 120,  70
+	db  55,  90, 115,  35, 100,  65 ; 460BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ELECTRIC, STEEL ; type

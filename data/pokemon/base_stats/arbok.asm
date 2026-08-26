@@ -1,6 +1,6 @@
 	db ARBOK ; 024
 
-	db  60,  85,  69,  80,  65,  79
+	db  60,  80,  75,  95, 100,  65 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db POISON, DRAGON ; type

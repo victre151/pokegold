@@ -1,6 +1,6 @@
 	db IVYSAUR ; 002
 
-	db  60,  62,  63,  60,  80,  80
+	db  80,  60,  55,  45,  75,  70 ; 385BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GRASS, POISON ; type

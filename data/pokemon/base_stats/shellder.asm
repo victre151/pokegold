@@ -1,6 +1,6 @@
 	db SHELLDER ; 090
 
-	db  30,  65, 100,  40,  45,  25
+	db  20,  55,  90,  40,  60,  45 ; 310BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, BUG ; type

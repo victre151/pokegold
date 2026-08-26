@@ -1,6 +1,6 @@
 	db MANKEY ; 056
 
-	db  40,  80,  35,  70,  35,  45
+	db  40,  70,  35,  65,  55,  45 ; 310BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIGHTING, FIGHTING ; type

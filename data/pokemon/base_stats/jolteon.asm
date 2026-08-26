@@ -1,6 +1,6 @@
 	db JOLTEON ; 135
 
-	db  65,  65,  60, 130, 110,  95
+	db  65,  95,  80, 115,  85,  75 ; 515BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ELECTRIC, ELECTRIC ; type

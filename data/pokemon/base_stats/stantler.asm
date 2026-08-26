@@ -1,6 +1,6 @@
 	db STANTLER ; 234
 
-	db  73,  95,  62,  85,  85,  65
+	db  70,  50,  75,  90,  95,  85 ; 465BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GHOST, GHOST ; type

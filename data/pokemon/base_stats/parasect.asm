@@ -1,6 +1,6 @@
 	db PARASECT ; 047
 
-	db  60,  95,  80,  30,  60,  80
+	db  75, 110,  95,  40,  85,  70 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GRASS, GHOST ; type

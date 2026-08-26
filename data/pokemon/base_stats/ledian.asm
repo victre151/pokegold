@@ -1,6 +1,6 @@
 	db LEDIAN ; 166
 
-	db  55,  35,  50,  85,  55, 110
+	db  60,  85,  50,  95,  75, 110 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db PSYCHIC_TYPE, FIGHTING ; type

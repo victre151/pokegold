@@ -1,6 +1,6 @@
 	db BLISSEY ; 242
 
-	db 255,  10,  10,  55,  75, 135
+	db 115,  75, 105,  40,  80,  65 ; 480BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db NORMAL, NORMAL ; type

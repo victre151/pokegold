@@ -1,6 +1,6 @@
 	db NOCTOWL ; 164
 
-	db 100,  50,  50,  70,  76,  96
+	db  90,  80,  45,  75,  85, 100 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FLYING, GHOST ; type

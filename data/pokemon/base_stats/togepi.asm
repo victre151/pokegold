@@ -1,9 +1,9 @@
 	db TOGEPI ; 175
 
-	db  35,  20,  65,  20,  40,  65
+	db  45,  40,  55,  35,  65,  70 ; 310BST
 	;   hp  atk  def  spd  sat  sdf
 
-	db NORMAL, NORMAL ; type
+	db PSYCHIC_TYPE, PSYCHIC_TYPE
 	db 190 ; catch rate
 	db 74 ; base exp
 	db NO_ITEM, NO_ITEM ; items

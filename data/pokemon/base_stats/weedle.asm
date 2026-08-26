@@ -1,6 +1,6 @@
 	db WEEDLE ; 013
 
-	db  40,  35,  30,  50,  20,  20
+	db  40,  55,  20,  45,  35,  25 ; 220BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db BUG, POISON ; type

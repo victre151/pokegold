@@ -1,6 +1,6 @@
 	db MACHAMP ; 068
 
-	db  90, 130,  80,  55,  65,  85
+	db 100, 110,  90,  55,  70,  85 ; 510
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIGHTING, FIGHTING ; type

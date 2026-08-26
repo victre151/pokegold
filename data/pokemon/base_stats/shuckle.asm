@@ -1,6 +1,6 @@
 	db SHUCKLE ; 213
 
-	db  20,  10, 230,  05,  10, 230
+	db 105,  70, 115,  25,  35, 110 ; 460BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db BUG, ROCK ; type

@@ -1,6 +1,6 @@
 	db SEAKING ; 119
 
-	db  80,  92,  65,  68,  65,  80
+	db 100,  75,  85,  70,  80,  65 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, NORMAL ; type

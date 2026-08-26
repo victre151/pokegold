@@ -1,6 +1,6 @@
 	db TANGELA ; 114
 
-	db  65,  55, 115,  60, 100,  40
+	db  65, 100, 115,  60,  30,  55 ; 425BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GRASS, ROCK ; type

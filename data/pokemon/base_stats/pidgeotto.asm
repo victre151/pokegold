@@ -1,6 +1,6 @@
 	db PIDGEOTTO ; 017
 
-	db  63,  60,  55,  71,  50,  50
+	db  80,  55,  70,  45,  50,  65 ; 365BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db NORMAL, FLYING ; type

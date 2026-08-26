@@ -1,6 +1,6 @@
 	db QUAGSIRE ; 195
 
-	db  95,  85,  85,  35,  65,  65
+	db 110,  80,  90,  35,  75,  85 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, GROUND ; type

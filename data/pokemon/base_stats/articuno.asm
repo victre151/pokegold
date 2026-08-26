@@ -1,6 +1,6 @@
 	db ARTICUNO ; 144
 
-	db  90,  85, 100,  85,  95, 125
+	db 105, 130, 110,  80, 100,  95 ; 620BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ICE, FLYING ; type

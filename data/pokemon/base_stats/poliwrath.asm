@@ -1,6 +1,6 @@
 	db POLIWRATH ; 062
 
-	db  90,  85,  95,  70,  70,  90
+	db  95,  90, 100,  60,  80,  85 ; 510BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, FIGHTING ; type

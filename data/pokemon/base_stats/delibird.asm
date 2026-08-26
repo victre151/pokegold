@@ -1,6 +1,6 @@
 	db DELIBIRD ; 225
 
-	db  45,  55,  45,  75,  65,  45
+	db  65,  90,  50, 105,  35,  85 ; 430BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ICE, FLYING ; type

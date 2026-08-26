@@ -1,6 +1,6 @@
 	db AIPOM ; 190
 
-	db  55,  70,  55,  85,  40,  55
+	db  65,  85,  75,  90,  45,  70 ; 430BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db NORMAL, FIGHTING ; type

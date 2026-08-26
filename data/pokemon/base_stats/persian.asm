@@ -1,6 +1,6 @@
 	db PERSIAN ; 053
 
-	db  65,  70,  60, 115,  65,  65
+	db  75,  90,  65, 115,  60,  70 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db NORMAL, GROUND ; type

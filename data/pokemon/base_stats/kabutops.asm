@@ -1,6 +1,6 @@
 	db KABUTOPS ; 141
 
-	db  60, 115, 105,  80,  65,  70
+	db  50, 115,  85, 105,  45,  95 ; 495BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ROCK, BUG ; type

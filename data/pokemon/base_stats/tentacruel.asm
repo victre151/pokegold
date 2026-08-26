@@ -1,6 +1,6 @@
 	db TENTACRUEL ; 073
 
-	db  80,  70,  65, 100,  80, 120
+	db  70,  85,  65, 100, 105,  80 ; 505BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, POISON ; type

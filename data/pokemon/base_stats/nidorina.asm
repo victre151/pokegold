@@ -1,6 +1,6 @@
 	db NIDORINA ; 030
 
-	db  70,  62,  67,  56,  55,  55
+	db  80,  55,  85,  60,  40,  50 ; 370BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db POISON, GROUND ; type

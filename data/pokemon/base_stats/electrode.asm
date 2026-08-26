@@ -1,6 +1,6 @@
 	db ELECTRODE ; 101
 
-	db  60,  50,  70, 140,  80,  80
+	db  50,  85,  65, 115,  90,  70 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ELECTRIC, STEEL ; type

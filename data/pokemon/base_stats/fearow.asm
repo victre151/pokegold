@@ -1,6 +1,6 @@
 	db FEAROW ; 022
 
-	db  65,  90,  65, 100,  61,  61
+	db  80,  95,  60, 100,  65,  75 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FLYING, FLYING ; type

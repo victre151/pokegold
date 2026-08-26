@@ -1,6 +1,6 @@
 	db VOLTORB ; 100
 
-	db  40,  30,  50, 100,  55,  55
+	db  25,  65,  35,  95,  55,  40 ; 315BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ELECTRIC, STEEL ; type

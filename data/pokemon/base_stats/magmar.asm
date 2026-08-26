@@ -1,6 +1,6 @@
 	db MAGMAR ; 126
 
-	db  65,  95,  57,  93, 100,  85
+	db 100,  80,  70,  40,  85,  90 ; 465BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIRE, POISON ; type

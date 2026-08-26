@@ -1,6 +1,6 @@
 	db DRATINI ; 147
 
-	db  41,  64,  45,  50,  50,  50
+	db  45,  65,  35,  55,  60,  40 ; 300BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db DRAGON, DRAGON ; type

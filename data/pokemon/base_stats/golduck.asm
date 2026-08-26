@@ -1,6 +1,6 @@
 	db GOLDUCK ; 055
 
-	db  80,  82,  78,  85,  95,  80
+	db  75,  95,  70, 100,  85,  60 ; 485BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ICE, PSYCHIC_TYPE ; type

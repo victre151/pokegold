@@ -1,6 +1,6 @@
 	db MACHOKE ; 067
 
-	db  80, 100,  70,  45,  50,  60
+	db  80, 100,  70,  45,  40,  55 ; 390BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIGHTING, FIGHTING ; type

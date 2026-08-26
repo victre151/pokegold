@@ -1,6 +1,6 @@
 	db HORSEA ; 116
 
-	db  30,  40,  70,  60,  70,  25
+	db  40,  65,  55,  50,  60,  20 ; 290BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, WATER ; type

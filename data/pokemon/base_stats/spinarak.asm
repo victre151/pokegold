@@ -1,6 +1,6 @@
 	db SPINARAK ; 167
 
-	db  40,  60,  40,  30,  40,  40
+	db  65,  80,  35,  60,  30,  40 ; 310BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db BUG, BUG ; type

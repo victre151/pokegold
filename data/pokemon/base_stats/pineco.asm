@@ -1,6 +1,6 @@
 	db PINECO ; 204
 
-	db  50,  65,  90,  15,  35,  35
+	db  50,  60,  90,  15,  25,  70 ; 310BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db BUG, GRASS ; type

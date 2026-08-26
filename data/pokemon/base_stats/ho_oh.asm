@@ -1,6 +1,6 @@
 	db HO_OH ; 250
 
-	db 106, 130,  90,  90, 110, 154
+	db 115, 105,  90,  85, 155, 130 ; 680BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIRE, PSYCHIC_TYPE ; type

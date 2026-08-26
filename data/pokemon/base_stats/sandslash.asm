@@ -1,6 +1,6 @@
 	db SANDSLASH ; 028
 
-	db  75, 100, 110,  65,  45,  55
+	db  60,  85, 110,  65,  80,  70 ; 470BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GROUND, GROUND ; type

@@ -1,6 +1,6 @@
 	db NIDOQUEEN ; 031
 
-	db  90,  82,  87,  76,  75,  85
+	db  90,  70, 110,  80,  65,  85 ; 500BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db POISON, GROUND ; type

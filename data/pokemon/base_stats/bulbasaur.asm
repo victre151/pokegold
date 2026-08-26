@@ -1,6 +1,6 @@
 	db BULBASAUR ; 001
 
-	db  45,  49,  49,  45,  65,  65
+	db  60,  50,  35,  30,  55,  40 ; 270BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GRASS, GRASS ; type

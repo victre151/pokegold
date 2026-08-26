@@ -1,6 +1,6 @@
 	db MEWTWO ; 150
 
-	db 106, 110,  90, 130, 154,  90
+	db 105, 120,  85, 140, 130, 100 ; 680BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db PSYCHIC_TYPE, FIGHTING ; type

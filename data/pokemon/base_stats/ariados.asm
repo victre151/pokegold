@@ -1,6 +1,6 @@
 	db ARIADOS ; 168
 
-	db  70,  90,  70,  40,  60,  60
+	db  90, 105,  65,  80,  60,  75 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db BUG, DARK ; type

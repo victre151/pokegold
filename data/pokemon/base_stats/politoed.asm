@@ -1,6 +1,6 @@
 	db POLITOED ; 186
 
-	db  90,  75,  75,  70,  90, 100
+	db 100,  80,  95,  60,  85,  90 ; 510BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, PSYCHIC_TYPE ; type

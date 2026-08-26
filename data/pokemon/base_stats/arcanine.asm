@@ -1,6 +1,6 @@
 	db ARCANINE ; 059
 
-	db  90, 110,  80,  95, 100,  80
+	db 105, 115,  90,  45,  85,  75 ; 515BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIRE, DRAGON ; type

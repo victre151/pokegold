@@ -1,6 +1,6 @@
 	db HOUNDOOM ; 229
 
-	db  75,  90,  50,  95, 110,  80
+	db  80,  85,  70,  90, 100,  75 ; 500BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db DARK, FIRE ; type

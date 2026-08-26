@@ -1,6 +1,6 @@
 	db LANTURN ; 171
 
-	db 125,  58,  58,  67,  76,  76
+	db 110,  55,  60,  75,  90,  85 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, ELECTRIC ; type

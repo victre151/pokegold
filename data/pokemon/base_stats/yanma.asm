@@ -1,6 +1,6 @@
 	db YANMA ; 193
 
-	db  65,  65,  45,  95,  75,  45
+	db  70,  90,  75,  95,  20,  80 ; 430BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db BUG, DRAGON ; type

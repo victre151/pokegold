@@ -1,6 +1,6 @@
 	db GYARADOS ; 130
 
-	db  95, 125,  79,  81,  60, 100
+	db  85, 115,  70,  80, 100,  65 ; 515BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, DRAGON ; type

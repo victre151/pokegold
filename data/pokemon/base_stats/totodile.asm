@@ -1,6 +1,6 @@
 	db TOTODILE ; 158
 
-	db  50,  65,  64,  43,  44,  48
+	db  35,  75,  45,  25,  60,  30 ; 270BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, WATER ; type

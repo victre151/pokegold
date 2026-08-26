@@ -1,6 +1,6 @@
 	db CHARMELEON ; 005
 
-	db  58,  64,  58,  80,  80,  65
+	db  50,  75,  55,  80,  65,  60 ; 385BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIRE, DRAGON ; type

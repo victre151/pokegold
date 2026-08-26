@@ -1,6 +1,7 @@
 	db SLOWBRO ; 080
 
-	db  95,  75, 110,  30, 100,  80
+	db  95,  80, 100,  45,  85,  70 ; 475BST
+
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, BUG ; type

@@ -1,6 +1,6 @@
 	db PIDGEOT ; 018
 
-	db  83,  80,  75,  91,  70,  70
+	db 100,  85,  95,  60,  70,  90 ; 500BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db NORMAL, FLYING ; type

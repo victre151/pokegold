@@ -1,6 +1,6 @@
 	db METAPOD ; 011
 
-	db  50,  20,  55,  30,  25,  25
+	db  70,  35,  65,  30,  40,  45 ; 285BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db BUG, BUG ; type

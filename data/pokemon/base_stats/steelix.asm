@@ -1,6 +1,6 @@
 	db STEELIX ; 208
 
-	db  75,  85, 200,  30,  55,  65
+	db  90,  95, 115,  80,  50,  85 ; 515BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db STEEL, DRAGON ; type

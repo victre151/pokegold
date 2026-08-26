@@ -1,6 +1,6 @@
 	db ONIX ; 095
 
-	db  35,  45, 160,  70,  30,  45
+	db  65,  75,  90,  60,  25,  35 ; 350BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ROCK, DRAGON ; type

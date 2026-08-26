@@ -1,6 +1,6 @@
 	db GIRAFARIG ; 203
 
-	db  70,  80,  65,  85,  90,  65
+	db  75,  95,  70,  85,  50,  80 ; 455BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db DRAGON, DARK ; type

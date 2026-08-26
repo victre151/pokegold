@@ -1,6 +1,6 @@
 	db PORYGON ; 137
 
-	db  65,  60,  70,  40,  85,  75
+	db  60,  55,  45,  35,  65,  40 ; 300BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db NORMAL, ELECTRIC ; type

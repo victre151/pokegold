@@ -1,6 +1,6 @@
 	db MR__MIME ; 122
 
-	db  40,  45,  65,  90, 100, 120
+	db  60,  50,  75, 100,  90,  55 ; 430BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db PSYCHIC_TYPE, DARK ; type

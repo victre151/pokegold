@@ -1,6 +1,6 @@
 	db CELEBI ; 251
 
-	db 100, 100, 100, 100, 100, 100
+	db 100, 115, 105, 110, 130, 120 ; 680BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GHOST, GRASS ; type

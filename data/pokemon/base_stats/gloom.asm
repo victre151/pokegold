@@ -1,6 +1,6 @@
 	db GLOOM ; 044
 
-	db  60,  65,  70,  40,  85,  75
+	db  70,  65,  80,  40,  60,  50 ; 365BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GRASS, GRASS ; type

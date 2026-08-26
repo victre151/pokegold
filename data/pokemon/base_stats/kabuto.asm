@@ -1,6 +1,6 @@
 	db KABUTO ; 140
 
-	db  30,  80,  90,  55,  55,  45
+	db  35,  85,  60,  75,  30,  65 ; 350BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ROCK, BUG ; type

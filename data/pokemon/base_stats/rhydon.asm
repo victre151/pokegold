@@ -1,6 +1,6 @@
 	db RHYDON ; 112
 
-	db 105, 130, 120,  40,  45,  45
+	db 115, 105,  90,  45,  65,  85 ; 505BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ROCK, ROCK ; type

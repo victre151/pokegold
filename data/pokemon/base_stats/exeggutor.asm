@@ -1,6 +1,6 @@
 	db EXEGGUTOR ; 103
 
-	db  95,  95,  85,  55, 125,  65
+	db 100, 115,  90,  60,  85,  65 ; 515BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GRASS, GRASS ; type

@@ -1,6 +1,6 @@
 	db SUDOWOODO ; 185
 
-	db  70, 100, 115,  30,  30,  65
+	db  70, 100, 115,  30,  25,  90 ; 430BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ROCK, FIGHTING ; type

@@ -1,6 +1,6 @@
 	db BLASTOISE ; 009
 
-	db  79,  83, 100,  78,  85, 105
+	db  95,  75, 110,  65,  85,  90 ; 520BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, GROUND ; type

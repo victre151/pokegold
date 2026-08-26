@@ -1,6 +1,6 @@
 	db SNORLAX ; 143
 
-	db 160, 110,  65,  30,  65, 110
+	db 115, 105, 100,  35,  65,  60 ; 480BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db NORMAL, NORMAL ; type

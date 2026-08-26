@@ -1,6 +1,6 @@
 	db GRIMER ; 088
 
-	db  80,  80,  50,  25,  40,  50
+	db  80,  60,  50,  25,  70,  40 ; 325BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db POISON, POISON ; type

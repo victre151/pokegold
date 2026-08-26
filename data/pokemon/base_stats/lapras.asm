@@ -1,6 +1,6 @@
 	db LAPRAS ; 131
 
-	db 130,  85,  80,  60,  85,  95
+	db 115,  75,  90,  60,  85,  55 ; 480BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, ICE ; type

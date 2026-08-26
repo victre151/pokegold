@@ -1,6 +1,6 @@
 	db SUICUNE ; 245
 
-	db 100,  75, 115,  85,  90, 115
+	db 105,  95, 130,  80, 100, 110 ; 620BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, STEEL ; type

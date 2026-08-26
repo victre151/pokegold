@@ -1,6 +1,6 @@
 	db PRIMEAPE ; 057
 
-	db  65, 105,  60,  95,  60,  70
+	db  55, 105,  65,  90,  85,  75 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIGHTING, GHOST ; type

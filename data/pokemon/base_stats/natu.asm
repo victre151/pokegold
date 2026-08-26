@@ -1,6 +1,6 @@
 	db NATU ; 177
 
-	db  40,  50,  45,  70,  70,  45
+	db  40,  55,  50,  70,  60,  45 ; 320BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FLYING, FLYING ; type

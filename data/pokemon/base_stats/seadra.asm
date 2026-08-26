@@ -1,9 +1,9 @@
 	db SEADRA ; 117
 
-	db  55,  65,  95,  85,  95,  45
+	db  55,  80,  70,  65,  75,  45 ; 390BST
 	;   hp  atk  def  spd  sat  sdf
 
-	db WATER, DRAGON ; type
+	db WATER, ICE ; type
 	db 75 ; catch rate
 	db 155 ; base exp
 	db NO_ITEM, DRAGON_SCALE ; items

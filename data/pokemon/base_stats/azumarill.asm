@@ -1,6 +1,6 @@
 	db AZUMARILL ; 184
 
-	db 100,  50,  80,  50,  50,  80
+	db  90,  95,  75,  50, 105,  80 ; 495BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, NORMAL ; type

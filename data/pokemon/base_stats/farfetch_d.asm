@@ -1,6 +1,6 @@
 	db FARFETCH_D ; 083
 
-	db  52,  65,  55,  60,  58,  62
+	db  75,  90,  80,  85,  30,  70 ; 430BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FLYING, FIGHTING ; type

@@ -1,6 +1,6 @@
 	db GOLDEEN ; 118
 
-	db  45,  67,  60,  63,  35,  50
+	db  70,  50,  65,  40,  55,  45 ; 325BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, NORMAL ; type

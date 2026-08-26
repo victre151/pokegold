@@ -1,6 +1,6 @@
 	db TYRANITAR ; 248
 
-	db 100, 134, 110,  61,  95, 100
+	db  90, 125, 105,  80,  85,  95 ; 580BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ROCK, DARK ; type

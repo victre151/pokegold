@@ -1,6 +1,6 @@
 	db VENUSAUR ; 003
 
-	db  80,  82,  83,  80, 100, 100
+	db 110,  90,  80,  60,  95,  85 ; 520BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GRASS, POISON ; type

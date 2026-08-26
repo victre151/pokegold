@@ -1,6 +1,6 @@
 	db TYPHLOSION ; 157
 
-	db  78,  84,  78, 100, 109,  85
+	db  95,  90,  80,  60, 110,  85 ; 520BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIRE, DARK ; type

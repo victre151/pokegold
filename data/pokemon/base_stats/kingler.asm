@@ -1,6 +1,6 @@
 	db KINGLER ; 099
 
-	db  55, 130, 115,  75,  50,  50
+	db  75,  90, 115,  60,  70,  80 ; 490BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db BUG, WATER ; type

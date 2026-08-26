@@ -1,6 +1,6 @@
 	db DUNSPARCE ; 206
 
-	db 100,  70,  70,  45,  65,  65
+	db 100,  95,  85,  45,  40,  65 ; 430BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GROUND, DRAGON ; type

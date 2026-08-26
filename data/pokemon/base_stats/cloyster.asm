@@ -1,6 +1,6 @@
 	db CLOYSTER ; 091
 
-	db  50,  95, 180,  70,  85,  45
+	db  65, 100, 115,  75,  90,  70 ; 515BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db BUG, ICE ; type

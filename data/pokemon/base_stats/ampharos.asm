@@ -1,6 +1,6 @@
 	db AMPHAROS ; 181
 
-	db  90,  75,  75,  55, 115,  90
+	db  90,  95,  75,  60, 100,  80 ; 500BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ELECTRIC, DRAGON ; type

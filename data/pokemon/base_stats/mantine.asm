@@ -1,6 +1,6 @@
 	db MANTINE ; 226
 
-	db  65,  40,  70,  70,  80, 140
+	db  80,  75,  70,  65,  85,  90 ; 465BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, FLYING ; type

@@ -1,6 +1,6 @@
 	db SNUBBULL ; 209
 
-	db  60,  80,  50,  30,  40,  40
+	db  70,  80,  55,  25,  30,  50 ; 310BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db NORMAL, FIGHTING ; type

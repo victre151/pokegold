@@ -1,6 +1,6 @@
 	db JUMPLUFF ; 189
 
-	db  75,  55,  70, 110,  55,  85
+	db  70,  75, 100, 110,  50,  90 ; 495BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GRASS, FLYING ; type

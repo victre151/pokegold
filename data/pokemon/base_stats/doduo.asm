@@ -1,6 +1,6 @@
 	db DODUO ; 084
 
-	db  35,  85,  45,  75,  35,  35
+	db  40,  85,  45,  75,  20,  50 ; 315BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GROUND, FLYING ; type

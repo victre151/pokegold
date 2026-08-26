@@ -1,6 +1,6 @@
 	db FERALIGATR ; 160
 
-	db  85, 105, 100,  78,  79,  83
+	db  80, 110,  90,  70,  95,  75 ; 520BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, FIGHTING ; type

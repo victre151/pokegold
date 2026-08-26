@@ -1,6 +1,6 @@
 	db CORSOLA ; 222
 
-	db  55,  55,  85,  35,  65,  85
+	db  85,  40, 110,  25,  80,  90 ; 430BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, ROCK ; type

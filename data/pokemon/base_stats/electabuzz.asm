@@ -1,6 +1,6 @@
 	db ELECTABUZZ ; 125
 
-	db  65,  83,  57, 105,  95,  85
+	db  75,  90,  55,  85,  95,  65 ; 465BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ELECTRIC, FIGHTING ; type

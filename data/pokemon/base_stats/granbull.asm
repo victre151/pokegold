@@ -1,6 +1,6 @@
 	db GRANBULL ; 210
 
-	db  90, 120,  75,  45,  60,  60
+	db  95, 115,  90,  40,  50,  85 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db DARK, FIGHTING ; type

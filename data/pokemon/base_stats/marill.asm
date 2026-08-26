@@ -1,6 +1,6 @@
 	db MARILL ; 183
 
-	db  70,  20,  50,  40,  20,  50
+	db  60,  25,  65,  20,  85,  55 ; 310BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, WATER ; type

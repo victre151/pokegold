@@ -1,6 +1,6 @@
 	db PIDGEY ; 016
 
-	db  40,  45,  40,  56,  35,  35
+	db  60,  40,  50,  35,  20,  45 ; 250BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db NORMAL, FLYING ; type

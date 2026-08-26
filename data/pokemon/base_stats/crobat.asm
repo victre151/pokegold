@@ -1,6 +1,6 @@
 	db CROBAT ; 169
 
-	db  85,  90,  80, 130,  70,  80
+	db  85,  90,  80, 105,  70,  65 ; 495BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db POISON, FLYING ; type

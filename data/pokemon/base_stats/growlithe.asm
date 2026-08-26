@@ -1,6 +1,6 @@
 	db GROWLITHE ; 058
 
-	db  55,  70,  45,  60,  70,  50
+	db  70,  80,  50,  35,  60,  45 ; 340BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIRE, FIRE ; type

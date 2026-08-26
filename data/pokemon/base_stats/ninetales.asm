@@ -1,6 +1,6 @@
 	db NINETALES ; 038
 
-	db  73,  76,  75, 100,  81, 100
+	db  70,  55,  80, 115,  95,  75 ; 490BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIRE, GHOST ; type

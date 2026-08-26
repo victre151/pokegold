@@ -1,6 +1,6 @@
 	db SLOWKING ; 199
 
-	db  95,  75,  80,  30, 100, 110
+	db  85,  60,  90,  50,  80, 110 ; 475BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, PSYCHIC_TYPE ; type

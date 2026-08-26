@@ -1,6 +1,6 @@
 	db VENONAT ; 048
 
-	db  60,  55,  50,  45,  40,  55
+	db  50,  55,  35,  65,  60,  40 ; 305BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db POISON, PSYCHIC_TYPE ; type

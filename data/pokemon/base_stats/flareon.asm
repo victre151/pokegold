@@ -1,6 +1,6 @@
 	db FLAREON ; 136
 
-	db  65, 130,  60,  65,  95, 110
+	db  80,  90,  70,  65, 115,  95 ; 515BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIRE, FIRE ; type

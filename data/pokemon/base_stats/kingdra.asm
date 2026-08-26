@@ -1,6 +1,6 @@
 	db KINGDRA ; 230
 
-	db  75,  95,  95,  85,  95,  95
+	db  60,  95,  85,  80, 100,  75 ; 495BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ICE, DRAGON ; type

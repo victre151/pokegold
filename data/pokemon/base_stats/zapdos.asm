@@ -1,6 +1,6 @@
 	db ZAPDOS ; 145
 
-	db  90,  90,  85, 100, 125,  90
+	db  95, 105, 100, 130, 110,  80 ; 620BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ELECTRIC, FLYING ; type

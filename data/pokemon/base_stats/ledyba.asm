@@ -1,6 +1,6 @@
 	db LEDYBA ; 165
 
-	db  40,  20,  30,  55,  40,  80
+	db  35,  55,  30,  65,  50,  75 ; 310BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db BUG, PSYCHIC_TYPE ; type

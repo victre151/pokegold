@@ -1,6 +1,6 @@
 	db VAPOREON ; 134
 
-	db 130,  65,  60,  65, 110,  95
+	db 115,  80,  90,  70,  95,  65 ; 515BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, WATER ; type

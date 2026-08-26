@@ -1,6 +1,6 @@
 	db SQUIRTLE ; 007
 
-	db  44,  48,  65,  43,  50,  64
+	db  50,  35,  60,  30,  55,  40 ; 270BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db WATER, WATER ; type

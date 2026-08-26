@@ -1,6 +1,6 @@
 	db VULPIX ; 037
 
-	db  38,  41,  40,  65,  50,  65
+	db  45,  30,  55,  90,  85,  35 ; 340BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db FIRE, FIRE ; type

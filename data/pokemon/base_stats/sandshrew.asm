@@ -1,6 +1,6 @@
 	db SANDSHREW ; 027
 
-	db  50,  75,  85,  40,  20,  30
+	db  45,  60,  85,  35,  40,  55 ; 320BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GROUND, GROUND ; type

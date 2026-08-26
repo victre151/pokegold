@@ -1,6 +1,6 @@
 	db SUNKERN ; 191
 
-	db  30,  30,  30,  30,  30,  30
+	db  85,  30,  65,  20,  40,  70 ; 310BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db GRASS, GRASS ; type

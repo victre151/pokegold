@@ -1,6 +1,6 @@
 	db JYNX ; 124
 
-	db  65,  50,  35,  95, 115,  95
+	db  70,  80,  50, 105,  95,  65 ; 465BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ICE, PSYCHIC_TYPE ; type

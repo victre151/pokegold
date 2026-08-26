@@ -1,6 +1,6 @@
 	db DRAGONAIR ; 148
 
-	db  61,  84,  65,  70,  70,  70
+	db  65,  90,  50,  70,  85,  60 ; 420BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db DRAGON, DRAGON ; type

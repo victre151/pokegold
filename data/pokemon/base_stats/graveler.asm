@@ -1,6 +1,6 @@
 	db GRAVELER ; 075
 
-	db  55,  95, 115,  35,  45,  45
+	db  50,  80, 100,  35,  55,  60 ; 380BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db ROCK, GROUND ; type
