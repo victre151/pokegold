@@ -1,6 +1,6 @@
 	db UNOWN ; 201
 
-	db  80,  45,  70,  90,  95,  50 ; 430BST
+	db  80,  30,  70,  90,  95,  65 ; 430BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db PSYCHIC_TYPE, PSYCHIC_TYPE ; type

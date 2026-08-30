@@ -100,7 +100,6 @@ ZubatEggMoves:
 	db PURSUIT
 	db FAINT_ATTACK
 	db GUST
-	db WHIRLWIND
 	db -1 ; end
 
 OddishEggMoves:
@@ -423,7 +422,6 @@ KabutoEggMoves:
 	db -1 ; end
 
 AerodactylEggMoves:
-	db WHIRLWIND
 	db PURSUIT
 	db FORESIGHT
 	db STEEL_WING
@@ -479,7 +477,6 @@ HoothootEggMoves:
 	db SUPERSONIC
 	db FAINT_ATTACK
 	db WING_ATTACK
-	db WHIRLWIND
 	db -1 ; end
 
 LedybaEggMoves:
@@ -562,7 +559,6 @@ MarillEggMoves:
 	db -1 ; end
 
 SudowoodoEggMoves:
-	db SELFDESTRUCT
 	db -1 ; end
 
 HoppipEggMoves:
@@ -587,7 +583,6 @@ AipomEggMoves:
 	db -1 ; end
 
 YanmaEggMoves:
-	db WHIRLWIND
 	db REVERSAL
 	db LEECH_LIFE
 	db -1 ; end
@@ -599,7 +594,6 @@ WooperEggMoves:
 	db -1 ; end
 
 MurkrowEggMoves:
-	db WHIRLWIND
 	db DRILL_PECK
 	db QUICK_ATTACK
 	db MIRROR_MOVE
@@ -731,7 +725,6 @@ MantineEggMoves:
 SkarmoryEggMoves:
 	db DRILL_PECK
 	db PURSUIT
-	db WHIRLWIND
 	db -1 ; end
 
 HoundourEggMoves:

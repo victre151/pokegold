@@ -399,16 +399,24 @@ PlacePartyMonEvoStoneCompatibility:
 	call FarCopyBytes
 	ld hl, wStringBuffer1
 .loop2
-; BUG: EVOLVE_STAT can break Stone compatibility reporting (see docs/bugs_and_glitches.md)
 	ld a, [hli]
 	and a
 	jr z, .nope
-	inc hl
-	inc hl
 	cp EVOLVE_ITEM
-	jr nz, .loop2
-	dec hl
-	dec hl
+	jr z, .check_item
+	cp EVOLVE_STAT
+	jr z, .skip_extra
+	cp EVOLVE_GENDER
+	jr z, .skip_extra
+	inc hl
+	inc hl
+	jr .loop2
+.skip_extra
+	inc hl
+	inc hl
+	inc hl
+	jr .loop2
+.check_item
 	ld a, [wCurItem]
 	cp [hl]
 	inc hl

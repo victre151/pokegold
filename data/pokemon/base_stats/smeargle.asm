@@ -1,6 +1,6 @@
 	db SMEARGLE ; 235
 
-	db  90,  30,  80, 100,  60,  70 ; 430BST
+	db  80,  90,  75, 100,  40,  45 ; 430BST
 	;   hp  atk  def  spd  sat  sdf
 
 	db NORMAL, NORMAL ; type

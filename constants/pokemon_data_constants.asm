@@ -142,6 +142,7 @@ DEF NUM_HOF_TEAMS EQU 30
 	const EVOLVE_TRADE
 	const EVOLVE_HAPPINESS
 	const EVOLVE_STAT
+	const EVOLVE_GENDER
 
 ; EVOLVE_HAPPINESS triggers
 	const_def 1
@@ -154,6 +155,13 @@ DEF NUM_HOF_TEAMS EQU 30
 	const ATK_GT_DEF
 	const ATK_LT_DEF
 	const ATK_EQ_DEF
+	const ATK_GT_SAT
+	const ATK_LT_SAT
+	const ATK_EQ_SAT
+
+; EVOLVE_GENDER (matches GetGender's A: 0 = female, 1 = male)
+DEF EVO_FEMALE EQU 0
+DEF EVO_MALE   EQU 1
 
 ; wild data
 

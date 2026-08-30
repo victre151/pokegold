@@ -66,7 +66,7 @@ EvolveAfterBattle_MasterLoop:
 	ld b, a
 
 	cp EVOLVE_TRADE
-	jr z, .trade
+	jp z, .trade
 
 	ld a, [wLinkMode]
 	and a
@@ -87,6 +87,9 @@ EvolveAfterBattle_MasterLoop:
 	cp EVOLVE_HAPPINESS
 	jr z, .happiness
 
+	cp EVOLVE_GENDER
+	jp z, .gender
+
 ; EVOLVE_STAT
 	ld a, [wTempMonLevel]
 	cp [hl]
@@ -96,20 +99,63 @@ EvolveAfterBattle_MasterLoop:
 	jp z, .dont_evolve_1
 
 	push hl
+	inc hl ; trigger
+	ld a, [hl]
+	cp ATK_GT_SAT
+	jr nc, .atk_sat
+
 	ld de, wTempMonAttack
 	ld hl, wTempMonDefense
 	ld c, 2
 	call CompareBytes
 	ld a, ATK_EQ_DEF
-	jr z, .got_tyrogue_evo
+	jr z, .got_stat_evo
 	ld a, ATK_LT_DEF
-	jr c, .got_tyrogue_evo
+	jr c, .got_stat_evo
 	ld a, ATK_GT_DEF
-.got_tyrogue_evo
+	jr .got_stat_evo
+
+.atk_sat
+	ld de, wTempMonAttack
+	ld hl, wTempMonSpclAtk
+	ld c, 2
+	call CompareBytes
+	ld a, ATK_EQ_SAT
+	jr z, .got_stat_evo
+	ld a, ATK_LT_SAT
+	jr c, .got_stat_evo
+	ld a, ATK_GT_SAT
+.got_stat_evo
 	pop hl
 
 	inc hl
 	cp [hl]
+	jp nz, .dont_evolve_2
+
+	inc hl
+	jp .proceed
+
+.gender
+	ld a, [wTempMonLevel]
+	cp [hl]
+	jp c, .dont_evolve_1
+
+	call IsMonHoldingEverstone
+	jp z, .dont_evolve_1
+
+	push hl
+	ld a, [wEvolutionOldSpecies]
+	ld [wCurPartySpecies], a
+	xor a
+	ld [wMonType], a
+	callfar GetGender
+	ld b, a
+	pop hl
+	jp c, .dont_evolve_1 ; genderless
+
+	inc hl
+	ld a, [hl]
+	cp b
 	jp nz, .dont_evolve_2
 
 	inc hl
@@ -623,11 +669,14 @@ GetPreEvolution:
 	ld a, [hli]
 	and a
 	jr z, .no_evolve ; If we jump, this Pokemon does not evolve into wCurPartySpecies.
-	cp EVOLVE_STAT ; This evolution type has the extra parameter of stat comparison.
-	jr nz, .not_tyrogue
+	cp EVOLVE_STAT ; extra trigger byte
+	jr z, .extra_param
+	cp EVOLVE_GENDER ; extra gender byte
+	jr nz, .not_extra
+.extra_param
 	inc hl
 
-.not_tyrogue
+.not_extra
 	inc hl
 	ld a, [wCurPartySpecies]
 	cp [hl]

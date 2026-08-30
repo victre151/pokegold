@@ -21,8 +21,6 @@ TypeNames:
 	dw Normal
 	dw Normal
 	dw Normal
-	dw Normal
-	dw Normal
 	dw CurseType
 	assert_table_length UNUSED_TYPES_END
 	dw Fire

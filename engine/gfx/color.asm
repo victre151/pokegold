@@ -8,32 +8,36 @@ DEF SHINY_SPC_DV EQU 10
 CheckShininess:
 ; Check if a mon is shiny by DVs at bc.
 ; Return carry if shiny.
+; Rate: 8/16 * 2/16 * 2/16 * 2/16 = 1/1024
 
 	ld l, c
 	ld h, b
 
-; Attack
+; Attack: bit 1 set (DV 2,3,6,7,10,11,14,15)
 	ld a, [hl]
 	and SHINY_ATK_MASK << 4
 	jr z, .not_shiny
 
-; Defense
+; Defense: 10 or 11
 	ld a, [hli]
 	and %1111
-	cp SHINY_DEF_DV
-	jr nz, .not_shiny
+	sub SHINY_DEF_DV
+	cp 2
+	jr nc, .not_shiny
 
-; Speed
+; Speed: 10 or 11
 	ld a, [hl]
 	and %1111 << 4
-	cp SHINY_SPD_DV << 4
-	jr nz, .not_shiny
+	sub SHINY_SPD_DV << 4
+	cp 2 << 4
+	jr nc, .not_shiny
 
-; Special
+; Special: 10 or 11
 	ld a, [hl]
 	and %1111
-	cp SHINY_SPC_DV
-	jr nz, .not_shiny
+	sub SHINY_SPC_DV
+	cp 2
+	jr nc, .not_shiny
 
 ; shiny
 	scf
