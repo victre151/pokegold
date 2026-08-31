@@ -23,7 +23,7 @@ CeladonMansionRoofHousePharmacistScript:
 .Night:
 	writetext CeladonMansionRoofHousePharmacistStoryText
 	promptbutton
-	verbosegiveitem TM_CURSE
+	verbosegiveitem TM_SKULL_BASH
 	iffalse .NoRoom
 	setevent EVENT_GOT_TM03_CURSE
 .GotCurse:
@@ -101,17 +101,17 @@ CeladonMansionRoofHousePharmacistStoryText:
 
 	para "For listening so"
 	line "patiently, you may"
-	cont "take this--TM03!"
+	cont "take this--TM27!"
 	done
 
 CeladonMansionRoofHousePharmacistCurseText:
-	text "TM03 is CURSE."
+	text "TM27 is SKULL BASH."
 
-	para "It's a terrifying"
-	line "move that slowly"
+	para "It's a powerful"
+	line "NORMAL-type attack"
 
-	para "whittles down the"
-	line "victim's HP."
+	para "that can leave the"
+	line "foe paralyzed."
 	done
 
 CeladonMansionRoofHouse_MapEvents:

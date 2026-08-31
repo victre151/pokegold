@@ -217,58 +217,58 @@ ENDM
 
 ; see data/moves/tmhm_moves.asm for moves
 DEF TM01 EQU const_value
-	add_tm DYNAMICPUNCH ; bf
-	add_tm HEADBUTT     ; c0
-	add_tm CURSE        ; c1
-	add_tm ROLLOUT      ; c2
-	const ITEM_C3       ; c3
-	add_tm ROAR         ; c4
-	add_tm TOXIC        ; c5
-	add_tm ZAP_CANNON   ; c6
-	add_tm ROCK_SMASH   ; c7
-	add_tm PSYCH_UP     ; c8
-	add_tm HIDDEN_POWER ; c9
-	add_tm SUNNY_DAY    ; ca
-	add_tm SWEET_SCENT  ; cb
-	add_tm SNORE        ; cc
-	add_tm BLIZZARD     ; cd
-	add_tm HYPER_BEAM   ; ce
-	add_tm ICY_WIND     ; cf
-	add_tm PROTECT      ; d0
-	add_tm RAIN_DANCE   ; d1
-	add_tm GIGA_DRAIN   ; d2
-	add_tm ENDURE       ; d3
-	add_tm FRUSTRATION  ; d4
-	add_tm SOLARBEAM    ; d5
-	add_tm IRON_TAIL    ; d6
-	add_tm DRAGONBREATH ; d7
-	add_tm THUNDER      ; d8
-	add_tm EARTHQUAKE   ; d9
-	add_tm RETURN       ; da
-	add_tm DIG          ; db
-	const ITEM_DC       ; dc
-	add_tm PSYCHIC_M    ; dd
-	add_tm SHADOW_BALL  ; de
-	add_tm MUD_SLAP     ; df
-	add_tm DOUBLE_TEAM  ; e0
-	add_tm ICE_PUNCH    ; e1
-	add_tm SWAGGER      ; e2
-	add_tm SLEEP_TALK   ; e3
-	add_tm SLUDGE_BOMB  ; e4
-	add_tm SANDSTORM    ; e5
-	add_tm FIRE_BLAST   ; e6
-	add_tm SWIFT        ; e7
-	add_tm DEFENSE_CURL ; e8
-	add_tm THUNDERPUNCH ; e9
-	add_tm DREAM_EATER  ; ea
-	add_tm DETECT       ; eb
-	add_tm REST         ; ec
-	add_tm ATTRACT      ; ed
-	add_tm THIEF        ; ee
-	add_tm STEEL_WING   ; ef
-	add_tm FIRE_PUNCH   ; f0
-	add_tm FURY_CUTTER  ; f1
-	add_tm NIGHTMARE    ; f2
+	add_tm MEGA_PUNCH
+	add_tm FIRE_PUNCH
+	add_tm ICE_PUNCH
+	const ITEM_C3
+	add_tm THUNDERPUNCH
+	add_tm WING_ATTACK
+	add_tm MEGA_KICK
+	add_tm JUMP_KICK
+	add_tm HEADBUTT
+	add_tm HORN_DRILL
+	add_tm TAKE_DOWN
+	add_tm DOUBLE_EDGE
+	add_tm DISABLE
+	add_tm MIST
+	add_tm BLIZZARD
+	add_tm HYPER_BEAM
+	add_tm SOLARBEAM
+	add_tm POISONPOWDER
+	add_tm STUN_SPORE
+	add_tm SLEEP_POWDER
+	add_tm EARTHQUAKE
+	add_tm FISSURE
+	add_tm TOXIC
+	add_tm PSYCHIC_M
+	add_tm NIGHT_SHADE
+	add_tm DOUBLE_TEAM
+	add_tm HAZE
+	add_tm SKULL_BASH
+	const ITEM_DC
+	add_tm DREAM_EATER
+	add_tm LEECH_LIFE
+	add_tm REST
+	add_tm SUBSTITUTE
+	add_tm NIGHTMARE
+	add_tm SNORE
+	add_tm SPITE
+	add_tm ZAP_CANNON
+	add_tm OUTRAGE
+	add_tm SANDSTORM
+	add_tm GIGA_DRAIN
+	add_tm SLEEP_TALK
+	add_tm RETURN
+	add_tm FRUSTRATION
+	add_tm DYNAMICPUNCH
+	add_tm PURSUIT
+	add_tm SWEET_SCENT
+	add_tm IRON_TAIL
+	add_tm CROSS_CHOP
+	add_tm RAIN_DANCE
+	add_tm SUNNY_DAY
+	add_tm PSYCH_UP
+	add_tm EXTREMESPEED
 DEF NUM_TMS EQU __tmhm_value__ - 1
 
 MACRO add_hm

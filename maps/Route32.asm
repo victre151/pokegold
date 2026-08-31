@@ -107,7 +107,7 @@ Route32RoarTMGuyScript:
 	iftrue .AlreadyHaveRoar
 	writetext Text_RoarIntro
 	promptbutton
-	verbosegiveitem TM_ROAR
+	verbosegiveitem TM_DISABLE
 	iffalse .Finish
 	setevent EVENT_GOT_TM05_ROAR
 .AlreadyHaveRoar:
@@ -747,22 +747,21 @@ Route32UnusedText: ; unreferenced
 	done
 
 Text_RoarIntro:
-	text "WROOOOAR!"
-	line "PEOPLE RUN WHEN I"
+	text "HEY! YOU THERE!"
 
-	para "ROAR! BUT YOU"
-	line "CAME LOOKING!"
+	para "I'VE GOT A TM"
+	line "THAT STOPS FOES"
 
-	para "THAT PLEASES ME!"
-	line "NOW TAKE THIS!"
+	para "FROM USING MOVES!"
+	line "TAKE IT!"
 	done
 
 Text_RoarOutro:
-	text "WROOOAR!"
-	line "IT'S ROAR!"
+	text "THAT'S DISABLE!"
 
-	para "EVEN #MON RUN"
-	line "FROM A GOOD ROAR!"
+	para "SHUT DOWN THEIR"
+	line "BEST MOVE AND"
+	cont "WATCH THEM STRUGGLE!"
 	done
 
 MeetFriedaText:

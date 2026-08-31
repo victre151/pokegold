@@ -1,4 +1,4 @@
-; Johto Pokémon in grass
+; Johto PokÃ©mon in grass
 
 JohtoGrassWildMons:
 
@@ -342,45 +342,45 @@ JohtoGrassWildMons:
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 10, CATERPIE
-	db 10, METAPOD
-	db 12, CATERPIE
-	db 12, PIDGEY
-	db 10, PIDGEY
+	db 11, CATERPIE
+	db 11, METAPOD
+	db 13, CATERPIE
+	db 13, PIDGEY
+	db 11, PIDGEY
 	db 14, PIDGEY
 	db 14, PIDGEY
 	; day
-	db 10, CATERPIE
-	db 10, METAPOD
-	db 11, SUNKERN
-	db 12, PIDGEY
+	db 11, CATERPIE
+	db 11, METAPOD
+	db 12, SUNKERN
+	db 13, PIDGEY
 	db 13, SUNKERN
 	db 14, PIDGEY
 	db 14, PIDGEY
 	ELIF DEF(_SILVER)
 	; morn
-	db 10, WEEDLE
-	db 10, KAKUNA
-	db 12, WEEDLE
-	db 12, PIDGEY
-	db 10, PIDGEY
+	db 11, WEEDLE
+	db 11, KAKUNA
+	db 13, WEEDLE
+	db 13, PIDGEY
+	db 11, PIDGEY
 	db 14, PIDGEY
 	db 14, PIDGEY
 	; day
-	db 10, WEEDLE
-	db 10, KAKUNA
-	db 11, SUNKERN
-	db 12, PIDGEY
+	db 11, WEEDLE
+	db 11, KAKUNA
+	db 12, SUNKERN
+	db 13, PIDGEY
 	db 13, SUNKERN
 	db 14, PIDGEY
 	db 14, PIDGEY
 	ENDC
 	; nite
-	db 10, HOOTHOOT
-	db 10, HOOTHOOT
-	db 12, HOOTHOOT
-	db 12, HOOTHOOT
-	db 10, HOOTHOOT
+	db 11, HOOTHOOT
+	db 11, HOOTHOOT
+	db 13, HOOTHOOT
+	db 13, HOOTHOOT
+	db 11, HOOTHOOT
 	db 14, HOOTHOOT
 	db 14, HOOTHOOT
 	end_grass_wildmons
@@ -445,54 +445,54 @@ JohtoGrassWildMons:
 	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 6, GEODUDE
-	db 6, SANDSHREW
-	db 5, ZUBAT
-	db 4, RATTATA
-	db 7, ZUBAT
-	db 6, ONIX
-	db 6, ONIX
+	db 9, GEODUDE
+	db 9, SANDSHREW
+	db 8, ZUBAT
+	db 7, RATTATA
+	db 10, ZUBAT
+	db 9, ONIX
+	db 9, ONIX
 	; day
-	db 6, GEODUDE
-	db 6, SANDSHREW
-	db 5, ZUBAT
-	db 4, RATTATA
-	db 7, ZUBAT
-	db 6, ONIX
-	db 6, ONIX
+	db 9, GEODUDE
+	db 9, SANDSHREW
+	db 8, ZUBAT
+	db 7, RATTATA
+	db 10, ZUBAT
+	db 9, ONIX
+	db 9, ONIX
 	; nite
-	db 6, GEODUDE
-	db 6, SANDSHREW
-	db 5, ZUBAT
-	db 4, RATTATA
-	db 7, ZUBAT
-	db 6, ONIX
-	db 6, ONIX
+	db 9, GEODUDE
+	db 9, SANDSHREW
+	db 8, ZUBAT
+	db 7, RATTATA
+	db 10, ZUBAT
+	db 9, ONIX
+	db 9, ONIX
 	ELIF DEF(_SILVER)
 	; morn
-	db 6, GEODUDE
-	db 6, RATTATA
-	db 5, ZUBAT
-	db 4, RATTATA
-	db 7, ZUBAT
-	db 6, ONIX
-	db 6, ONIX
+	db 9, GEODUDE
+	db 9, RATTATA
+	db 8, ZUBAT
+	db 7, RATTATA
+	db 10, ZUBAT
+	db 9, ONIX
+	db 9, ONIX
 	; day
-	db 6, GEODUDE
-	db 6, RATTATA
-	db 5, ZUBAT
-	db 4, RATTATA
-	db 7, ZUBAT
-	db 6, ONIX
-	db 6, ONIX
+	db 9, GEODUDE
+	db 9, RATTATA
+	db 8, ZUBAT
+	db 7, RATTATA
+	db 10, ZUBAT
+	db 9, ONIX
+	db 9, ONIX
 	; nite
-	db 6, GEODUDE
-	db 6, RATTATA
-	db 5, ZUBAT
-	db 4, RATTATA
-	db 7, ZUBAT
-	db 6, ONIX
-	db 6, ONIX
+	db 9, GEODUDE
+	db 9, RATTATA
+	db 8, ZUBAT
+	db 7, RATTATA
+	db 10, ZUBAT
+	db 9, ONIX
+	db 9, ONIX
 	ENDC
 	end_grass_wildmons
 
@@ -500,83 +500,83 @@ JohtoGrassWildMons:
 	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 8, GEODUDE
-	db 8, SANDSHREW
-	db 7, ZUBAT
-	db 8, ONIX
+	db 10, GEODUDE
+	db 10, SANDSHREW
 	db 9, ZUBAT
-	db 6, RATTATA
-	db 6, RATTATA
+	db 10, ONIX
+	db 11, ZUBAT
+	db 8, RATTATA
+	db 8, RATTATA
 	; day
-	db 8, GEODUDE
-	db 8, SANDSHREW
-	db 7, ZUBAT
-	db 8, ONIX
+	db 10, GEODUDE
+	db 10, SANDSHREW
 	db 9, ZUBAT
-	db 6, RATTATA
-	db 6, RATTATA
+	db 10, ONIX
+	db 11, ZUBAT
+	db 8, RATTATA
+	db 8, RATTATA
 	; nite
-	db 8, GEODUDE
-	db 8, SANDSHREW
-	db 7, ZUBAT
-	db 8, ONIX
+	db 10, GEODUDE
+	db 10, SANDSHREW
 	db 9, ZUBAT
-	db 6, RATTATA
-	db 6, RATTATA
+	db 10, ONIX
+	db 11, ZUBAT
+	db 8, RATTATA
+	db 8, RATTATA
 	ELIF DEF(_SILVER)
 	; morn
-	db 8, GEODUDE
-	db 8, RATTATA
-	db 7, ZUBAT
-	db 8, ONIX
+	db 10, GEODUDE
+	db 10, RATTATA
 	db 9, ZUBAT
-	db 6, RATTATA
-	db 6, RATTATA
+	db 10, ONIX
+	db 11, ZUBAT
+	db 8, RATTATA
+	db 8, RATTATA
 	; day
-	db 8, GEODUDE
-	db 8, RATTATA
-	db 7, ZUBAT
-	db 8, ONIX
+	db 10, GEODUDE
+	db 10, RATTATA
 	db 9, ZUBAT
-	db 6, RATTATA
-	db 6, RATTATA
+	db 10, ONIX
+	db 11, ZUBAT
+	db 8, RATTATA
+	db 8, RATTATA
 	; nite
-	db 8, GEODUDE
-	db 8, RATTATA
-	db 7, ZUBAT
-	db 8, ONIX
+	db 10, GEODUDE
+	db 10, RATTATA
 	db 9, ZUBAT
-	db 6, RATTATA
-	db 6, RATTATA
+	db 10, ONIX
+	db 11, ZUBAT
+	db 8, RATTATA
+	db 8, RATTATA
 	ENDC
 	end_grass_wildmons
 
 	def_grass_wildmons UNION_CAVE_B2F
 	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
 	; morn
-	db 22, ZUBAT
-	db 22, RATICATE
-	db 22, GOLBAT
-	db 21, GEODUDE
-	db 20, RATTATA
-	db 23, ONIX
-	db 23, ONIX
+	db 10, ZUBAT
+	db 10, RATICATE
+	db 10, GOLBAT
+	db 9, GEODUDE
+	db 8, RATTATA
+	db 11, ONIX
+	db 11, ONIX
 	; day
-	db 22, ZUBAT
-	db 22, RATICATE
-	db 22, GOLBAT
-	db 21, GEODUDE
-	db 20, RATTATA
-	db 23, ONIX
-	db 23, ONIX
+	db 10, ZUBAT
+	db 10, RATICATE
+	db 10, GOLBAT
+	db 9, GEODUDE
+	db 8, RATTATA
+	db 11, ONIX
+	db 11, ONIX
 	; nite
-	db 22, ZUBAT
-	db 22, RATICATE
-	db 22, GOLBAT
-	db 21, GEODUDE
-	db 20, RATTATA
-	db 23, ONIX
-	db 23, ONIX
+	db 10, ZUBAT
+	db 10, RATICATE
+	db 10, GOLBAT
+	db 9, GEODUDE
+	db 8, RATTATA
+	db 11, ONIX
+	db 11, ONIX
 	end_grass_wildmons
 
 	def_grass_wildmons SLOWPOKE_WELL_B1F
@@ -639,48 +639,48 @@ JohtoGrassWildMons:
 	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 5, CATERPIE
-	db 6, METAPOD
-	db 6, CATERPIE
-	db 5, PARAS
-	db 5, ZUBAT
-	db 6, PARAS
-	db 6, PARAS
+	db 11, CATERPIE
+	db 14, METAPOD
+	db 14, CATERPIE
+	db 11, PARAS
+	db 11, ZUBAT
+	db 14, PARAS
+	db 14, PARAS
 	; day
-	db 5, CATERPIE
-	db 6, CATERPIE
-	db 5, METAPOD
-	db 6, METAPOD
-	db 5, ZUBAT
-	db 6, PARAS
-	db 6, PARAS
+	db 11, CATERPIE
+	db 14, CATERPIE
+	db 11, METAPOD
+	db 14, METAPOD
+	db 11, ZUBAT
+	db 14, PARAS
+	db 14, PARAS
 	ELIF DEF(_SILVER)
 	; morn
-	db 5, WEEDLE
-	db 6, KAKUNA
-	db 6, WEEDLE
-	db 5, PARAS
-	db 5, ZUBAT
-	db 6, PARAS
-	db 6, PARAS
+	db 11, WEEDLE
+	db 14, KAKUNA
+	db 14, WEEDLE
+	db 11, PARAS
+	db 11, ZUBAT
+	db 14, PARAS
+	db 14, PARAS
 	; day
-	db 5, WEEDLE
-	db 6, WEEDLE
-	db 5, KAKUNA
-	db 6, KAKUNA
-	db 5, ZUBAT
-	db 6, PARAS
-	db 6, PARAS
+	db 11, WEEDLE
+	db 14, WEEDLE
+	db 11, KAKUNA
+	db 14, KAKUNA
+	db 11, ZUBAT
+	db 14, PARAS
+	db 14, PARAS
 	ENDC
 
 	; nite
-	db 5, ODDISH
-	db 6, ODDISH
-	db 6, ZUBAT
-	db 5, PARAS
-	db 5, ZUBAT
-	db 6, PARAS
-	db 6, PARAS
+	db 11, ODDISH
+	db 14, ODDISH
+	db 14, ZUBAT
+	db 11, PARAS
+	db 11, ZUBAT
+	db 14, PARAS
+	db 14, PARAS
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_1F_OUTSIDE
@@ -799,54 +799,54 @@ JohtoGrassWildMons:
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 21, SWINUB
-	db 22, GOLBAT
-	db 22, ZUBAT
-	db 23, SWINUB
-	db 22, ZUBAT
-	db 22, JYNX
-	db 22, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, ZUBAT
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	; day
-	db 21, SWINUB
-	db 22, GOLBAT
-	db 22, ZUBAT
-	db 23, SWINUB
-	db 22, JYNX
-	db 20, JYNX
-	db 20, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, ZUBAT
+	db 44, SWINUB
+	db 43, JYNX
+	db 41, JYNX
+	db 41, JYNX
 	; nite
-	db 21, SWINUB
-	db 22, GOLBAT
-	db 22, ZUBAT
-	db 23, SWINUB
-	db 22, ZUBAT
-	db 22, JYNX
-	db 22, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, ZUBAT
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	ELIF DEF(_SILVER)
 	; morn
-	db 21, SWINUB
-	db 22, GOLBAT
-	db 22, DELIBIRD
-	db 23, SWINUB
-	db 22, ZUBAT
-	db 22, JYNX
-	db 22, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, DELIBIRD
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	; day
-	db 21, SWINUB
-	db 22, GOLBAT
-	db 22, DELIBIRD
-	db 23, SWINUB
-	db 22, JYNX
-	db 20, JYNX
-	db 20, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, DELIBIRD
+	db 44, SWINUB
+	db 43, JYNX
+	db 41, JYNX
+	db 41, JYNX
 	; nite
-	db 21, SWINUB
-	db 22, GOLBAT
-	db 22, DELIBIRD
-	db 23, SWINUB
-	db 22, ZUBAT
-	db 22, JYNX
-	db 22, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, DELIBIRD
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	ENDC
 	end_grass_wildmons
 
@@ -854,54 +854,54 @@ JohtoGrassWildMons:
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 21, SWINUB
-	db 22, GOLBAT
-	db 22, ZUBAT
-	db 23, SWINUB
-	db 22, ZUBAT
-	db 22, JYNX
-	db 22, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, ZUBAT
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	; day
-	db 21, SWINUB
-	db 22, GOLBAT
-	db 22, ZUBAT
-	db 23, SWINUB
-	db 22, JYNX
-	db 20, JYNX
-	db 20, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, ZUBAT
+	db 44, SWINUB
+	db 43, JYNX
+	db 41, JYNX
+	db 41, JYNX
 	; nite
-	db 21, SWINUB
-	db 22, GOLBAT
-	db 22, ZUBAT
-	db 23, SWINUB
-	db 22, ZUBAT
-	db 22, JYNX
-	db 22, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, ZUBAT
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	ELIF DEF(_SILVER)
 	; morn
-	db 21, SWINUB
-	db 22, GOLBAT
-	db 22, DELIBIRD
-	db 23, SWINUB
-	db 22, ZUBAT
-	db 22, JYNX
-	db 22, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, DELIBIRD
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	; day
-	db 21, SWINUB
-	db 22, GOLBAT
-	db 22, DELIBIRD
-	db 23, SWINUB
-	db 22, JYNX
-	db 20, JYNX
-	db 20, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, DELIBIRD
+	db 44, SWINUB
+	db 43, JYNX
+	db 41, JYNX
+	db 41, JYNX
 	; nite
-	db 21, SWINUB
-	db 22, GOLBAT
-	db 22, DELIBIRD
-	db 23, SWINUB
-	db 22, ZUBAT
-	db 22, JYNX
-	db 22, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, DELIBIRD
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	ENDC
 	end_grass_wildmons
 
@@ -909,54 +909,54 @@ JohtoGrassWildMons:
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 22, SWINUB
-	db 23, GOLBAT
-	db 23, ZUBAT
-	db 24, SWINUB
-	db 23, ZUBAT
-	db 23, JYNX
-	db 23, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, ZUBAT
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	; day
-	db 22, SWINUB
-	db 23, GOLBAT
-	db 23, ZUBAT
-	db 24, SWINUB
-	db 23, JYNX
-	db 21, JYNX
-	db 21, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, ZUBAT
+	db 44, SWINUB
+	db 43, JYNX
+	db 41, JYNX
+	db 41, JYNX
 	; nite
-	db 22, SWINUB
-	db 23, GOLBAT
-	db 23, ZUBAT
-	db 24, SWINUB
-	db 23, ZUBAT
-	db 23, JYNX
-	db 23, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, ZUBAT
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	ELIF DEF(_SILVER)
 	; morn
-	db 22, SWINUB
-	db 23, GOLBAT
-	db 23, DELIBIRD
-	db 24, SWINUB
-	db 23, ZUBAT
-	db 23, JYNX
-	db 23, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, DELIBIRD
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	; day
-	db 22, SWINUB
-	db 23, GOLBAT
-	db 23, DELIBIRD
-	db 24, SWINUB
-	db 23, JYNX
-	db 21, JYNX
-	db 21, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, DELIBIRD
+	db 44, SWINUB
+	db 43, JYNX
+	db 41, JYNX
+	db 41, JYNX
 	; nite
-	db 22, SWINUB
-	db 23, GOLBAT
-	db 23, DELIBIRD
-	db 24, SWINUB
-	db 23, ZUBAT
-	db 23, JYNX
-	db 23, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, DELIBIRD
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	ENDC
 	end_grass_wildmons
 
@@ -964,54 +964,54 @@ JohtoGrassWildMons:
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 22, SWINUB
-	db 23, GOLBAT
-	db 23, ZUBAT
-	db 24, SWINUB
-	db 23, ZUBAT
-	db 23, JYNX
-	db 23, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, ZUBAT
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	; day
-	db 22, SWINUB
-	db 23, GOLBAT
-	db 23, ZUBAT
-	db 24, SWINUB
-	db 23, JYNX
-	db 21, JYNX
-	db 21, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, ZUBAT
+	db 44, SWINUB
+	db 43, JYNX
+	db 41, JYNX
+	db 41, JYNX
 	; nite
-	db 22, SWINUB
-	db 23, GOLBAT
-	db 23, ZUBAT
-	db 24, SWINUB
-	db 23, ZUBAT
-	db 23, JYNX
-	db 23, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, ZUBAT
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	ELIF DEF(_SILVER)
 	; morn
-	db 22, SWINUB
-	db 23, GOLBAT
-	db 23, DELIBIRD
-	db 24, SWINUB
-	db 23, ZUBAT
-	db 23, JYNX
-	db 23, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, DELIBIRD
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	; day
-	db 22, SWINUB
-	db 23, GOLBAT
-	db 23, DELIBIRD
-	db 24, SWINUB
-	db 23, JYNX
-	db 21, JYNX
-	db 21, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, DELIBIRD
+	db 44, SWINUB
+	db 43, JYNX
+	db 41, JYNX
+	db 41, JYNX
 	; nite
-	db 22, SWINUB
-	db 23, GOLBAT
-	db 23, DELIBIRD
-	db 24, SWINUB
-	db 23, ZUBAT
-	db 23, JYNX
-	db 23, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, DELIBIRD
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	ENDC
 	end_grass_wildmons
 
@@ -1019,54 +1019,54 @@ JohtoGrassWildMons:
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 23, SWINUB
-	db 24, GOLBAT
-	db 24, ZUBAT
-	db 25, SWINUB
-	db 24, ZUBAT
-	db 24, JYNX
-	db 24, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, ZUBAT
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	; day
-	db 23, SWINUB
-	db 24, GOLBAT
-	db 24, ZUBAT
-	db 25, SWINUB
-	db 24, JYNX
-	db 22, JYNX
-	db 22, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, ZUBAT
+	db 44, SWINUB
+	db 43, JYNX
+	db 41, JYNX
+	db 41, JYNX
 	; nite
-	db 23, SWINUB
-	db 24, GOLBAT
-	db 24, ZUBAT
-	db 25, SWINUB
-	db 24, ZUBAT
-	db 24, JYNX
-	db 24, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, ZUBAT
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	ELIF DEF(_SILVER)
 	; morn
-	db 23, SWINUB
-	db 24, GOLBAT
-	db 24, DELIBIRD
-	db 25, SWINUB
-	db 24, ZUBAT
-	db 24, JYNX
-	db 24, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, DELIBIRD
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	; day
-	db 23, SWINUB
-	db 24, GOLBAT
-	db 24, DELIBIRD
-	db 25, SWINUB
-	db 24, JYNX
-	db 22, JYNX
-	db 22, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, DELIBIRD
+	db 44, SWINUB
+	db 43, JYNX
+	db 41, JYNX
+	db 41, JYNX
 	; nite
-	db 23, SWINUB
-	db 24, GOLBAT
-	db 24, DELIBIRD
-	db 25, SWINUB
-	db 24, ZUBAT
-	db 24, JYNX
-	db 24, JYNX
+	db 42, SWINUB
+	db 43, GOLBAT
+	db 43, DELIBIRD
+	db 44, SWINUB
+	db 43, ZUBAT
+	db 43, JYNX
+	db 43, JYNX
 	ENDC
 	end_grass_wildmons
 
@@ -1604,52 +1604,52 @@ JohtoGrassWildMons:
 	; morn
 	db 2, PIDGEY
 	db 3, CATERPIE
-	db 4, CATERPIE
-	db 4, METAPOD
-	db 4, PIDGEY
-	db 4, PIDGEY
-	db 4, PIDGEY
+	db 3, CATERPIE
+	db 3, METAPOD
+	db 3, PIDGEY
+	db 3, PIDGEY
+	db 3, PIDGEY
 	; day
 	db 2, PIDGEY
 	db 3, CATERPIE
-	db 4, PIDGEY
+	db 3, PIDGEY
+	db 3, METAPOD
+	db 3, CATERPIE
 	db 4, METAPOD
-	db 4, CATERPIE
-	db 5, METAPOD
-	db 5, METAPOD
+	db 4, METAPOD
 	; nite
 	db 3, SPINARAK
 	db 3, RATTATA
-	db 4, HOOTHOOT
-	db 4, RATTATA
-	db 4, HOOTHOOT
-	db 4, HOOTHOOT
-	db 4, HOOTHOOT
+	db 3, HOOTHOOT
+	db 3, RATTATA
+	db 3, HOOTHOOT
+	db 3, HOOTHOOT
+	db 3, HOOTHOOT
 	ELIF DEF(_SILVER)
 	; morn
 	db 3, LEDYBA
 	db 3, WEEDLE
-	db 4, WEEDLE
-	db 4, KAKUNA
-	db 4, PIDGEY
-	db 4, PIDGEY
-	db 4, PIDGEY
+	db 3, WEEDLE
+	db 3, KAKUNA
+	db 3, PIDGEY
+	db 3, PIDGEY
+	db 3, PIDGEY
 	; day
 	db 2, PIDGEY
 	db 3, WEEDLE
-	db 4, PIDGEY
+	db 3, PIDGEY
+	db 3, KAKUNA
+	db 3, WEEDLE
 	db 4, KAKUNA
-	db 4, WEEDLE
-	db 5, KAKUNA
-	db 5, KAKUNA
+	db 4, KAKUNA
 	; nite
 	db 2, HOOTHOOT
 	db 3, RATTATA
-	db 4, HOOTHOOT
-	db 4, RATTATA
-	db 4, HOOTHOOT
-	db 4, HOOTHOOT
-	db 4, HOOTHOOT
+	db 3, HOOTHOOT
+	db 3, RATTATA
+	db 3, HOOTHOOT
+	db 3, HOOTHOOT
+	db 3, HOOTHOOT
 	ENDC
 	end_grass_wildmons
 
@@ -1657,54 +1657,54 @@ JohtoGrassWildMons:
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 3, PIDGEY
-	db 4, CATERPIE
-	db 3, BELLSPROUT
-	db 5, METAPOD
-	db 5, CATERPIE
-	db 5, METAPOD
-	db 5, METAPOD
+	db 2, PIDGEY
+	db 3, CATERPIE
+	db 2, BELLSPROUT
+	db 3, METAPOD
+	db 3, CATERPIE
+	db 3, METAPOD
+	db 3, METAPOD
 	; day
-	db 3, PIDGEY
-	db 4, CATERPIE
-	db 3, BELLSPROUT
-	db 5, METAPOD
-	db 5, CATERPIE
-	db 6, METAPOD
-	db 6, METAPOD
+	db 2, PIDGEY
+	db 3, CATERPIE
+	db 2, BELLSPROUT
+	db 3, METAPOD
+	db 3, CATERPIE
+	db 4, METAPOD
+	db 4, METAPOD
 	; nite
-	db 4, SPINARAK
-	db 4, RATTATA
-	db 3, BELLSPROUT
-	db 5, RATTATA
-	db 5, HOOTHOOT
-	db 5, HOOTHOOT
-	db 5, HOOTHOOT
+	db 3, SPINARAK
+	db 3, RATTATA
+	db 2, BELLSPROUT
+	db 3, RATTATA
+	db 3, HOOTHOOT
+	db 3, HOOTHOOT
+	db 3, HOOTHOOT
 	ELIF DEF(_SILVER)
 	; morn
-	db 4, LEDYBA
-	db 4, WEEDLE
-	db 3, BELLSPROUT
-	db 5, KAKUNA
-	db 5, PIDGEY
-	db 5, PIDGEY
-	db 5, PIDGEY
-	; day
+	db 3, LEDYBA
+	db 3, WEEDLE
+	db 2, BELLSPROUT
+	db 3, KAKUNA
 	db 3, PIDGEY
-	db 4, WEEDLE
-	db 3, BELLSPROUT
-	db 5, KAKUNA
-	db 5, WEEDLE
-	db 6, KAKUNA
-	db 6, KAKUNA
+	db 3, PIDGEY
+	db 3, PIDGEY
+	; day
+	db 2, PIDGEY
+	db 3, WEEDLE
+	db 2, BELLSPROUT
+	db 3, KAKUNA
+	db 3, WEEDLE
+	db 4, KAKUNA
+	db 4, KAKUNA
 	; nite
+	db 2, HOOTHOOT
+	db 3, RATTATA
+	db 2, BELLSPROUT
+	db 3, RATTATA
 	db 3, HOOTHOOT
-	db 4, RATTATA
-	db 3, BELLSPROUT
-	db 5, RATTATA
-	db 5, HOOTHOOT
-	db 5, HOOTHOOT
-	db 5, HOOTHOOT
+	db 3, HOOTHOOT
+	db 3, HOOTHOOT
 	ENDC
 	end_grass_wildmons
 
@@ -1712,54 +1712,54 @@ JohtoGrassWildMons:
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 6, BELLSPROUT
-	db 4, RATTATA
-	db 6, MAREEP
-	db 6, HOPPIP
-	db 6, RATTATA
-	db 4, WOOPER
-	db 4, ZUBAT
+	db 9, BELLSPROUT
+	db 7, RATTATA
+	db 9, MAREEP
+	db 9, HOPPIP
+	db 9, RATTATA
+	db 7, WOOPER
+	db 7, ZUBAT
 	; day
-	db 6, BELLSPROUT
-	db 4, RATTATA
-	db 6, MAREEP
-	db 6, HOPPIP
-	db 6, RATTATA
-	db 8, RATTATA
-	db 8, RATTATA
+	db 9, BELLSPROUT
+	db 7, RATTATA
+	db 9, MAREEP
+	db 9, HOPPIP
+	db 9, RATTATA
+	db 10, RATTATA
+	db 10, RATTATA
 	; nite
-	db 6, WOOPER
-	db 4, RATTATA
-	db 6, BELLSPROUT
-	db 6, MAREEP
-	db 8, WOOPER
-	db 8, ZUBAT
-	db 8, ZUBAT
+	db 9, WOOPER
+	db 7, RATTATA
+	db 9, BELLSPROUT
+	db 9, MAREEP
+	db 10, WOOPER
+	db 10, ZUBAT
+	db 10, ZUBAT
 	ELIF DEF(_SILVER)
 	; morn
-	db 6, BELLSPROUT
-	db 4, EKANS
-	db 6, MAREEP
-	db 6, HOPPIP
-	db 6, RATTATA
-	db 4, WOOPER
-	db 4, ZUBAT
+	db 9, BELLSPROUT
+	db 7, EKANS
+	db 9, MAREEP
+	db 9, HOPPIP
+	db 9, RATTATA
+	db 7, WOOPER
+	db 7, ZUBAT
 	; day
-	db 6, BELLSPROUT
-	db 4, EKANS
-	db 6, MAREEP
-	db 6, HOPPIP
-	db 6, RATTATA
-	db 8, RATTATA
-	db 8, RATTATA
+	db 9, BELLSPROUT
+	db 7, EKANS
+	db 9, MAREEP
+	db 9, HOPPIP
+	db 9, RATTATA
+	db 10, RATTATA
+	db 10, RATTATA
 	; nite
-	db 6, WOOPER
-	db 4, EKANS
-	db 6, BELLSPROUT
-	db 6, MAREEP
-	db 8, WOOPER
-	db 8, ZUBAT
-	db 8, ZUBAT
+	db 9, WOOPER
+	db 7, EKANS
+	db 9, BELLSPROUT
+	db 9, MAREEP
+	db 10, WOOPER
+	db 10, ZUBAT
+	db 10, ZUBAT
 	ENDC
 	end_grass_wildmons
 
@@ -1767,137 +1767,137 @@ JohtoGrassWildMons:
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 6, HOPPIP
-	db 7, RATTATA
-	db 6, SPEAROW
-	db 6, RATTATA
-	db 8, HOPPIP
-	db 4, ZUBAT
-	db 4, ZUBAT
+	db 10, HOPPIP
+	db 10, RATTATA
+	db 10, SPEAROW
+	db 10, RATTATA
+	db 11, HOPPIP
+	db 8, ZUBAT
+	db 8, ZUBAT
 	; day
-	db 6, HOPPIP
-	db 7, RATTATA
-	db 6, SPEAROW
-	db 6, RATTATA
-	db 8, HOPPIP
-	db 8, RATTATA
-	db 8, RATTATA
+	db 10, HOPPIP
+	db 10, RATTATA
+	db 10, SPEAROW
+	db 10, RATTATA
+	db 11, HOPPIP
+	db 11, RATTATA
+	db 11, RATTATA
 	; nite
-	db 6, ZUBAT
-	db 7, RATTATA
-	db 6, RATTATA
-	db 6, RATTATA
-	db 8, ZUBAT
-	db 8, ZUBAT
-	db 8, ZUBAT
+	db 10, ZUBAT
+	db 10, RATTATA
+	db 10, RATTATA
+	db 10, RATTATA
+	db 11, ZUBAT
+	db 11, ZUBAT
+	db 11, ZUBAT
 	ELIF DEF(_SILVER)
 	; morn
-	db 6, HOPPIP
-	db 7, EKANS
-	db 6, SPEAROW
-	db 6, RATTATA
-	db 8, HOPPIP
-	db 4, ZUBAT
-	db 4, ZUBAT
+	db 10, HOPPIP
+	db 10, EKANS
+	db 10, SPEAROW
+	db 10, RATTATA
+	db 11, HOPPIP
+	db 8, ZUBAT
+	db 8, ZUBAT
 	; day
-	db 6, HOPPIP
-	db 7, EKANS
-	db 6, SPEAROW
-	db 6, RATTATA
-	db 8, HOPPIP
-	db 8, RATTATA
-	db 8, RATTATA
+	db 10, HOPPIP
+	db 10, EKANS
+	db 10, SPEAROW
+	db 10, RATTATA
+	db 11, HOPPIP
+	db 11, RATTATA
+	db 11, RATTATA
 	; nite
-	db 6, ZUBAT
-	db 7, EKANS
-	db 6, RATTATA
-	db 6, RATTATA
-	db 8, ZUBAT
-	db 8, ZUBAT
-	db 8, ZUBAT
+	db 10, ZUBAT
+	db 10, EKANS
+	db 10, RATTATA
+	db 10, RATTATA
+	db 11, ZUBAT
+	db 11, ZUBAT
+	db 11, ZUBAT
 	ENDC
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_34
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
-	db 10, DROWZEE
-	db 11, RATTATA
-	db 12, DROWZEE
-	db 10, ABRA
-	db 13, RATTATA
-	db 10, DITTO
-	db 10, DITTO
+	db 11, DROWZEE
+	db 12, RATTATA
+	db 13, DROWZEE
+	db 11, ABRA
+	db 14, RATTATA
+	db 11, DITTO
+	db 11, DITTO
 	; day
-	db 10, DROWZEE
-	db 11, RATTATA
-	db 12, DROWZEE
-	db 10, ABRA
-	db 13, RATTATA
-	db 10, DITTO
-	db 10, DITTO
+	db 11, DROWZEE
+	db 12, RATTATA
+	db 13, DROWZEE
+	db 11, ABRA
+	db 14, RATTATA
+	db 11, DITTO
+	db 11, DITTO
 	; nite
-	db 10, DROWZEE
-	db 11, RATTATA
-	db 12, DROWZEE
-	db 10, ABRA
-	db 13, RATTATA
-	db 10, DITTO
-	db 10, DITTO
+	db 11, DROWZEE
+	db 12, RATTATA
+	db 13, DROWZEE
+	db 11, ABRA
+	db 14, RATTATA
+	db 11, DITTO
+	db 11, DITTO
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_35
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 12, NIDORAN_M
-	db 12, NIDORAN_F
+	db 13, NIDORAN_M
+	db 13, NIDORAN_F
 	db 14, DROWZEE
-	db 10, ABRA
+	db 11, ABRA
 	db 14, PIDGEY
-	db 10, DITTO
-	db 12, YANMA
+	db 11, DITTO
+	db 13, YANMA
 	; day
-	db 12, NIDORAN_M
-	db 12, NIDORAN_F
+	db 13, NIDORAN_M
+	db 13, NIDORAN_F
 	db 14, DROWZEE
-	db 10, ABRA
+	db 11, ABRA
 	db 14, PIDGEY
-	db 10, DITTO
-	db 12, YANMA
+	db 11, DITTO
+	db 13, YANMA
 	; nite
-	db 12, NIDORAN_M
-	db 12, NIDORAN_F
+	db 13, NIDORAN_M
+	db 13, NIDORAN_F
 	db 14, DROWZEE
-	db 10, ABRA
+	db 11, ABRA
 	db 14, HOOTHOOT
-	db 10, DITTO
-	db 12, YANMA
+	db 11, DITTO
+	db 13, YANMA
 	ELIF DEF(_SILVER)
 	; morn
-	db 12, NIDORAN_F
-	db 12, NIDORAN_M
+	db 13, NIDORAN_F
+	db 13, NIDORAN_M
 	db 14, DROWZEE
-	db 10, ABRA
+	db 11, ABRA
 	db 14, PIDGEY
-	db 10, DITTO
-	db 12, YANMA
+	db 11, DITTO
+	db 13, YANMA
 	; day
-	db 12, NIDORAN_F
-	db 12, NIDORAN_M
+	db 13, NIDORAN_F
+	db 13, NIDORAN_M
 	db 14, DROWZEE
-	db 10, ABRA
+	db 11, ABRA
 	db 14, PIDGEY
-	db 10, DITTO
-	db 12, YANMA
+	db 11, DITTO
+	db 13, YANMA
 	; nite
-	db 12, NIDORAN_F
-	db 12, NIDORAN_M
+	db 13, NIDORAN_F
+	db 13, NIDORAN_M
 	db 14, DROWZEE
-	db 10, ABRA
+	db 11, ABRA
 	db 14, HOOTHOOT
-	db 10, DITTO
-	db 12, YANMA
+	db 11, DITTO
+	db 13, YANMA
 	ENDC
 	end_grass_wildmons
 
@@ -1905,54 +1905,54 @@ JohtoGrassWildMons:
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 12, NIDORAN_M
-	db 12, NIDORAN_F
-	db 13, PIDGEY
-	db 13, GROWLITHE
-	db 13, STANTLER
-	db 15, PIDGEY
-	db 15, PIDGEY
+	db 17, NIDORAN_M
+	db 17, NIDORAN_F
+	db 18, PIDGEY
+	db 18, GROWLITHE
+	db 18, STANTLER
+	db 20, PIDGEY
+	db 20, PIDGEY
 	; day
-	db 12, NIDORAN_M
-	db 12, NIDORAN_F
-	db 14, PIDGEY
-	db 13, GROWLITHE
-	db 13, STANTLER
-	db 15, GROWLITHE
-	db 15, GROWLITHE
+	db 17, NIDORAN_M
+	db 17, NIDORAN_F
+	db 19, PIDGEY
+	db 18, GROWLITHE
+	db 18, STANTLER
+	db 20, GROWLITHE
+	db 20, GROWLITHE
 	; nite
-	db 12, NIDORAN_M
-	db 12, NIDORAN_F
-	db 13, HOOTHOOT
-	db 13, GROWLITHE
-	db 13, STANTLER
-	db 15, HOOTHOOT
-	db 15, HOOTHOOT
+	db 17, NIDORAN_M
+	db 17, NIDORAN_F
+	db 18, HOOTHOOT
+	db 18, GROWLITHE
+	db 18, STANTLER
+	db 20, HOOTHOOT
+	db 20, HOOTHOOT
 	ELIF DEF(_SILVER)
 	; morn
-	db 12, NIDORAN_F
-	db 12, NIDORAN_M
-	db 13, PIDGEY
-	db 13, VULPIX
-	db 13, STANTLER
-	db 15, PIDGEY
-	db 15, PIDGEY
+	db 17, NIDORAN_F
+	db 17, NIDORAN_M
+	db 18, PIDGEY
+	db 18, VULPIX
+	db 18, STANTLER
+	db 20, PIDGEY
+	db 20, PIDGEY
 	; day
-	db 12, NIDORAN_F
-	db 12, NIDORAN_M
-	db 14, PIDGEY
-	db 13, VULPIX
-	db 13, STANTLER
-	db 15, VULPIX
-	db 15, VULPIX
+	db 17, NIDORAN_F
+	db 17, NIDORAN_M
+	db 19, PIDGEY
+	db 18, VULPIX
+	db 18, STANTLER
+	db 20, VULPIX
+	db 20, VULPIX
 	; nite
-	db 12, NIDORAN_F
-	db 12, NIDORAN_M
-	db 13, HOOTHOOT
-	db 13, VULPIX
-	db 13, STANTLER
-	db 15, HOOTHOOT
-	db 15, HOOTHOOT
+	db 17, NIDORAN_F
+	db 17, NIDORAN_M
+	db 18, HOOTHOOT
+	db 18, VULPIX
+	db 18, STANTLER
+	db 20, HOOTHOOT
+	db 20, HOOTHOOT
 	ENDC
 	end_grass_wildmons
 
@@ -1960,54 +1960,54 @@ JohtoGrassWildMons:
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 13, PIDGEY
-	db 15, STANTLER
-	db 15, PIDGEY
-	db 14, GROWLITHE
-	db 15, PIDGEY
-	db 15, PIDGEY
-	db 15, PIDGEY
+	db 18, PIDGEY
+	db 20, STANTLER
+	db 20, PIDGEY
+	db 19, GROWLITHE
+	db 20, PIDGEY
+	db 20, PIDGEY
+	db 20, PIDGEY
 	; day
-	db 13, PIDGEY
-	db 15, STANTLER
-	db 15, PIDGEY
-	db 14, GROWLITHE
-	db 15, PIDGEOTTO
-	db 16, GROWLITHE
-	db 16, GROWLITHE
+	db 18, PIDGEY
+	db 20, STANTLER
+	db 20, PIDGEY
+	db 19, GROWLITHE
+	db 20, PIDGEOTTO
+	db 21, GROWLITHE
+	db 21, GROWLITHE
 	; nite
-	db 13, SPINARAK
-	db 15, STANTLER
-	db 15, HOOTHOOT
-	db 14, GROWLITHE
-	db 15, SPINARAK
-	db 15, SPINARAK
-	db 15, SPINARAK
+	db 18, SPINARAK
+	db 20, STANTLER
+	db 20, HOOTHOOT
+	db 19, GROWLITHE
+	db 20, SPINARAK
+	db 20, SPINARAK
+	db 20, SPINARAK
 	ELIF DEF(_SILVER)
 	; morn
-	db 13, LEDYBA
-	db 15, STANTLER
-	db 15, PIDGEY
-	db 14, VULPIX
-	db 15, LEDYBA
-	db 15, LEDYBA
-	db 15, LEDYBA
+	db 18, LEDYBA
+	db 20, STANTLER
+	db 20, PIDGEY
+	db 19, VULPIX
+	db 20, LEDYBA
+	db 20, LEDYBA
+	db 20, LEDYBA
 	; day
-	db 13, PIDGEY
-	db 15, STANTLER
-	db 15, PIDGEY
-	db 14, VULPIX
-	db 15, PIDGEOTTO
-	db 16, VULPIX
-	db 16, VULPIX
+	db 18, PIDGEY
+	db 20, STANTLER
+	db 20, PIDGEY
+	db 19, VULPIX
+	db 20, PIDGEOTTO
+	db 21, VULPIX
+	db 21, VULPIX
 	; nite
-	db 13, HOOTHOOT
-	db 15, STANTLER
-	db 15, HOOTHOOT
-	db 14, VULPIX
-	db 15, HOOTHOOT
-	db 15, HOOTHOOT
-	db 15, HOOTHOOT
+	db 18, HOOTHOOT
+	db 20, STANTLER
+	db 20, HOOTHOOT
+	db 19, VULPIX
+	db 20, HOOTHOOT
+	db 20, HOOTHOOT
+	db 20, HOOTHOOT
 	ENDC
 	end_grass_wildmons
 
@@ -2015,54 +2015,54 @@ JohtoGrassWildMons:
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 16, RATTATA
-	db 16, RATICATE
-	db 16, MAGNEMITE
-	db 16, FARFETCH_D
-	db 13, MILTANK
-	db 13, TAUROS
-	db 13, SNUBBULL
+	db 27, RATTATA
+	db 27, RATICATE
+	db 27, MAGNEMITE
+	db 27, FARFETCH_D
+	db 23, MILTANK
+	db 23, TAUROS
+	db 23, SNUBBULL
 	; day
-	db 16, RATTATA
-	db 16, RATICATE
-	db 16, MAGNEMITE
-	db 16, FARFETCH_D
-	db 13, MILTANK
-	db 13, TAUROS
-	db 13, SNUBBULL
+	db 27, RATTATA
+	db 27, RATICATE
+	db 27, MAGNEMITE
+	db 27, FARFETCH_D
+	db 23, MILTANK
+	db 23, TAUROS
+	db 23, SNUBBULL
 	; nite
-	db 16, RATTATA
-	db 16, RATICATE
-	db 16, MAGNEMITE
-	db 16, RATTATA
-	db 13, MILTANK
-	db 13, TAUROS
-	db 13, SNUBBULL
+	db 27, RATTATA
+	db 27, RATICATE
+	db 27, MAGNEMITE
+	db 27, RATTATA
+	db 23, MILTANK
+	db 23, TAUROS
+	db 23, SNUBBULL
 	ELIF DEF(_SILVER)
 	; morn
-	db 16, MEOWTH
-	db 16, RATICATE
-	db 16, MAGNEMITE
-	db 16, FARFETCH_D
-	db 13, MILTANK
-	db 13, TAUROS
-	db 13, SNUBBULL
+	db 27, MEOWTH
+	db 27, RATICATE
+	db 27, MAGNEMITE
+	db 27, FARFETCH_D
+	db 23, MILTANK
+	db 23, TAUROS
+	db 23, SNUBBULL
 	; day
-	db 16, MEOWTH
-	db 16, RATICATE
-	db 16, MAGNEMITE
-	db 16, FARFETCH_D
-	db 13, MILTANK
-	db 13, TAUROS
-	db 13, SNUBBULL
+	db 27, MEOWTH
+	db 27, RATICATE
+	db 27, MAGNEMITE
+	db 27, FARFETCH_D
+	db 23, MILTANK
+	db 23, TAUROS
+	db 23, SNUBBULL
 	; nite
-	db 16, MEOWTH
-	db 16, RATICATE
-	db 16, MAGNEMITE
-	db 16, MEOWTH
-	db 13, MILTANK
-	db 13, TAUROS
-	db 13, SNUBBULL
+	db 27, MEOWTH
+	db 27, RATICATE
+	db 27, MAGNEMITE
+	db 27, MEOWTH
+	db 23, MILTANK
+	db 23, TAUROS
+	db 23, SNUBBULL
 	ENDC
 	end_grass_wildmons
 
@@ -2070,55 +2070,55 @@ JohtoGrassWildMons:
 	IF DEF(_GOLD)
 	db 2 percent, 2 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
-	db 16, RATTATA
-	db 17, RATICATE
-	db 16, MAGNEMITE
-	db 16, FARFETCH_D
-	db 15, MILTANK
-	db 15, TAUROS
-	db 15, TAUROS
+	db 26, RATTATA
+	db 28, RATICATE
+	db 26, MAGNEMITE
+	db 26, FARFETCH_D
+	db 24, MILTANK
+	db 24, TAUROS
+	db 24, TAUROS
 	; day
-	db 16, RATTATA
-	db 17, RATICATE
-	db 16, MAGNEMITE
-	db 16, FARFETCH_D
-	db 15, MILTANK
-	db 15, TAUROS
-	db 15, TAUROS
+	db 26, RATTATA
+	db 28, RATICATE
+	db 26, MAGNEMITE
+	db 26, FARFETCH_D
+	db 24, MILTANK
+	db 24, TAUROS
+	db 24, TAUROS
 	; nite
-	db 16, RATTATA
-	db 17, RATICATE
-	db 16, MAGNEMITE
-	db 16, RATTATA
-	db 15, MILTANK
-	db 15, TAUROS
-	db 15, TAUROS
+	db 26, RATTATA
+	db 28, RATICATE
+	db 26, MAGNEMITE
+	db 26, RATTATA
+	db 24, MILTANK
+	db 24, TAUROS
+	db 24, TAUROS
 	ELIF DEF(_SILVER)
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	; morn
-	db 16, MEOWTH
-	db 17, RATICATE
-	db 16, MAGNEMITE
-	db 16, FARFETCH_D
-	db 15, MILTANK
-	db 15, TAUROS
-	db 15, TAUROS
+	db 26, MEOWTH
+	db 28, RATICATE
+	db 26, MAGNEMITE
+	db 26, FARFETCH_D
+	db 24, MILTANK
+	db 24, TAUROS
+	db 24, TAUROS
 	; day
-	db 16, MEOWTH
-	db 17, RATICATE
-	db 16, MAGNEMITE
-	db 16, FARFETCH_D
-	db 15, MILTANK
-	db 15, TAUROS
-	db 15, TAUROS
+	db 26, MEOWTH
+	db 28, RATICATE
+	db 26, MAGNEMITE
+	db 26, FARFETCH_D
+	db 24, MILTANK
+	db 24, TAUROS
+	db 24, TAUROS
 	; nite
-	db 16, MEOWTH
-	db 17, RATICATE
-	db 16, MAGNEMITE
-	db 16, MEOWTH
-	db 15, MILTANK
-	db 15, TAUROS
-	db 15, TAUROS
+	db 26, MEOWTH
+	db 28, RATICATE
+	db 26, MAGNEMITE
+	db 26, MEOWTH
+	db 24, MILTANK
+	db 24, TAUROS
+	db 24, TAUROS
 	ENDC
 	end_grass_wildmons
 
@@ -2126,165 +2126,165 @@ JohtoGrassWildMons:
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 15, MANKEY
-	db 13, MAREEP
-	db 14, SPEAROW
-	db 16, SPEAROW
-	db 15, FLAAFFY
-	db 17, FLAAFFY
-	db 17, FLAAFFY
+	db 33, MANKEY
+	db 31, MAREEP
+	db 32, SPEAROW
+	db 33, SPEAROW
+	db 33, FLAAFFY
+	db 34, FLAAFFY
+	db 34, FLAAFFY
 	; day
-	db 15, MANKEY
-	db 13, MAREEP
-	db 14, SPEAROW
-	db 16, SPEAROW
-	db 15, FLAAFFY
-	db 17, FLAAFFY
-	db 17, FLAAFFY
+	db 33, MANKEY
+	db 31, MAREEP
+	db 32, SPEAROW
+	db 33, SPEAROW
+	db 33, FLAAFFY
+	db 34, FLAAFFY
+	db 34, FLAAFFY
 	; nite
-	db 15, MANKEY
-	db 13, MAREEP
-	db 14, ZUBAT
-	db 16, ZUBAT
-	db 15, FLAAFFY
-	db 17, FLAAFFY
-	db 17, FLAAFFY
+	db 33, MANKEY
+	db 31, MAREEP
+	db 32, ZUBAT
+	db 33, ZUBAT
+	db 33, FLAAFFY
+	db 34, FLAAFFY
+	db 34, FLAAFFY
 	ELIF DEF(_SILVER)
 	; morn
-	db 13, MAREEP
-	db 14, SPEAROW
-	db 15, MAREEP
-	db 16, SPEAROW
-	db 15, FLAAFFY
-	db 17, FLAAFFY
-	db 17, FLAAFFY
+	db 31, MAREEP
+	db 32, SPEAROW
+	db 33, MAREEP
+	db 33, SPEAROW
+	db 33, FLAAFFY
+	db 34, FLAAFFY
+	db 34, FLAAFFY
 	; day
-	db 13, MAREEP
-	db 14, SPEAROW
-	db 15, MAREEP
-	db 16, SPEAROW
-	db 15, FLAAFFY
-	db 17, FLAAFFY
-	db 17, FLAAFFY
+	db 31, MAREEP
+	db 32, SPEAROW
+	db 33, MAREEP
+	db 33, SPEAROW
+	db 33, FLAAFFY
+	db 34, FLAAFFY
+	db 34, FLAAFFY
 	; nite
-	db 13, MAREEP
-	db 14, ZUBAT
-	db 15, MAREEP
-	db 16, ZUBAT
-	db 15, FLAAFFY
-	db 17, FLAAFFY
-	db 17, FLAAFFY
+	db 31, MAREEP
+	db 32, ZUBAT
+	db 33, MAREEP
+	db 33, ZUBAT
+	db 33, FLAAFFY
+	db 34, FLAAFFY
+	db 34, FLAAFFY
 	ENDC
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_43
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
-	db 15, FLAAFFY
-	db 15, GIRAFARIG
-	db 17, PIDGEOTTO
-	db 15, MAREEP
-	db 16, VENONAT
-	db 17, PIDGEOTTO
-	db 17, PIDGEOTTO
+	db 31, FLAAFFY
+	db 31, GIRAFARIG
+	db 34, PIDGEOTTO
+	db 31, MAREEP
+	db 33, VENONAT
+	db 34, PIDGEOTTO
+	db 34, PIDGEOTTO
 	; day
-	db 15, FLAAFFY
-	db 15, GIRAFARIG
-	db 17, PIDGEOTTO
-	db 15, MAREEP
-	db 17, FLAAFFY
-	db 17, FLAAFFY
-	db 17, FLAAFFY
+	db 31, FLAAFFY
+	db 31, GIRAFARIG
+	db 34, PIDGEOTTO
+	db 31, MAREEP
+	db 34, FLAAFFY
+	db 34, FLAAFFY
+	db 34, FLAAFFY
 	; nite
-	db 15, FLAAFFY
-	db 15, GIRAFARIG
-	db 17, NOCTOWL
-	db 16, VENONAT
-	db 15, MAREEP
-	db 16, VENONAT
-	db 16, VENONAT
+	db 31, FLAAFFY
+	db 31, GIRAFARIG
+	db 34, NOCTOWL
+	db 33, VENONAT
+	db 31, MAREEP
+	db 33, VENONAT
+	db 33, VENONAT
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_44
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
-	db 23, TANGELA
-	db 22, WEEPINBELL
-	db 22, BELLSPROUT
-	db 24, LICKITUNG
-	db 24, WEEPINBELL
-	db 26, LICKITUNG
-	db 26, LICKITUNG
+	db 42, TANGELA
+	db 41, WEEPINBELL
+	db 41, BELLSPROUT
+	db 43, LICKITUNG
+	db 43, WEEPINBELL
+	db 44, LICKITUNG
+	db 44, LICKITUNG
 	; day
-	db 23, TANGELA
-	db 22, WEEPINBELL
-	db 22, BELLSPROUT
-	db 24, LICKITUNG
-	db 24, WEEPINBELL
-	db 26, LICKITUNG
-	db 26, LICKITUNG
+	db 42, TANGELA
+	db 41, WEEPINBELL
+	db 41, BELLSPROUT
+	db 43, LICKITUNG
+	db 43, WEEPINBELL
+	db 44, LICKITUNG
+	db 44, LICKITUNG
 	; nite
-	db 23, TANGELA
-	db 22, WEEPINBELL
-	db 22, BELLSPROUT
-	db 24, LICKITUNG
-	db 24, WEEPINBELL
-	db 26, LICKITUNG
-	db 26, LICKITUNG
+	db 42, TANGELA
+	db 41, WEEPINBELL
+	db 41, BELLSPROUT
+	db 43, LICKITUNG
+	db 43, WEEPINBELL
+	db 44, LICKITUNG
+	db 44, LICKITUNG
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_45
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 23, GEODUDE
-	db 23, GRAVELER
-	db 24, GLIGAR
-	db 20, TEDDIURSA
-	db 25, GRAVELER
-	db 27, GRAVELER
-	db 27, GRAVELER
+	db 42, GEODUDE
+	db 42, GRAVELER
+	db 43, GLIGAR
+	db 41, TEDDIURSA
+	db 43, GRAVELER
+	db 44, GRAVELER
+	db 44, GRAVELER
 	; day
-	db 23, GEODUDE
-	db 23, GRAVELER
-	db 24, GLIGAR
-	db 20, TEDDIURSA
-	db 25, GRAVELER
-	db 27, GRAVELER
-	db 27, GRAVELER
+	db 42, GEODUDE
+	db 42, GRAVELER
+	db 43, GLIGAR
+	db 41, TEDDIURSA
+	db 43, GRAVELER
+	db 44, GRAVELER
+	db 44, GRAVELER
 	; nite
-	db 23, GEODUDE
-	db 23, GRAVELER
-	db 24, GLIGAR
-	db 20, TEDDIURSA
-	db 25, GRAVELER
-	db 27, GRAVELER
-	db 27, GRAVELER
+	db 42, GEODUDE
+	db 42, GRAVELER
+	db 43, GLIGAR
+	db 41, TEDDIURSA
+	db 43, GRAVELER
+	db 44, GRAVELER
+	db 44, GRAVELER
 	ELIF DEF(_SILVER)
 	; morn
-	db 23, GEODUDE
-	db 23, GRAVELER
-	db 24, GRAVELER
-	db 20, PHANPY
-	db 25, GRAVELER
-	db 27, SKARMORY
-	db 27, SKARMORY
+	db 42, GEODUDE
+	db 42, GRAVELER
+	db 43, GRAVELER
+	db 41, PHANPY
+	db 43, GRAVELER
+	db 44, SKARMORY
+	db 44, SKARMORY
 	; day
-	db 23, GEODUDE
-	db 23, GRAVELER
-	db 24, GRAVELER
-	db 20, PHANPY
-	db 25, GRAVELER
-	db 27, SKARMORY
-	db 27, SKARMORY
+	db 42, GEODUDE
+	db 42, GRAVELER
+	db 43, GRAVELER
+	db 41, PHANPY
+	db 43, GRAVELER
+	db 44, SKARMORY
+	db 44, SKARMORY
 	; nite
-	db 23, GEODUDE
-	db 23, GRAVELER
-	db 24, GRAVELER
-	db 20, PHANPY
-	db 25, GRAVELER
-	db 27, SKARMORY
-	db 27, SKARMORY
+	db 42, GEODUDE
+	db 42, GRAVELER
+	db 43, GRAVELER
+	db 41, PHANPY
+	db 43, GRAVELER
+	db 44, SKARMORY
+	db 44, SKARMORY
 	ENDC
 	end_grass_wildmons
 
@@ -2297,7 +2297,7 @@ JohtoGrassWildMons:
 	db 2, GEODUDE
 	db 3, SPEAROW
 	db 3, JIGGLYPUFF
-	db 5, JIGGLYPUFF
+	db 4, JIGGLYPUFF
 	; day
 	db 3, GEODUDE
 	db 2, SPEAROW
@@ -2305,15 +2305,15 @@ JohtoGrassWildMons:
 	db 2, GEODUDE
 	db 3, SPEAROW
 	db 3, JIGGLYPUFF
-	db 5, JIGGLYPUFF
+	db 4, JIGGLYPUFF
 	; nite
 	db 3, GEODUDE
 	db 3, RATTATA
 	db 2, RATTATA
 	db 2, GEODUDE
-	db 4, GEODUDE
+	db 3, GEODUDE
 	db 3, JIGGLYPUFF
-	db 5, JIGGLYPUFF
+	db 4, JIGGLYPUFF
 	end_grass_wildmons
 
 	def_grass_wildmons SILVER_CAVE_OUTSIDE

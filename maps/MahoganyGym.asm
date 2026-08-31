@@ -42,7 +42,7 @@ MahoganyGymPryceScript:
 	setevent EVENT_BEAT_BOARDER_DOUGLAS
 	writetext PryceText_GlacierBadgeSpeech
 	promptbutton
-	verbosegiveitem TM_ICY_WIND
+	verbosegiveitem TM_BLIZZARD
 	iffalse MahoganyGym_NoRoomForIcyWind
 	setevent EVENT_GOT_TM16_ICY_WIND
 	writetext PryceText_IcyWindSpeech
@@ -212,11 +212,14 @@ PryceText_GlacierBadgeSpeech:
 	done
 
 PryceText_IcyWindSpeech:
-	text "That TM contains"
-	line "ICY WIND."
+	text "TM14 contains"
+	line "BLIZZARD."
 
-	para "It inflicts damage"
-	line "and lowers speed."
+	para "It's a powerful"
+	line "ICE-type attack"
+
+	para "that can freeze"
+	line "your foe solid."
 
 	para "It demonstrates"
 	line "the harshness of"

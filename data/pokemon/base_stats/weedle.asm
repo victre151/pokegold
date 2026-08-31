@@ -21,5 +21,5 @@ ENDC
 	dn EGG_BUG, EGG_BUG ; egg groups
 
 	; tm/hm learnset
-	tmhm
+	tmhm HEADBUTT, TAKE_DOWN, LEECH_LIFE, GIGA_DRAIN
 	; end

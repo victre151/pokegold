@@ -1,0 +1,40 @@
+TM pass notes (agent local — not for ROM)
+
+DONE:
+item_constants.asm — 50 TMs, moves.asm order
+  ICY_WIND removed, PURSUIT added (TM43)
+  Blizzard before Hyper Beam; Psychic before Night Shade before Double Team
+ICY_WIND stripped from all base_stats tmhm lines
+
+Gym TM numbers (text updated):
+  Falkner Wing Attack TM05 | Bugsy Leech Life TM29 | Whitney Take Down TM10
+  Morty Night Shade TM24 | Chuck Jump Kick TM07 | Jasmine Iron Tail TM45
+  Pryce Blizzard TM14 | Clair Outrage TM36
+
+Johto / Kanto world locations — applied (see prior notes)
+
+Species tmhm — STRICT offtype pass (latest)
+  Rule: keep if (1) level-up TM/HM, (2) STAB, (3) universal Normal utility
+       (Toxic/Mist/Disable/etc), (4) HM by type gate, or (5) short classic list.
+  Level-up TM/HM always mirrored into species tmhm (verified missing=0).
+  Classic offtype only (move-specific, not whole types):
+    Water → Blizzard, Ice Punch, Rain Dance, Mist, Haze
+    Dragon → Blizzard, Ice Punch, Fire Punch, Wing Attack (+ water HMs)
+    Fire → Solarbeam, Sunny Day, Earthquake
+    Fighting → elemental punches
+    Dark → Night Shade, Nightmare, Spite
+    Ghost → Pursuit
+    Rock/Ground/Steel → Earthquake, Fissure, Sandstorm
+    Grass/Bug/Poison powders + Grass Sunny Day / Bug Sweet Scent
+  Dropped stretches: Zap Cannon on Gyarados, Rain Dance on Ampharos,
+  Sunny Day on Arbok/secondary Dragons, Psychic/Leech Life/EQ unless STAB or level-up.
+  Note: custom learnsets (e.g. Caterpie Giga Drain, Bulbasaur EQ, Meganium
+  Psychic/Iron Tail) force those TMs onto tmhm even if offtype.
+
+STRIPPED (not TMs anymore):
+  CURSE ATTRACT SWAGGER ENDURE HIDDEN_POWER MUD_SLAP SWIFT ROCK_SMASH
+  THIEF DEFENSE_CURL DIG THUNDER FIRE_BLAST SHADOW_BALL FURY_CUTTER
+  SLUDGE_BOMB STEEL_WING DRAGONBREATH ROLLOUT (+ ICY_WIND earlier)
+
+NOTE: PowerShell Set-Content UTF-16 corrupted maps once. Use
+[IO.File]::WriteAllText(..., UTF8 no BOM) for batch file writes.

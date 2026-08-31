@@ -208,7 +208,7 @@ TeamRocketBaseB3FDireHit:
 	itemball DIRE_HIT
 
 TeamRocketBaseB3FProtein:
-	itemball PROTEIN
+	itemball TM_DYNAMICPUNCH
 
 TeamRocketBaseB3FIceHeal:
 	itemball ICE_HEAL

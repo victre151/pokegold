@@ -74,7 +74,7 @@ BlackthornGymClairScript:
 	iftrue .GotTM24
 	writetext BlackthornGymClairText_YouKeptMeWaiting
 	promptbutton
-	verbosegiveitem TM_DRAGONBREATH
+	verbosegiveitem TM_OUTRAGE
 	iffalse .BagFull
 	setevent EVENT_GOT_TM24_DRAGONBREATH
 	writetext BlackthornGymClairText_DescribeTM24
@@ -253,16 +253,19 @@ BlackthornGymClairText_YouKeptMeWaiting:
 
 BlackthornGymText_ReceivedTM24: ; unreferenced
 	text "<PLAYER> received"
-	line "TM24."
+	line "TM36."
 	done
 
 BlackthornGymClairText_DescribeTM24:
-	text "That contains"
-	line "DRAGONBREATH."
+	text "TM36 contains"
+	line "OUTRAGE."
 
-	para "No, it doesn't"
-	line "have anything to"
-	cont "do with my breath."
+	para "It's a powerful"
+	line "DRAGON-type attack,"
+
+	para "but your #MON"
+	line "will become con-"
+	cont "fused afterward."
 
 	para "If you don't want"
 	line "it, you don't have"

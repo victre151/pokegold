@@ -57,7 +57,7 @@ DragonsDenB1FDragonFangScript:
 	specialphonecall SPECIALCALL_MASTERBALL
 	writetext DragonShrineRisingBadgeExplanationText
 	promptbutton
-	verbosegiveitem TM_DRAGONBREATH, 1
+	verbosegiveitem TM_EXTREMESPEED, 1
 	iffalse .ClairLastText
 	setevent EVENT_GOT_TM24_DRAGONBREATH
 	writetext ClairText_DescribeDragonbreathDragonDen
@@ -163,16 +163,15 @@ DragonShrineRisingBadgeExplanationText:
 
 Text_ReceivedTM24: ; unreferenced
 	text "<PLAYER> received"
-	line "TM24."
+	line "TM50."
 	done
 
 ClairText_DescribeDragonbreathDragonDen:
 	text "That contains"
-	line "DRAGONBREATH."
+	line "EXTREMESPEED."
 
-	para "No, it doesn't"
-	line "have anything to"
-	cont "do with my breath."
+	para "It always strikes"
+	line "first."
 
 	para "If you don't want"
 	line "it, you don't have"

@@ -17,5 +17,5 @@
 	dn EGG_NONE, EGG_NONE ; egg groups
 
 	; tm/hm learnset
-	tmhm
+	tmhm TAKE_DOWN, PSYCHIC_M, NIGHT_SHADE, DOUBLE_TEAM
 	; end

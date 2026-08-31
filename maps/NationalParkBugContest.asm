@@ -110,7 +110,7 @@ NationalParkBugContestParlyzHeal:
 	itemball PARLYZ_HEAL
 
 NationalParkBugContestTMDig:
-	itemball TM_DIG
+	itemball TM_SLEEP_POWDER
 
 NationalParkBugContestHiddenFullHeal:
 	hiddenitem FULL_HEAL, EVENT_NATIONAL_PARK_HIDDEN_FULL_HEAL

@@ -13,7 +13,7 @@ HiddenPowerGuy:
 	iftrue .AlreadyGotItem
 	writetext HiddenPowerGuyText1
 	promptbutton
-	verbosegiveitem TM_HIDDEN_POWER
+	verbosegiveitem TM_RETURN
 	iffalse .Done
 	setevent EVENT_GOT_TM10_HIDDEN_POWER
 	writetext HiddenPowerGuyText2
@@ -49,16 +49,13 @@ HiddenPowerGuyText1:
 
 HiddenPowerGuyText2:
 	text "Do you see it? It"
-	line "is HIDDEN POWER!"
+	line "is RETURN!"
 
-	para "It draws out the"
-	line "power of #MON"
-	cont "for attacking."
+	para "The happier your"
+	line "#MON, the more"
 
-	para "Remember this: its"
-	line "type and power de-"
-	cont "pend on the #-"
-	cont "MON using it."
+	para "damage this move"
+	line "will deal."
 	done
 
 HiddenPowerGuyText3:

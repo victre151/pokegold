@@ -21,5 +21,5 @@ ENDC
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 
 	; tm/hm learnset
-	tmhm
+	tmhm HEADBUTT, TAKE_DOWN, EARTHQUAKE, DOUBLE_TEAM
 	; end

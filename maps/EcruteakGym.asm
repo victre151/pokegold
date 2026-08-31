@@ -41,7 +41,7 @@ EcruteakGymMortyScript:
 	setevent EVENT_BEAT_MEDIUM_GRACE
 	writetext MortyText_FogBadgeSpeech
 	promptbutton
-	verbosegiveitem TM_SHADOW_BALL
+	verbosegiveitem TM_NIGHT_SHADE
 	iffalse .NoRoomForShadowBall
 	setevent EVENT_GOT_TM30_SHADOW_BALL
 	writetext MortyText_ShadowBallSpeech
@@ -205,11 +205,14 @@ MortyText_FogBadgeSpeech:
 	done
 
 MortyText_ShadowBallSpeech:
-	text "It's SHADOW BALL."
-	line "It causes damage"
+	text "TM24 contains"
+	line "NIGHT SHADE."
 
-	para "and may reduce"
-	line "SPCL.DEF."
+	para "It always inflicts"
+	line "damage equal to"
+
+	para "your #MON's"
+	line "level."
 
 	para "Use it if it"
 	line "appeals to you."

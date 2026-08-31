@@ -41,7 +41,7 @@ AzaleaGymBugsyScript:
 	setevent EVENT_BEAT_BUG_CATCHER_JOSH
 	writetext BugsyText_HiveBadgeSpeech
 	promptbutton
-	verbosegiveitem TM_FURY_CUTTER
+	verbosegiveitem TM_LEECH_LIFE
 	iffalse .NoRoomForFuryCutter
 	setevent EVENT_GOT_TM49_FURY_CUTTER
 	writetext BugsyText_FuryCutterSpeech
@@ -202,19 +202,15 @@ BugsyText_HiveBadgeSpeech:
 	done
 
 BugsyText_FuryCutterSpeech:
-	text "TM49 contains"
-	line "FURY CUTTER."
+	text "TM29 contains"
+	line "LEECH LIFE."
 
-	para "If you don't miss,"
-	line "it gets stronger"
-	cont "every turn."
+	para "It drains HP from"
+	line "the foe while it"
+	cont "deals damage."
 
-	para "The longer your"
-	line "battle goes, the"
-	cont "better it gets."
-
-	para "Isn't that great?"
-	line "I discovered it!"
+	para "Bug #MON can put"
+	line "it to great use!"
 	done
 
 BugsyText_BugMonsAreDeep:

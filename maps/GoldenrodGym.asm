@@ -64,7 +64,7 @@ GoldenrodGymWhitneyScript:
 .GotPlainBadge:
 	writetext WhitneyPlainBadgeText
 	promptbutton
-	verbosegiveitem TM_ATTRACT
+	verbosegiveitem TM_TAKE_DOWN
 	iffalse .NoRoomForAttract
 	setevent EVENT_GOT_TM45_ATTRACT
 	writetext WhitneyAttractText
@@ -249,15 +249,14 @@ WhitneyPlainBadgeText:
 	done
 
 WhitneyAttractText:
-	text "It's ATTRACT!"
-	line "It makes full use"
+	text "TM10 contains"
+	line "TAKE DOWN!"
 
-	para "of a #MON's"
-	line "charm."
+	para "It's a strong"
+	line "NORMAL-type attack,"
 
-	para "Isn't it just per-"
-	line "fect for a cutie"
-	cont "like me?"
+	para "but you'll take a"
+	line "little damage too."
 	done
 
 WhitneyGoodCryText:

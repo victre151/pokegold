@@ -1,6 +1,6 @@
-DEF GOLDENRODGAMECORNER_TM25_COINS      EQU 5500
-DEF GOLDENRODGAMECORNER_TM14_COINS      EQU 5500
-DEF GOLDENRODGAMECORNER_TM38_COINS      EQU 5500
+DEF GOLDENRODGAMECORNER_TM06_COINS      EQU 5500
+DEF GOLDENRODGAMECORNER_TM15_COINS      EQU 5500
+DEF GOLDENRODGAMECORNER_TM46_COINS      EQU 5500
 DEF GOLDENRODGAMECORNER_ABRA_COINS      EQU 200
 DEF GOLDENRODGAMECORNER_SANDSHREW_COINS EQU 700
 DEF GOLDENRODGAMECORNER_EKANS_COINS     EQU 700
@@ -40,42 +40,42 @@ GoldenrodGameCornerTMVendor_LoopScript:
 	loadmenu GoldenrodGameCornerTMVendorMenuHeader
 	verticalmenu
 	closewindow
-	ifequal 1, .Thunder
-	ifequal 2, .Blizzard
-	ifequal 3, .FireBlast
+	ifequal 1, .MegaKick
+	ifequal 2, .HyperBeam
+	ifequal 3, .CrossChop
 	sjump GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 
-.Thunder:
-	checkcoins GOLDENRODGAMECORNER_TM25_COINS
+.MegaKick:
+	checkcoins GOLDENRODGAMECORNER_TM06_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
-	getitemname STRING_BUFFER_3, TM_THUNDER
+	getitemname STRING_BUFFER_3, TM_MEGA_KICK
 	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
 	iffalse GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
-	giveitem TM_THUNDER
+	giveitem TM_MEGA_KICK
 	iffalse GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
-	takecoins GOLDENRODGAMECORNER_TM25_COINS
+	takecoins GOLDENRODGAMECORNER_TM06_COINS
 	sjump GoldenrodGameCornerTMVendor_FinishScript
 
-.Blizzard:
-	checkcoins GOLDENRODGAMECORNER_TM14_COINS
+.HyperBeam:
+	checkcoins GOLDENRODGAMECORNER_TM15_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
-	getitemname STRING_BUFFER_3, TM_BLIZZARD
+	getitemname STRING_BUFFER_3, TM_HYPER_BEAM
 	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
 	iffalse GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
-	giveitem TM_BLIZZARD
+	giveitem TM_HYPER_BEAM
 	iffalse GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
-	takecoins GOLDENRODGAMECORNER_TM14_COINS
+	takecoins GOLDENRODGAMECORNER_TM15_COINS
 	sjump GoldenrodGameCornerTMVendor_FinishScript
 
-.FireBlast:
-	checkcoins GOLDENRODGAMECORNER_TM38_COINS
+.CrossChop:
+	checkcoins GOLDENRODGAMECORNER_TM46_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
-	getitemname STRING_BUFFER_3, TM_FIRE_BLAST
+	getitemname STRING_BUFFER_3, TM_CROSS_CHOP
 	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
 	iffalse GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
-	giveitem TM_FIRE_BLAST
+	giveitem TM_CROSS_CHOP
 	iffalse GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
-	takecoins GOLDENRODGAMECORNER_TM38_COINS
+	takecoins GOLDENRODGAMECORNER_TM46_COINS
 	sjump GoldenrodGameCornerTMVendor_FinishScript
 
 GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript:
@@ -123,9 +123,9 @@ GoldenrodGameCornerTMVendorMenuHeader:
 .MenuData:
 	db STATICMENU_CURSOR ; flags
 	db 4 ; items
-	db "TM25    5500@"
-	db "TM14    5500@"
-	db "TM38    5500@"
+	db "TM06    5500@"
+	db "TM15    5500@"
+	db "TM46    5500@"
 	db "CANCEL@"
 
 GoldenrodGameCornerPrizeMonVendorScript:

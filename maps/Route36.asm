@@ -86,7 +86,7 @@ Route36RockSmashGuyScript:
 .ClearedSudowoodo:
 	writetext RockSmashGuyText2
 	promptbutton
-	verbosegiveitem TM_ROCK_SMASH
+	verbosegiveitem TM_ICE_PUNCH
 	iffalse .NoRoomForTM
 	setevent EVENT_GOT_TM08_ROCK_SMASH
 .AlreadyGotRockSmash:
@@ -314,17 +314,16 @@ Text_ReceivedTM08: ; unreferenced
 
 RockSmashGuyText3:
 	text "That happens to be"
-	line "ROCK SMASH."
+	line "ICE PUNCH."
 
-	para "You can shatter"
-	line "rocks with just a"
+	para "It's a solid ICE-"
+	line "type punch that"
 
-	para "single well-aimed"
-	line "smack."
+	para "can freeze the"
+	line "foe solid."
 
-	para "If any rocks are"
-	line "in your way, just"
-	cont "smash 'em up!"
+	para "Keep it handy for"
+	line "tough battles!"
 	done
 
 Route36LassText:

@@ -179,7 +179,6 @@ PoliwagEggMoves:
 
 AbraEggMoves:
 	db LIGHT_SCREEN
-	db ENCORE
 	db BARRIER
 	db -1 ; end
 
@@ -187,12 +186,10 @@ MachopEggMoves:
 	db LIGHT_SCREEN
 	db MEDITATE
 	db ROLLING_KICK
-	db ENCORE
 	db -1 ; end
 
 BellsproutEggMoves:
 	db SWORDS_DANCE
-	db ENCORE
 	db REFLECT
 	db SYNTHESIS
 	db LEECH_LIFE
@@ -250,7 +247,6 @@ SeelEggMoves:
 	db DISABLE
 	db PECK
 	db SLAM
-	db ENCORE
 	db -1 ; end
 
 GrimerEggMoves:
@@ -503,7 +499,6 @@ PichuEggMoves:
 	db REVERSAL
 	db BIDE
 	db PRESENT
-	db ENCORE
 	db DOUBLESLAP
 	db -1 ; end
 
@@ -564,7 +559,6 @@ SudowoodoEggMoves:
 HoppipEggMoves:
 	db CONFUSION
 	db GROWL
-	db ENCORE
 	db DOUBLE_EDGE
 	db REFLECT
 	db AMNESIA
