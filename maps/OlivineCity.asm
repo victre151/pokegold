@@ -236,7 +236,7 @@ OlivineCityStandingYoungsterPokedexText:
 	done
 
 OlivineCitySailor2Text:
-	text "Hello, laddie!"
+	text "Hello, there!"
 	line "The sea is sweet!"
 
 	para "Sing with me! "

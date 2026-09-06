@@ -161,8 +161,8 @@ SwimmermSimonAfterBattleText:
 	done
 
 SwimmermRandallSeenText:
-	text "A young guy like"
-	line "you should swim."
+	text "A kid like you"
+	line "should swim."
 
 	para "Don't SURF on your"
 	line "#MON."

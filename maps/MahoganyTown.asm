@@ -140,7 +140,7 @@ MahoganyTownRageCandyBarMerchantReturnsMovement:
 	step_end
 
 RageCandyBarMerchantTryOneText:
-	text "Hi, sonny boy! I"
+	text "Hi there! I"
 	line "see you're new in"
 	cont "MAHOGANY TOWN."
 
@@ -179,7 +179,7 @@ RageCandyBarMerchantSoldOutText:
 
 	para "I'm packing up."
 	line "Don't bother me,"
-	cont "sonny boy."
+	cont "kid."
 	done
 
 MahoganyTownGrampsText:

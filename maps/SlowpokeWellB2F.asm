@@ -32,22 +32,20 @@ SlowpokeWellB2FTMRainDance:
 
 SlowpokeWellB2FGymGuideText:
 	text "I'm waiting to see"
-	line "SLOWPOKE's moment"
-	cont "of evolution."
+	line "SLOWPOKE evolve."
 
-	para "Through observa-"
-	line "tion, I made a new"
-	cont "discovery."
+	para "When they grow,"
+	line "some become"
+	cont "SLOWBRO."
 
-	para "A SLOWPOKE with a"
-	line "KING'S ROCK often"
+	para "Others become"
+	line "SLOWKING."
 
-	para "gets bitten by a"
-	line "SHELLDER."
+	para "A KING'S ROCK can"
+	line "make foes flinch."
 
-	para "Here, I'll share a"
-	line "KING'S ROCK with"
-	cont "you."
+	para "Here, I'll share"
+	line "one with you."
 	done
 
 SlowpokeWellB2FGymGuideText_GotKingsRock:

@@ -874,11 +874,11 @@ _OakRating05::
 	done
 
 _OakRating06::
-	text "To evolve, some"
-	line "#MON grow,"
+	text "To evolve, most"
+	line "#MON grow up."
 
-	para "others use the"
-	line "effects of STONES."
+	para "EEVEE needs"
+	line "special stones."
 	done
 
 _OakRating07::

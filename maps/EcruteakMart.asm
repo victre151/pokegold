@@ -28,11 +28,9 @@ EcruteakMartSuperNerdText:
 	line "EEVEE turned into"
 	cont "an UMBREON."
 
-	para "I wonder why? We"
-	line "both were raising"
-
-	para "our EEVEE in the"
-	line "same way…"
+	para "I used a SUN"
+	line "STONE. My friend"
+	cont "used a MOON STONE."
 	done
 
 EcruteakMartGrannyText:

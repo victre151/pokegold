@@ -391,8 +391,8 @@ XAccuracyDesc:
 	next "(1 BTL)@"
 
 LeafStoneDesc:
-	db   "Evolves certain"
-	next "kinds of #MON.@"
+	db   "A peculiar stone."
+	next "It has no effect.@"
 
 MetalPowderDesc:
 	db   "Raises DEFENSE of"
@@ -886,8 +886,8 @@ FriendBallDesc:
 	next "#MON friendly.@"
 
 MoonBallDesc:
-	db   "A BALL for MOON"
-	next "STONE evolvers.@"
+	db   "A BALL for #MON"
+	next "found at night.@"
 
 LoveBallDesc:
 	db   "For catching the"

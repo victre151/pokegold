@@ -53,19 +53,18 @@ GoldenrodDeptStore4FBugCatcherText:
 
 GoldenrodDeptStore4FGameboyKidText:
 	text "Some #MON"
-	line "evolve only by"
+	line "evolve when they"
 
-	para "being traded via a"
-	line "Game Link cable."
+	para "grow to certain"
+	line "levels."
 
-	para "I know of four:"
-	line "MACHOKE, KADABRA,"
+	para "MACHOKE, KADABRA,"
+	line "HAUNTER and"
+	cont "GRAVELER"
 
-	para "HAUNTER and, um,"
-	line "GRAVELER."
-
-	para "I heard there are"
-	line "others too."
+	para "all evolve that"
+	line "way if you train"
+	cont "them."
 	done
 
 GoldenrodDeptStore4FDirectoryText:

@@ -24,7 +24,7 @@ BillScript:
 	writetext ReceivedEeveeText
 	playsound SFX_CAUGHT_MON
 	waitsfx
-	givepoke EEVEE, 20
+	givepoke PORYGON, 15
 	setevent EVENT_GOT_EEVEE
 	writetext BillEeveeMayEvolveText
 	waitbutton
@@ -108,21 +108,20 @@ BillsHouseRadio:
 
 BillTakeThisEeveeText:
 	text "BILL: Hi, <PLAYER>!"
-	line "Do us a favor and"
-	cont "take this EEVEE."
-
-	para "It came over when"
-	line "I was adjusting"
-	cont "the TIME CAPSULE."
-
-	para "Someone has to"
-	line "take care of it,"
-
-	para "but I don't like"
-	line "being outside."
-
+	line "Do me a favor and"
+	
+	cont "take this PORYGON."
+	para "I've got too many."
+	line "They help me run"
+	
+	cont "the PC system."
+	para "This might help"
+	line "you with your"
+	
+	cont "#DEX."
 	para "Can I count on you"
-	line "to play with it,"
+	line "to take it,"
+	
 	cont "<PLAYER>?"
 	done
 
@@ -131,7 +130,7 @@ BillImCountingOnYouText:
 	line "Way to go, hero!"
 
 	para "You're the real"
-	line "deal, dude!"
+	line "deal!"
 
 	para "OK, I'm counting"
 	line "on you. Take good"
@@ -140,15 +139,17 @@ BillImCountingOnYouText:
 
 ReceivedEeveeText:
 	text "<PLAYER> received"
-	line "EEVEE!"
+	line "PORYGON!"
 	done
 
 BillEeveeMayEvolveText:
-	text "BILL: PROF.ELM"
-	line "claims EEVEE may"
+	text "BILL: PORYGON was"
+	line "made for PC work,"
+	cont "so I had extras."
 
-	para "evolve in new and"
-	line "unknown ways."
+	para "Treat it well. It"
+	line "may even evolve"
+	cont "if you train it."
 	done
 
 BillPartyFullText:

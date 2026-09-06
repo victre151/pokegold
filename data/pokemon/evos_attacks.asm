@@ -1118,7 +1118,7 @@ WigglytuffEvosAttacks:
 	db 0 ; no more level-up moves
 
 ZubatEvosAttacks:
-	db EVOLVE_LEVEL, 22, GOLBAT
+	db EVOLVE_LEVEL, 25, GOLBAT
 	db 0 ; no more evolutions
 	db 1, TACKLE
 	db 1, PECK
@@ -3205,7 +3205,7 @@ KangaskhanEvosAttacks:
 	db 0 ; no more level-up moves
 
 HorseaEvosAttacks:
-	db EVOLVE_LEVEL, 32, SEADRA
+	db EVOLVE_LEVEL, 25, SEADRA
 	db 0 ; no more evolutions
 	db 1, TACKLE
 	db 1, BUBBLE
