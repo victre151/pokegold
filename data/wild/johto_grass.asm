@@ -1,6 +1,4 @@
 ; Johto Pokemon in grass
-; Habitats (FR/LG Pokedex): grassland / forest / waters-edge / sea / cave / mountain / rough / urban
-; Style: pokered diversity â€” theme commons in slots 1-3, habitat fillers mid, rares in 6-7
 
 JohtoGrassWildMons:
 
