@@ -132,15 +132,22 @@ Pokegear_LoadGFX:
 	call GetWorldMapLocation
 	cp LANDMARK_FAST_SHIP
 	jr z, .ssaqua
-	ld hl, ChrisSpriteGFX
+	farcall GetPlayerIcon
+	ld h, d
+	ld l, e
+	push hl
+	push bc
 	ld de, vTiles0 tile $10
+	ld a, b
 	ld bc, 4 tiles
-	ld a, BANK(ChrisSpriteGFX)
 	call FarCopyBytes
-	ld hl, ChrisSpriteGFX + 12 tiles
+	pop bc
+	pop hl
+	ld de, 12 tiles
+	add hl, de
 	ld de, vTiles0 tile $14
+	ld a, b
 	ld bc, 4 tiles
-	ld a, BANK(ChrisSpriteGFX)
 	call FarCopyBytes
 	ret
 
@@ -2487,7 +2494,14 @@ Pokedex_GetArea:
 	add $78 ; where the player's sprite is loaded
 	ld [hli], a ; tile id
 	inc de
-	xor a ; PAL_OW_RED
+	ld a, PAL_OW_YELLOW
+	ld b, a
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	jr z, .player_palette
+	ld b, PAL_OW_BLUE
+.player_palette
+	ld a, b
 	ld [hli], a ; attributes
 	jr .ShowPlayerLoop
 
@@ -2541,8 +2555,7 @@ Pokedex_GetArea:
 	ld a, [wTownMapPlayerIconLandmark]
 	cp LANDMARK_FAST_SHIP
 	jr z, .FastShip
-	ld de, ChrisSpriteGFX
-	ld b, BANK(ChrisSpriteGFX)
+	farcall GetPlayerIcon
 	ret
 
 .FastShip:
@@ -2678,16 +2691,22 @@ TownMapMon:
 TownMapPlayerIcon:
 ; Draw the player icon at town map location in a
 	push af
-	ld de, ChrisSpriteGFX
+	farcall GetPlayerIcon
+	push de
+	push bc
 ; Standing icon
 	ld hl, vTiles0 tile $10
-	lb bc, BANK(ChrisSpriteGFX), 4
+	ld c, 4
 	call Request2bpp
+	pop bc
+	pop de
 ; Walking icon
-	ld de, ChrisSpriteGFX + 12 tiles
+	ld hl, 12 tiles
+	add hl, de
+	ld d, h
+	ld e, l
 	ld hl, vTiles0 tile $14
-	lb bc, BANK(ChrisSpriteGFX), 4
-	ld a, BANK(ChrisSpriteGFX) ; does nothing
+	ld c, 4
 	call Request2bpp
 ; Animation/palette
 	depixel 0, 0

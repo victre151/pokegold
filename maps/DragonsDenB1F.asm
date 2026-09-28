@@ -57,7 +57,7 @@ DragonsDenB1FDragonFangScript:
 	specialphonecall SPECIALCALL_MASTERBALL
 	writetext DragonShrineRisingBadgeExplanationText
 	promptbutton
-	verbosegiveitem TM_EXTREMESPEED, 1
+	verbosegiveitem TM_OUTRAGE, 1
 	iffalse .ClairLastText
 	setevent EVENT_GOT_TM24_DRAGONBREATH
 	writetext ClairText_DescribeDragonbreathDragonDen
@@ -168,10 +168,10 @@ Text_ReceivedTM24: ; unreferenced
 
 ClairText_DescribeDragonbreathDragonDen:
 	text "That contains"
-	line "EXTREMESPEED."
+	line "OUTRAGE."
 
-	para "It always strikes"
-	line "first."
+	para "It unleashes a"
+	line "furious attack."
 
 	para "If you don't want"
 	line "it, you don't have"

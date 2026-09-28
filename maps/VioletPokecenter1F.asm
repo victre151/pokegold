@@ -24,7 +24,35 @@ VioletPokecenter1F_ElmsAideScript:
 	iffalse .RefusedEgg
 	readvar VAR_PARTYCOUNT
 	ifequal PARTY_LENGTH, .PartyFull
-	giveegg TOGEPI, EGG_LEVEL
+	random 6
+	ifequal 0, .GiveCleffaEgg
+	ifequal 1, .GiveIgglybuffEgg
+	ifequal 2, .GiveTyrogueEgg
+	ifequal 3, .GiveSmoochumEgg
+	ifequal 4, .GiveElekidEgg
+	giveegg MAGBY, EGG_LEVEL
+	sjump .GotEgg
+
+.GiveCleffaEgg:
+	giveegg CLEFFA, EGG_LEVEL
+	sjump .GotEgg
+
+.GiveIgglybuffEgg:
+	giveegg IGGLYBUFF, EGG_LEVEL
+	sjump .GotEgg
+
+.GiveTyrogueEgg:
+	giveegg TYROGUE, EGG_LEVEL
+	sjump .GotEgg
+
+.GiveSmoochumEgg:
+	giveegg SMOOCHUM, EGG_LEVEL
+	sjump .GotEgg
+
+.GiveElekidEgg:
+	giveegg ELEKID, EGG_LEVEL
+
+.GotEgg:
 	getstring STRING_BUFFER_4, .eggname
 	scall .AideGivesEgg
 	setevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE

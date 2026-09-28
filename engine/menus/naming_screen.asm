@@ -80,7 +80,7 @@ NamingScreenJumptable:
 	dw .Rival
 	dw .Mom
 	dw .Box
-	dw .Pokemon
+	dw .Rival2
 	dw .Pokemon
 	dw .Pokemon
 	assert_table_length NUM_NAMING_SCREEN_TYPES
@@ -121,7 +121,7 @@ NamingScreenJumptable:
 	db "NICKNAME?@"
 
 .Player:
-	ld de, ChrisSpriteGFX
+	farcall GetPlayerIcon
 	call .LoadSprite
 	hlcoord 5, 2
 	ld de, .PlayerNameString
@@ -134,6 +134,7 @@ NamingScreenJumptable:
 
 .Rival:
 	ld de, RivalSpriteGFX
+	ld b, BANK(RivalSpriteGFX)
 	call .LoadSprite
 	hlcoord 5, 2
 	ld de, .RivalNameString
@@ -144,8 +145,28 @@ NamingScreenJumptable:
 .RivalNameString:
 	db "RIVAL'S NAME?@"
 
+.Rival2:
+	ld de, KrisSpriteGFX
+	ld b, BANK(KrisSpriteGFX)
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	jr z, .rival2_sprite
+	ld de, ChrisSpriteGFX
+	ld b, BANK(ChrisSpriteGFX)
+.rival2_sprite
+	call .LoadSprite
+	hlcoord 5, 2
+	ld de, .Rival2NameString
+	call PlaceString
+	call .StoreSpriteIconParams
+	ret
+
+.Rival2NameString:
+	db "RIVAL'S NAME?@"
+
 .Mom:
 	ld de, MomSpriteGFX
+	ld b, BANK(MomSpriteGFX)
 	call .LoadSprite
 	hlcoord 5, 2
 	ld de, .MomNameString
@@ -183,20 +204,21 @@ NamingScreenJumptable:
 .LoadSprite:
 	push de
 	ld hl, vTiles0 tile $00
-	lb bc, BANK(ChrisSpriteGFX), 4
+	ld c, 4
+	push bc
 	call Request2bpp
-	pop de
+	pop bc
 	ld hl, 12 tiles
 	add hl, de
 	ld e, l
 	ld d, h
 	ld hl, vTiles0 tile $04
-	lb bc, BANK(ChrisSpriteGFX), 4
 	call Request2bpp
 	xor a ; SPRITE_ANIM_DICT_DEFAULT and tile offset $00
 	ld hl, wSpriteAnimDict
 	ld [hli], a
 	ld [hl], a
+	pop de
 	depixel 4, 4, 4, 0
 	ld a, SPRITE_ANIM_OBJ_RED_WALK
 	call InitSpriteAnimStruct

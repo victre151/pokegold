@@ -6,8 +6,9 @@ TrainerPalettes:
 
 	table_width COLOR_SIZE * 2
 
-PlayerPalette: ; Chris uses the same colors as Cal
-INCBIN "gfx/trainers/cal.gbcpal", middle_colors
+PlayerPalette: ; Gold: vanilla flesh with a yellow cap accent
+	RGB 31, 19, 10
+	RGB 31, 22, 00
 INCBIN "gfx/trainers/falkner.gbcpal", middle_colors
 INCBIN "gfx/trainers/whitney.gbcpal", middle_colors
 INCBIN "gfx/trainers/bugsy.gbcpal", middle_colors
@@ -74,5 +75,12 @@ INCBIN "gfx/trainers/red.gbcpal", middle_colors
 INCBIN "gfx/trainers/blue.gbcpal", middle_colors
 INCBIN "gfx/trainers/officer.gbcpal", middle_colors
 INCBIN "gfx/trainers/grunt_f.gbcpal", middle_colors
+; RIVAL3 (Gold)
+	RGB 31, 19, 10
+	RGB 31, 22, 00
+INCBIN "gfx/trainers/falkner.gbcpal", middle_colors
 
 	assert_table_length NUM_TRAINER_CLASSES + 1
+
+KrisPalette:
+INCBIN "gfx/trainers/falkner.gbcpal", middle_colors

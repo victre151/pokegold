@@ -70,6 +70,8 @@ TrainerEncounterMusic::
 	db MUSIC_RIVAL_ENCOUNTER       ; blue
 	db MUSIC_HIKER_ENCOUNTER       ; officer
 	db MUSIC_ROCKET_ENCOUNTER      ; gruntf
+	db MUSIC_RIVAL_ENCOUNTER       ; rival3
+	db MUSIC_RIVAL_ENCOUNTER       ; rival4
 	assert_table_length NUM_TRAINER_CLASSES + 1
 	db MUSIC_HIKER_ENCOUNTER       ; unused
 	db MUSIC_HIKER_ENCOUNTER       ; unused

@@ -69,4 +69,5 @@ TrainerPicPointers::
 	dba_pic BluePic
 	dba_pic OfficerPic
 	dba_pic GruntfPic
-	assert_table_length NUM_TRAINER_CLASSES
+	; RIVAL3 and RIVAL4 load their raw player portraits directly in GetTrainerPic.
+	assert_table_length NUM_TRAINER_CLASSES - 2

@@ -14,7 +14,11 @@ HallOfFame::
 	ld hl, wStatusFlags
 	set STATUSFLAGS_HALL_OF_FAME_F, [hl]
 
-; BUG: Entering the Hall of Fame without a save file can corrupt the PC boxes (see docs/bugs_and_glitches.md)
+	ld a, [wSavedAtLeastOnce]
+	and a
+	jr nz, .saved
+	farcall ErasePreviousSave
+.saved
 
 	ld hl, wHallOfFameCount
 	ld a, [hl]
@@ -524,11 +528,7 @@ HOF_AnimatePlayerPic:
 	ld a, ' '
 	call ByteFill
 
-	ld hl, ChrisBackpic
-	ld de, vTiles2 tile $31
-	ld b, BANK(ChrisBackpic)
-	ld c, 7 * 7
-	predef DecompressGet2bpp
+	farcall GetPlayerBackpic
 
 	ld a, $31
 	ldh [hGraphicStartTile], a
@@ -608,3 +608,131 @@ HOF_AnimatePlayerPic:
 
 .PlayTime:
 	db "PLAY TIME@"
+
+
+SECTION "Kris Player Graphics", ROMX
+
+GetPlayerIcon::
+; Return the standing/walking icon graphics and bank for the chosen player.
+	ld de, ChrisSpriteGFX
+	ld b, BANK(ChrisSpriteGFX)
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	ret z
+	ld de, KrisSpriteGFX
+	ld b, BANK(KrisSpriteGFX)
+	ret
+
+GetCardPic::
+; Load the chosen player portrait and the shared Trainer Card tiles.
+	ld hl, ChrisCardPic
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	jr z, .portrait
+	ld hl, KrisCardPic
+.portrait
+	ld de, vTiles2
+	ld bc, $23 tiles
+	ld a, BANK(ChrisCardPic)
+	call FarCopyBytes
+	ld hl, TrainerCardGFX
+	ld de, vTiles2 tile $23
+	ld bc, 6 tiles
+	ld a, BANK(TrainerCardGFX)
+	call FarCopyBytes
+	ret
+
+DrawIntroPlayerPic::
+; Draw the chosen player portrait at (6,4).
+	ld de, GoldPic
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	jr z, .pic
+	ld de, KrisPic
+.pic
+	ld hl, vTiles2
+	ld b, BANK(GoldPic)
+	ld c, 7 * 7
+	call Get2bpp
+	xor a
+	ldh [hGraphicStartTile], a
+	hlcoord 6, 4
+	lb bc, 7, 7
+	predef PlaceGraphic
+	ret
+
+DrawIntroRival2Pic::
+; Draw Rival 2's opposite-gender portrait at (6,4).
+	ld de, KrisPic
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	jr z, .pic
+	ld de, GoldPic
+.pic
+	ld hl, vTiles2
+	ld b, BANK(GoldPic)
+	ld c, 7 * 7
+	call Get2bpp
+	xor a
+	ldh [hGraphicStartTile], a
+	hlcoord 6, 4
+	lb bc, 7, 7
+	predef PlaceGraphic
+	ret
+
+GetPlayerBackpic::
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	jr z, GetGoldBackpic
+	ld de, KrisBackpic
+	ld hl, vTiles2 tile $31
+	lb bc, BANK(KrisBackpic), 7 * 7
+	call Get2bpp
+	ret
+
+GetGoldBackpic::
+	ld hl, ChrisBackpic
+	ld de, vTiles2 tile $31
+	ld b, BANK(ChrisBackpic)
+	ld c, 7 * 7
+	predef DecompressGet2bpp
+	ret
+
+GoldPic::
+INCBIN "gfx/player/chris.2bpp"
+
+KrisPic::
+INCBIN "gfx/player/kris.2bpp"
+
+KrisBackpic:
+INCBIN "gfx/player/kris_back.2bpp"
+
+ChrisCardPic:
+INCBIN "gfx/trainer_card/chris_card.2bpp"
+
+KrisCardPic:
+INCBIN "gfx/trainer_card/kris_card.2bpp"
+
+TrainerCardGFX:
+INCBIN "gfx/trainer_card/trainer_card.2bpp"
+
+DrawKrisPackGFX::
+	ld hl, PackFGFXPointers
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	ld hl, vTiles2 tile $50
+	lb bc, BANK(PackFGFX), 15
+	call Request2bpp
+	ret
+
+PackFGFXPointers:
+	dw PackFGFX + (15 tiles) * 1 ; ITEM_POCKET
+	dw PackFGFX + (15 tiles) * 3 ; BALL_POCKET
+	dw PackFGFX + (15 tiles) * 0 ; KEY_ITEM_POCKET
+	dw PackFGFX + (15 tiles) * 2 ; TM_HM_POCKET
+
+PackFGFX:
+INCBIN "gfx/pack/pack_f.2bpp"

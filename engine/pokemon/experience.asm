@@ -32,7 +32,21 @@ CalcLevel:
 
 CalcExpAtLevel:
 ; (a/b)*n**3 + c*n**2 + d*n - e
-; BUG: Experience underflow for level 1 Pokémon with Medium-Slow growth rate (see docs/bugs_and_glitches.md)
+	ld a, [wBaseGrowthRate]
+	cp GROWTH_MEDIUM_SLOW
+	jr nz, .apply_growth_formula
+	ld a, d
+	cp 2
+	jr nc, .apply_growth_formula
+; Medium Slow's polynomial is negative for levels below 2, which would wrap as
+; unsigned 24-bit total EXP and trigger the level 1→100 underflow glitch.
+	xor a
+	ldh [hProduct + 1], a
+	ldh [hProduct + 2], a
+	ldh [hProduct + 3], a
+	ret
+
+.apply_growth_formula
 	ld a, [wBaseGrowthRate]
 	add a
 	add a

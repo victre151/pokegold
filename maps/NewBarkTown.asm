@@ -131,6 +131,9 @@ NewBarkTownSign:
 NewBarkTownPlayersHouseSign:
 	jumptext NewBarkTownPlayersHouseSignText
 
+NewBarkTownRival2HouseSign:
+	jumptext NewBarkTownRival2HouseSignText
+
 NewBarkTownElmsLabSign:
 	jumptext NewBarkTownElmsLabSignText
 
@@ -279,6 +282,11 @@ NewBarkTownPlayersHouseSignText:
 	text "<PLAYER>'s House"
 	done
 
+NewBarkTownRival2HouseSignText:
+	text_ram wRival2Name
+	text "'s House"
+	done
+
 NewBarkTownElmsLabSignText:
 	text "ELM #MON LAB"
 	done
@@ -307,6 +315,7 @@ NewBarkTown_MapEvents:
 	def_bg_events
 	bg_event  8,  8, BGEVENT_READ, NewBarkTownSign
 	bg_event 11,  5, BGEVENT_READ, NewBarkTownPlayersHouseSign
+	bg_event  1, 11, BGEVENT_READ, NewBarkTownRival2HouseSign
 	bg_event  3,  3, BGEVENT_READ, NewBarkTownElmsLabSign
 	bg_event  9, 13, BGEVENT_READ, NewBarkTownElmsHouseSign
 

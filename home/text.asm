@@ -336,6 +336,10 @@ PlaceEnemysName::
 	jr z, .rival
 	cp RIVAL2
 	jr z, .rival
+	cp RIVAL3
+	jr z, .rival2
+	cp RIVAL4
+	jr z, .rival2
 
 	ld de, wOTClassName
 	call PlaceString
@@ -351,6 +355,10 @@ PlaceEnemysName::
 
 .rival
 	ld de, wRivalName
+	jr PlaceCommandCharacter
+
+.rival2
+	ld de, wRival2Name
 	jr PlaceCommandCharacter
 
 .linkbattle

@@ -316,12 +316,11 @@ StarmieFrontpic:     INCBIN "gfx/pokemon/starmie/front_silver.2bpp.lz"
 PsychicTPic:         INCBIN "gfx/trainers/psychic_t.2bpp.lz"
 SlowbroBackpic:      INCBIN "gfx/pokemon/slowbro/back.2bpp.lz"
 GolduckBackpic:      INCBIN "gfx/pokemon/golduck/back.2bpp.lz"
-JynxBackpic:         INCBIN "gfx/pokemon/jynx/back.2bpp.lz"
 
 
 SECTION "Pics 8", ROMX
 
-WeezingBackpic:      INCBIN "gfx/pokemon/weezing/back.2bpp.lz"
+JynxBackpic:         INCBIN "gfx/pokemon/jynx/back.2bpp.lz"
 SneaselBackpic:      INCBIN "gfx/pokemon/sneasel/back.2bpp.lz"
 GrimerFrontpic:      INCBIN "gfx/pokemon/grimer/front_silver.2bpp.lz"
 ShellderFrontpic:    INCBIN "gfx/pokemon/shellder/front_silver.2bpp.lz"
@@ -639,6 +638,7 @@ SpinarakFrontpic:    INCBIN "gfx/pokemon/spinarak/front.2bpp.lz"
 
 SECTION "Pics 14", ROMX
 
+WeezingBackpic:      INCBIN "gfx/pokemon/weezing/back.2bpp.lz"
 UnownGFrontpic:      INCBIN "gfx/pokemon/unown_g/front.2bpp.lz"
 UnownHFrontpic:      INCBIN "gfx/pokemon/unown_h/front.2bpp.lz"
 MagnemiteBackpic:    INCBIN "gfx/pokemon/magnemite/back.2bpp.lz"

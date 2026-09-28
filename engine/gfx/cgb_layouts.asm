@@ -585,8 +585,15 @@ _CGB_UnownPuzzle:
 
 _CGB_TrainerCard:
 	ld de, wBGPals1
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	jr z, .male_player_palette
+	ld hl, KrisPalette
+	jr .player_palette
+.male_player_palette
 	xor a ; CHRIS
 	call GetTrainerPalettePointer
+.player_palette
 	call LoadPalette_White_Col1_Col2_Black
 	ld a, FALKNER
 	call GetTrainerPalettePointer

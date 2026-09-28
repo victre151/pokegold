@@ -202,6 +202,9 @@ PryceText_GlacierBadgeSpeech:
 	line "raise the SPECIAL"
 	cont "stats of #MON."
 
+	para "#MON up to L49"
+	line "will obey you."
+
 	para "It also lets your"
 	line "#MON use WHIRL-"
 	cont "POOL to get across"

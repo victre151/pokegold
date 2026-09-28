@@ -222,13 +222,13 @@ DEF TM01 EQU const_value
 	add_tm ICE_PUNCH
 	const ITEM_C3
 	add_tm THUNDERPUNCH
-	add_tm WING_ATTACK
 	add_tm MEGA_KICK
 	add_tm JUMP_KICK
 	add_tm HEADBUTT
 	add_tm HORN_DRILL
 	add_tm TAKE_DOWN
 	add_tm DOUBLE_EDGE
+	add_tm SONICBOOM
 	add_tm DISABLE
 	add_tm MIST
 	add_tm BLIZZARD

@@ -294,6 +294,53 @@ ApplyMonOrTrainerPals:
 	call ApplyPals
 	ret
 
+ApplyIntroRival2Pals::
+; Apply Rival 2's opposite-gender portrait palette.
+	call CheckCGB
+	ret z
+	ld hl, KrisPalette
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	jr z, .load_palettes
+	ld hl, PlayerPalette
+.load_palettes
+	ld de, wBGPals1
+	call LoadPalette_White_Col1_Col2_Black
+	call WipeAttrmap
+	call ApplyAttrmap
+	call ApplyPals
+	ret
+
+LoadIntroPlayerOverworldPalette::
+; The shrink sequence does not load overworld OBJ palettes itself.
+; Populate the player sprite's own yellow or blue slot without touching red.
+	call CheckCGB
+	ret z
+	ld a, [wTimeOfDayPal]
+	maskbits NUM_DAYTIMES
+	ld bc, 8 palettes
+	ld hl, MapObjectPals
+	call AddNTimes
+	ld de, PAL_OW_YELLOW palettes
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	jr z, .copy
+	ld de, PAL_OW_BLUE palettes
+.copy
+	add hl, de
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	ld de, wOBPals1 palette PAL_OW_YELLOW
+	jr z, .load
+	ld de, wOBPals1 palette PAL_OW_BLUE
+.load
+	ld bc, 1 palettes
+	call CopyBytes
+	call ApplyPals
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ret
+
 ApplyHPBarPals:
 	ld a, [wWhichHPBar]
 	and a
@@ -625,6 +672,10 @@ GetPlayerOrMonPalettePointer:
 	and a
 	jp nz, GetMonNormalOrShinyPalettePointer
 	ld hl, PlayerPalette
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	ret z
+	ld hl, KrisPalette
 	ret
 
 GetFrontpicPalettePointer:

@@ -44,11 +44,7 @@ TrainerCard:
 	call ClearTilemap
 	call DisableLCD
 
-	ld hl, ChrisPicAndTrainerCardGFX
-	ld de, vTiles2
-	ld bc, (35 + 6) tiles
-	ld a, BANK(ChrisPicAndTrainerCardGFX)
-	call FarCopyBytes
+	farcall GetCardPic
 
 	ld hl, CardStatusGFX
 	ld de, vTiles2 tile $29
@@ -620,9 +616,6 @@ TrainerCard_JohtoBadgesOAM:
 	db $1c,            $20, $24, $20 | (1 << 7)
 	db $1c | (1 << 7), $20, $24, $20 | (1 << 7)
 
-ChrisPicAndTrainerCardGFX:
-INCBIN "gfx/trainer_card/chris_card.2bpp"
-INCBIN "gfx/trainer_card/trainer_card.2bpp"
 
 CardStatusGFX: INCBIN "gfx/trainer_card/card_status.2bpp"
 

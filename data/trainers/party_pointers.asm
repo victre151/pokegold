@@ -69,4 +69,6 @@ TrainerGroups:
 	dw BlueGroup
 	dw OfficerGroup
 	dw GruntFGroup
+	dw Rival3Group
+	dw Rival4Group
 	assert_table_length NUM_TRAINER_CLASSES

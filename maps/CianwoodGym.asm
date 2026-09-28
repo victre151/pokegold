@@ -201,8 +201,7 @@ GetStormBadgeText:
 ChuckExplainBadgeText:
 	text "STORMBADGE makes"
 	line "all #MON up to"
-
-	para "L70 obey, even"
+	cont "L37 obey, even"
 	line "traded ones."
 
 	para "It also lets your"
@@ -216,14 +215,14 @@ ChuckExplainBadgeText:
 	done
 
 ChuckExplainTMText:
-	text "TM07 contains"
+	text "TM06 contains"
 	line "JUMP KICK."
 
 	para "It's a powerful"
-	line "FIGHTING-type move,"
+	line "FIGHTING move,"
 
 	para "but you'll take"
-	line "damage if you miss!"
+	line "hurt if you miss!"
 	done
 
 ChuckAfterText:

@@ -188,7 +188,7 @@ BugsyText_HiveBadgeSpeech:
 	cont "BADGE?"
 
 	para "If you have it,"
-	line "#MON up to L30"
+	line "#MON up to L21"
 	cont "will obey you."
 
 	para "#MON that know"

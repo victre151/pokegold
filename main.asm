@@ -176,6 +176,10 @@ SECTION "bank10", ROMX
 
 INCLUDE "engine/pokedex/pokedex.asm"
 INCLUDE "data/moves/moves.asm"
+
+
+SECTION "Evolution Engine", ROMX
+
 INCLUDE "engine/pokemon/evolve.asm"
 
 

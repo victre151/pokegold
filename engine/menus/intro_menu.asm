@@ -3,6 +3,7 @@ NewGame:
 	ld [wDebugFlags], a
 	call ResetWRAM
 	call ClearTilemapEtc
+	call InitGender
 	call OakSpeech
 	call InitializeWorld
 
@@ -194,6 +195,9 @@ InitializeNPCNames:
 	ld hl, .Rival
 	ld de, wRivalName
 	call .Copy
+	ld hl, .Rival2
+	ld de, wRival2Name
+	call .Copy
 
 	ld hl, .Mom
 	ld de, wMomsName
@@ -212,6 +216,7 @@ InitializeNPCNames:
 	ret
 
 .Rival:  db "???@"
+.Rival2: db "???@"
 .Red:    db "RED@"
 .Green:  db "GREEN@"
 .Mom:    db "MOM@"
@@ -557,11 +562,9 @@ OakSpeech:
 
 	xor a
 	ld [wCurPartySpecies], a
-	ld a, CAL
-	ld [wTrainerClass], a
-	call Intro_PrepTrainerPic
+	farcall DrawIntroPlayerPic
 
-	ld b, SCGB_TRAINER_OR_MON_FRONTPIC_PALS
+	ld b, SCGB_PLAYER_OR_MON_FRONTPIC_PALS
 	call GetSGBLayout
 	call Intro_RotatePalettesLeftFrontpic
 
@@ -616,6 +619,7 @@ NamePlayer:
 	call StorePlayerName
 	farcall ApplyMonOrTrainerPals
 	call MovePlayerPicLeft
+	call NameRival2WithIntro
 	ret
 
 .NewName:
@@ -641,12 +645,201 @@ NamePlayer:
 
 	ld hl, wPlayerName
 	ld de, PlayerNameArray
+	ld a, [wPlayerGender]
+	and a
+	jr z, .SetPlayerName
+	ld de, KrisNameArray
+.SetPlayerName:
 	call InitName
+	call NameRival2WithIntro
 	ret
+
+NameRival2WithIntro:
+	call RotateThreePalettesRight
+	call ClearTilemap
+	call LoadFontsExtra
+	call WaitBGMap
+
+	xor a
+	ld [wCurPartySpecies], a
+	farcall DrawIntroRival2Pic
+
+	ld b, SCGB_PLAYER_OR_MON_FRONTPIC_PALS
+	call GetSGBLayout
+	farcall ApplyIntroRival2Pals
+	call RotateThreePalettesLeft
+	call MovePlayerPicRight
+	ld hl, OakTextRival2
+	call PrintText
+	call ShowRival2NamingChoices
+	ld a, [wMenuCursorY]
+	dec a
+	jr z, .NewName
+	ld de, wRival2Name
+	call StorePlayerName
+	jr .NameSet
+
+.NewName:
+	ld b, NAME_RIVAL2
+	ld de, wRival2Name
+	farcall NamingScreen
+
+.NameSet:
+	call RotateThreePalettesRight
+	call ClearTilemap
+	call LoadFontsExtra
+	call WaitBGMap
+
+	xor a
+	ld [wCurPartySpecies], a
+	farcall DrawIntroRival2Pic
+
+	ld b, SCGB_PLAYER_OR_MON_FRONTPIC_PALS
+	call GetSGBLayout
+	farcall ApplyIntroRival2Pals
+	call RotateThreePalettesLeft
+
+	ld hl, wRival2Name
+	ld a, [wPlayerGender]
+	and a
+	ld de, CrystalRivalNameArray
+	jr z, .SetRival2Name
+	ld de, GoldRivalNameArray
+.SetRival2Name:
+	call InitName
+	ld hl, OakTextRival2Name
+	call PrintText
+
+	call RotateThreePalettesRight
+	call ClearTilemap
+	call LoadFontsExtra
+	call WaitBGMap
+
+	xor a
+	ld [wCurPartySpecies], a
+	farcall DrawIntroPlayerPic
+
+	ld b, SCGB_PLAYER_OR_MON_FRONTPIC_PALS
+	call GetSGBLayout
+	call RotateThreePalettesLeft
+	ret
+
+OakTextRival2:
+	text_far _OakTextRival2
+	text_end
+
+OakTextRival2Name:
+	text_far _OakTextRival2Name
+	text_end
+
+InitGender:
+	call InitGenderScreen
+	call LoadGenderScreenPal
+	call LoadGenderScreenLightBlueTile
+	call WaitBGMap2
+	call SetDefaultBGPAndOBP
+	ld hl, .PromptText
+	call PrintText
+	ld hl, .MenuHeader
+	call LoadMenuHeader
+	call WaitBGMap2
+	call VerticalMenu
+	call CloseWindow
+	ld a, [wMenuCursorY]
+	dec a
+	ld [wPlayerGender], a
+	ld c, 10
+	call DelayFrames
+	ret
+
+.PromptText:
+	text "Are you a boy"
+	line "or a girl?"
+	done
+
+.MenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 6, 4, 12, 9
+	dw .MenuData
+	db 1
+
+.MenuData:
+	db STATICMENU_CURSOR | STATICMENU_WRAP | STATICMENU_DISABLE_B
+	db 2
+	db "Boy@"
+	db "Girl@"
+
+InitGenderScreen:
+	ld a, $10
+	ld [wMusicFade], a
+	ld a, LOW(MUSIC_NONE)
+	ld [wMusicFadeID], a
+	ld a, HIGH(MUSIC_NONE)
+	ld [wMusicFadeID + 1], a
+	ld c, 8
+	call DelayFrames
+	call ClearBGPalettes
+	call LoadFontsExtra
+	hlcoord 0, 0
+	ld bc, SCREEN_AREA
+	xor a
+	call ByteFill
+	hlcoord 0, 0, wAttrmap
+	ld bc, SCREEN_AREA
+	xor a
+	call ByteFill
+	ret
+
+LoadGenderScreenPal:
+	ld hl, .Palette
+	ld de, wBGPals1
+	ld bc, 1 palettes
+	call CopyBytes
+	farcall ApplyPals
+	ret
+
+.Palette:
+	RGB 31, 31, 31
+	RGB  9, 30, 31
+	RGB  1, 11, 31
+	RGB  0,  0,  0
+
+LoadGenderScreenLightBlueTile:
+	ld de, .LightBlueTile
+	ld hl, vTiles2 tile $00
+	lb bc, BANK(.LightBlueTile), 1
+	call Request2bpp
+	ret
+
+.LightBlueTile:
+	rept 8
+		db $ff, $00
+	endr
 
 INCLUDE "data/player_names.asm"
 
 ShowPlayerNamingChoices:
+	ld hl, NameMenuHeader
+	ld a, [wPlayerGender]
+	and a
+	jr z, .LoadHeader
+	ld hl, KrisNameMenuHeader
+.LoadHeader:
+	call LoadMenuHeader
+	call VerticalMenu
+	ld a, [wMenuCursorY]
+	dec a
+	call CopyNameFromMenu
+	call CloseWindow
+	ret
+
+ShowRival2NamingChoices:
+	ld hl, CrystalRivalNameMenuHeader
+	ld a, [wPlayerGender]
+	and a
+	jr z, .LoadHeader
+	ld hl, GoldRivalNameMenuHeader
+.LoadHeader:
 	call LoadMenuHeader
 	call VerticalMenu
 	ld a, [wMenuCursorY]
@@ -703,7 +896,8 @@ ShrinkPlayer:
 	ld c, 3
 	call DelayFrames
 
-	call Intro_PlaceChrisSprite
+	farcall LoadIntroPlayerOverworldPalette
+	call Intro_PlacePlayerSprite
 	call LoadFontsExtra
 
 	ld c, 50
@@ -800,9 +994,9 @@ ShrinkFrame:
 	predef PlaceGraphic
 	ret
 
-Intro_PlaceChrisSprite:
-	ld de, ChrisSpriteGFX
-	lb bc, BANK(ChrisSpriteGFX), 12
+Intro_PlacePlayerSprite:
+	farcall GetPlayerIcon
+	ld c, 12
 	ld hl, vTiles0
 	call Request2bpp
 
@@ -810,8 +1004,13 @@ Intro_PlaceChrisSprite:
 	ld de, .sprites
 	ld a, [de]
 	inc de
-
 	ld c, a
+	ld b, PAL_OW_YELLOW
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	jr z, .set_attributes
+	ld b, PAL_OW_BLUE
+.set_attributes
 .loop
 	ld a, [de]
 	inc de
@@ -822,7 +1021,7 @@ Intro_PlaceChrisSprite:
 	ld a, [de]
 	inc de
 	ld [hli], a ; tile id
-	xor a ; PAL_OW_RED
+	ld a, b
 	ld [hli], a ; attributes
 	dec c
 	jr nz, .loop

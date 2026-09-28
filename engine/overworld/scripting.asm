@@ -1840,6 +1840,39 @@ Script_giveegg:
 	ld [wCurPartyLevel], a
 	farcall GiveEgg
 	ret nc
+	; Scripted Eggs are currently only used for Violet's Odd Egg.  Mark the
+	; new party slot so the hatching code can identify that exact Egg.
+	ld a, [wPartyCount]
+	dec a
+	ld hl, wPartyMon1PokerusStatus
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	inc hl
+	ld a, ODD_EGG_CAUGHTDATA
+	ld [hl], a
+
+	; Japanese Crystal's Odd Egg has a 50% chance to receive its fixed shiny
+	; DVs.  The other half uses fixed non-shiny zero DVs.
+	ld a, [wPartyCount]
+	dec a
+	ld hl, wPartyMon1DVs
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	call Random
+	and 1
+	jr z, .odd_egg_not_shiny
+	ld a, ODD_EGG_SHINY_ATK_DEF_DVS
+	ld [hli], a
+	ld a, ODD_EGG_SHINY_SPD_SPC_DVS
+	ld [hl], a
+	jr .odd_egg_dvs_done
+
+.odd_egg_not_shiny
+	xor a
+	ld [hli], a
+	ld [hl], a
+
+.odd_egg_dvs_done
 	ld a, 2
 	ld [wScriptVar], a
 	ret

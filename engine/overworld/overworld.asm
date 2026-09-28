@@ -44,10 +44,14 @@ RefreshSprites::
 	ret
 
 GetPlayerSprite:
-; Get Chris's sprite.
+; Get Gold's or Kris's sprite.
 	ld a, [wPlayerState]
 	ld c, a
 	ld hl, ChrisStateSprites
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	jr z, .loop
+	ld hl, KrisStateSprites
 .loop
 	ld a, [hli]
 	cp c
@@ -56,10 +60,17 @@ GetPlayerSprite:
 	cp -1
 	jr nz, .loop
 
-; Any player state not in the array defaults to Chris's sprite.
+; Any player state not in the array defaults to Gold's sprite.
 	xor a ; ld a, PLAYER_NORMAL
 	ld [wPlayerState], a
 	ld a, SPRITE_CHRIS
+	ld b, a
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	jr z, .fallback
+	ld b, SPRITE_KRIS
+.fallback
+	ld a, b
 	jr .finish
 
 .good
@@ -69,6 +80,42 @@ GetPlayerSprite:
 	ld [wUsedSprites + 0], a
 	ld [wPlayerSprite], a
 	ld [wPlayerObjectSprite], a
+	ld a, PLAYER_OBJECT
+	call GetMapObject
+	ld hl, MAPOBJECT_PALETTE
+	add hl, bc
+	ld a, [wPlayerState]
+	cp PLAYER_SURF
+	jr z, .surf_palette
+	cp PLAYER_SURF_PIKA
+	jr z, .surf_palette
+
+	; Chris uses yellow; Kris uses blue.
+	ld e, PAL_NPC_YELLOW
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	jr z, .set_palette
+	ld e, PAL_NPC_BLUE
+	jr .set_palette
+
+.surf_palette
+	; The surfing Pokémon is always blue, regardless of player gender.
+	ld e, PAL_NPC_BLUE
+.set_palette
+	ld [hl], e
+	ld a, e
+	and OAM_PALETTE
+	push af
+	ld a, PLAYER_OBJECT
+	call GetObjectStruct
+	ld hl, OBJECT_PALETTE
+	add hl, bc
+	ld a, [hl]
+	and ~OAM_PALETTE
+	ld d, a
+	pop af
+	or d
+	ld [hl], a
 	ret
 
 INCLUDE "data/sprites/player_sprites.asm"

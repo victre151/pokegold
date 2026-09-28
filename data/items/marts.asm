@@ -91,26 +91,31 @@ MartCianwood:
 	db -1 ; end
 
 MartGoldenrod2F1:
-	db 7 ; # items
+	db 15 ; # items
+	db POKE_BALL
+	db GREAT_BALL
 	db POTION
 	db SUPER_POTION
+	db ESCAPE_ROPE
+	db REPEL
+	db REVIVE
 	db ANTIDOTE
 	db PARLYZ_HEAL
 	db AWAKENING
 	db BURN_HEAL
 	db ICE_HEAL
-	db -1 ; end
-
-MartGoldenrod2F2:
-	db 8 ; # items
-	db POKE_BALL
-	db GREAT_BALL
-	db ESCAPE_ROPE
-	db REPEL
-	db REVIVE
 	db FULL_HEAL
 	db POKE_DOLL
 	db FLOWER_MAIL
+	db -1 ; end
+
+MartGoldenrod2F2:
+	db 5 ; # items
+	db FIRE_STONE
+	db WATER_STONE
+	db THUNDERSTONE
+	db SUN_STONE
+	db MOON_STONE
 	db -1 ; end
 
 MartGoldenrod3F:
@@ -134,10 +139,14 @@ MartGoldenrod4F:
 	db -1 ; end
 
 MartGoldenrod5F1:
-	db 3 ; # items
+	db 7 ; # items
+	db TM_MEGA_PUNCH
 	db TM_THUNDERPUNCH
 	db TM_FIRE_PUNCH
 	db TM_ICE_PUNCH
+	db TM_MEGA_KICK
+	db TM_DOUBLE_TEAM
+	db TM_REST
 	db -1 ; end
 
 MartGoldenrod5F2:

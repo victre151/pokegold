@@ -1,13 +1,13 @@
-	object_const_def
-	const PLAYERSNEIGHBORSHOUSE_COOLTRAINER_F
+object_const_def
+	const PLAYERSNEIGHBORSHOUSE_RIVAL2_MOM
 
 PlayersNeighborsHouse_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 
-PlayersNeighborsDaughterScript:
-	jumptextfaceplayer PlayersNeighborsDaughterText
+PlayersNeighborsRival2MomScript:
+	jumptextfaceplayer PlayersNeighborsRival2MomText
 
 PlayersNeighborsHouseBookshelfScript:
 	jumpstd MagazineBookshelfScript
@@ -40,23 +40,18 @@ PlayersNeighborsHouseRadioScript:
 	closetext
 	end
 
-PlayersNeighborsDaughterText:
-	text "PIKACHU is an"
-	line "evolved #MON."
+PlayersNeighborsRival2MomText:
+	text_ram wRival2Name
+	text " is"
+	line "adamant about"
 
-	para "I was amazed by"
-	line "PROF.ELM's find-"
-	cont "ings."
+	para "becoming PROF."
+	line "ELM's assistant."
 
-	para "He's so famous for"
-	line "his research on"
-	cont "#MON evolution."
+	para "They really love"
+	line "#MON!"
 
-	para "…sigh…"
-
-	para "I wish I could be"
-	line "a researcher like"
-	cont "him…"
+	para "But then, so do I!"
 	done
 
 PlayerNeighborRadioText1:
@@ -94,4 +89,4 @@ PlayersNeighborsHouse_MapEvents:
 	bg_event  7,  1, BGEVENT_READ, PlayersNeighborsHouseRadioScript
 
 	def_object_events
-	object_event  2,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PlayersNeighborsDaughterScript, -1
+	object_event  5,  3, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PlayersNeighborsRival2MomScript, -1

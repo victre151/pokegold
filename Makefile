@@ -1,6 +1,6 @@
 roms := \
-	pokegold.gbc \
-	pokesilver.gbc \
+	Pokemon\ Gaudium.gbc \
+	Pokemon\ Sylvanum.gbc \
 	pokegold_debug.gbc \
 	pokesilver_debug.gbc
 patches := \
@@ -82,8 +82,8 @@ RGBGFXFLAGS  ?= -Weverything
 	tools
 
 all: $(roms)
-gold:         pokegold.gbc
-silver:       pokesilver.gbc
+gold:         Pokemon\ Gaudium.gbc
+silver:       Pokemon\ Sylvanum.gbc
 gold_debug:   pokegold_debug.gbc
 silver_debug: pokesilver_debug.gbc
 gold_vc:      pokegold.patch
@@ -188,12 +188,24 @@ endif
 
 
 RGBFIXFLAGS += -cjsv -k 01 -l 0x33 -m MBC3+TIMER+RAM+BATTERY -r 3 -p 0
+Pokemon\ Gaudium.gbc: RGBFIXFLAGS += -t POKEMON_GLD -i AAUE
+Pokemon\ Sylvanum.gbc: RGBFIXFLAGS += -t POKEMON_SLV -i AAXE
 pokegold.gbc:         RGBFIXFLAGS += -t POKEMON_GLD -i AAUE
 pokesilver.gbc:       RGBFIXFLAGS += -t POKEMON_SLV -i AAXE
 pokegold_debug.gbc:   RGBFIXFLAGS += -t POKEMON_GLD -i AAUE
 pokesilver_debug.gbc: RGBFIXFLAGS += -t POKEMON_SLV -i AAXE
 pokegold_vc.gbc:      RGBFIXFLAGS += -t POKEMON_GLD -i AAUE
 pokesilver_vc.gbc:    RGBFIXFLAGS += -t POKEMON_SLV -i AAXE
+
+Pokemon\ Gaudium.gbc: $(pokegold_obj) layout.link
+	$(RGBLINK) $(RGBLINKFLAGS) -l layout.link -n pokegold.sym -m pokegold.map -o "$@" $(filter %.o,$^)
+	$(RGBFIX) $(RGBFIXFLAGS) "$@"
+	tools/stadium "$@"
+
+Pokemon\ Sylvanum.gbc: $(pokesilver_obj) layout.link
+	$(RGBLINK) $(RGBLINKFLAGS) -l layout.link -n pokesilver.sym -m pokesilver.map -o "$@" $(filter %.o,$^)
+	$(RGBFIX) $(RGBFIXFLAGS) "$@"
+	tools/stadium "$@"
 
 %.gbc: $$(%_obj) layout.link
 	$(RGBLINK) $(RGBLINKFLAGS) -l layout.link -n $*.sym -m $*.map -o $@ $(filter %.o,$^)
@@ -337,10 +349,13 @@ gfx/battle_anims/status.2bpp: tools/gfx += --remove-whitespace
 
 gfx/player/chris.2bpp: RGBGFXFLAGS += --columns
 gfx/player/chris_back.2bpp: RGBGFXFLAGS += --columns
+gfx/player/kris.2bpp: RGBGFXFLAGS += --columns
+gfx/player/kris_back.2bpp: RGBGFXFLAGS += --columns
 
 gfx/trainer_card/leaders.2bpp: tools/gfx += --trim-whitespace
 
 gfx/overworld/chris_fish.2bpp: tools/gfx += --trim-whitespace
+gfx/overworld/kris_fish.2bpp: tools/gfx += --trim-whitespace
 
 gfx/sprites/big_onix.2bpp: tools/gfx += --remove-whitespace --remove-xflip
 

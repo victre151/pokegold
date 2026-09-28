@@ -2707,7 +2707,10 @@ wSafariTimeRemaining:: dw
 
 wPhoneList:: ds CONTACT_LIST_SIZE + 1
 
-	ds 22
+
+wPlayerGender:: db ; 0: Gold, 1: Kris
+wRival2Name:: ds NAME_LENGTH
+	ds 10
 
 wLuckyNumberShowFlag:: db
 	ds 1

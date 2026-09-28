@@ -240,6 +240,9 @@ WhitneyPlainBadgeText:
 	para "STRENGTH outside"
 	line "of battle."
 
+	para "#MON up to L27"
+	line "will obey you."
+
 	para "It also boosts"
 	line "your #MON's"
 	cont "SPEED."
@@ -249,11 +252,11 @@ WhitneyPlainBadgeText:
 	done
 
 WhitneyAttractText:
-	text "TM10 contains"
+	text "TM09 contains"
 	line "TAKE DOWN!"
 
 	para "It's a strong"
-	line "NORMAL-type attack,"
+	line "NORMAL attack,"
 
 	para "but you'll take a"
 	line "little damage too."

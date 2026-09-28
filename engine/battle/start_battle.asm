@@ -59,6 +59,10 @@ PlayBattleMusic:
 	ld a, [wOtherTrainerClass]
 	cp RIVAL1
 	jr z, .done
+	cp RIVAL3
+	jr z, .done
+	cp RIVAL4
+	jr z, .done
 	cp RIVAL2
 	jr nz, .othertrainer
 

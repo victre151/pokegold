@@ -261,7 +261,7 @@ BlackthornGymClairText_DescribeTM24:
 	line "OUTRAGE."
 
 	para "It's a powerful"
-	line "DRAGON-type attack,"
+	line "DRAGON attack,"
 
 	para "but your #MON"
 	line "will become con-"

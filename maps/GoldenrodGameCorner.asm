@@ -1,4 +1,4 @@
-DEF GOLDENRODGAMECORNER_TM06_COINS      EQU 5500
+DEF GOLDENRODGAMECORNER_TM05_COINS      EQU 5500
 DEF GOLDENRODGAMECORNER_TM15_COINS      EQU 5500
 DEF GOLDENRODGAMECORNER_TM46_COINS      EQU 5500
 DEF GOLDENRODGAMECORNER_ABRA_COINS      EQU 200
@@ -46,14 +46,14 @@ GoldenrodGameCornerTMVendor_LoopScript:
 	sjump GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 
 .MegaKick:
-	checkcoins GOLDENRODGAMECORNER_TM06_COINS
+	checkcoins GOLDENRODGAMECORNER_TM05_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
 	getitemname STRING_BUFFER_3, TM_MEGA_KICK
 	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
 	iffalse GoldenrodGameCornerPrizeVendor_CancelPurchaseScript
 	giveitem TM_MEGA_KICK
 	iffalse GoldenrodGameCornerPrizeMonVendor_NoRoomForPrizeScript
-	takecoins GOLDENRODGAMECORNER_TM06_COINS
+	takecoins GOLDENRODGAMECORNER_TM05_COINS
 	sjump GoldenrodGameCornerTMVendor_FinishScript
 
 .HyperBeam:
@@ -123,7 +123,7 @@ GoldenrodGameCornerTMVendorMenuHeader:
 .MenuData:
 	db STATICMENU_CURSOR ; flags
 	db 4 ; items
-	db "TM06    5500@"
+	db "TM05    5500@"
 	db "TM15    5500@"
 	db "TM46    5500@"
 	db "CANCEL@"
@@ -163,7 +163,7 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	waitbutton
 	setval ABRA
 	special GameCornerPrizeMonCheckDex
-	givepoke ABRA, 10
+	givepoke ABRA, 19
 	takecoins GOLDENRODGAMECORNER_ABRA_COINS
 	sjump .Gold_Loop
 
@@ -181,7 +181,7 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	waitbutton
 	setval EKANS
 	special GameCornerPrizeMonCheckDex
-	givepoke EKANS, 10
+	givepoke EKANS, 19
 	takecoins GOLDENRODGAMECORNER_EKANS_COINS
 	sjump .Gold_Loop
 
@@ -199,7 +199,7 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	waitbutton
 	setval DRATINI
 	special GameCornerPrizeMonCheckDex
-	givepoke DRATINI, 10
+	givepoke DRATINI, 19
 	takecoins GOLDENRODGAMECORNER_DRATINI_COINS
 	sjump .Gold_Loop
 
@@ -242,7 +242,7 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	waitbutton
 	setval ABRA
 	special GameCornerPrizeMonCheckDex
-	givepoke ABRA, 10
+	givepoke ABRA, 19
 	takecoins GOLDENRODGAMECORNER_ABRA_COINS
 	sjump .Silver_Loop
 
@@ -260,7 +260,7 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	waitbutton
 	setval SANDSHREW
 	special GameCornerPrizeMonCheckDex
-	givepoke SANDSHREW, 10
+	givepoke SANDSHREW, 19
 	takecoins GOLDENRODGAMECORNER_SANDSHREW_COINS
 	sjump .Silver_Loop
 
@@ -278,7 +278,7 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	waitbutton
 	setval DRATINI
 	special GameCornerPrizeMonCheckDex
-	givepoke DRATINI, 10
+	givepoke DRATINI, 19
 	takecoins GOLDENRODGAMECORNER_DRATINI_COINS
 	sjump .Silver_Loop
 

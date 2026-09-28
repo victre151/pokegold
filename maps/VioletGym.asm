@@ -38,7 +38,7 @@ VioletGymFalknerScript:
 	specialphonecall SPECIALCALL_ASSISTANT
 	writetext FalknerZephyrBadgeText
 	promptbutton
-	verbosegiveitem TM_WING_ATTACK
+	verbosegiveitem TM_SONICBOOM
 	iffalse .NoRoomForMudSlap
 	setevent EVENT_GOT_TM31_MUD_SLAP
 	writetext FalknerTMMudSlapText
@@ -156,6 +156,9 @@ FalknerZephyrBadgeText:
 	line "raises the attack"
 	cont "power of #MON."
 
+	para "Also, #MON up to"
+	line "L17 will obey you."
+
 	para "It also enables"
 	line "#MON to use"
 
@@ -177,12 +180,11 @@ FalknerTMMudSlapText:
 	line "act--a TM can be"
 	cont "used only once."
 
-	para "TM05 contains"
-	line "WING ATTACK."
+	para "TM11 contains"
+	line "SONICBOOM."
 
-	para "It's a reliable"
-	line "FLYING-type move"
-	cont "for early teams."
+	para "It strikes twice"
+	line "with sound waves."
 	done
 
 FalknerFightDoneText:

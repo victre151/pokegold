@@ -241,6 +241,10 @@ GetTrainerPic:
 	ld a, [wTrainerClass]
 	and a
 	ret z
+	cp RIVAL3
+	jr z, .gold
+	cp RIVAL4
+	jr z, .kris
 	cp NUM_TRAINER_CLASSES + 1
 	ret nc
 	ld a, 0
@@ -279,6 +283,37 @@ GetTrainerPic:
 	ld b, a
 	call Get2bpp
 	call CloseSRAM
+	call WaitBGMap
+	ld a, 1
+	ldh [hBGMapMode], a
+	ret
+
+.gold
+	ld a, 0
+	call WaitBGMap
+	xor a
+	ldh [hBGMapMode], a
+	ld h, d
+	ld l, e
+	ld de, GoldPic
+	ld b, BANK(GoldPic)
+	ld c, 7 * 7
+	call Get2bpp
+	jr .finish_player_pic
+
+.kris
+	ld a, 0
+	call WaitBGMap
+	xor a
+	ldh [hBGMapMode], a
+	ld h, d
+	ld l, e
+	ld de, KrisPic
+	ld b, BANK(KrisPic)
+	ld c, 7 * 7
+	call Get2bpp
+
+.finish_player_pic
 	call WaitBGMap
 	ld a, 1
 	ldh [hBGMapMode], a

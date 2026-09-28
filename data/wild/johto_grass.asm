@@ -296,103 +296,103 @@ JohtoGrassWildMons:
 	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)	
 	; morn
+	db 19, RATTATA
+	db 20, ZUBAT
+	db 19, KOFFING
 	db 20, RATICATE
-	db 21, ZUBAT
-	db 20, KOFFING
-	db 21, RATICATE
-	db 22, GROWLITHE
-	db 22, VULPIX
-	db 20, MAGBY
+	db 21, GROWLITHE
+	db 21, VULPIX
+	db 19, MAGBY
 	; day
+	db 19, RATTATA
+	db 20, ZUBAT
+	db 19, KOFFING
 	db 20, RATICATE
-	db 21, ZUBAT
-	db 20, KOFFING
-	db 21, RATICATE
-	db 22, GROWLITHE
-	db 22, VULPIX
-	db 20, MAGBY
+	db 21, GROWLITHE
+	db 21, VULPIX
+	db 19, MAGBY
 	; nite
-	db 20, RATICATE
-	db 21, ZUBAT
-	db 20, KOFFING
-	db 21, NOCTOWL
-	db 22, GASTLY
-	db 22, LICKITUNG
-	db 20, MISDREAVUS
+	db 19, RATTATA
+	db 20, ZUBAT
+	db 19, KOFFING
+	db 20, NOCTOWL
+	db 21, GASTLY
+	db 21, LICKITUNG
+	db 19, MISDREAVUS
 	ELIF DEF(_SILVER)
 	; morn
+	db 19, RATTATA
+	db 20, ZUBAT
+	db 19, KOFFING
 	db 20, RATICATE
-	db 21, ZUBAT
-	db 20, KOFFING
-	db 21, RATICATE
-	db 22, VULPIX
-	db 22, GROWLITHE
-	db 20, MAGBY
+	db 21, VULPIX
+	db 21, GROWLITHE
+	db 19, MAGBY
 	; day
+	db 19, RATTATA
+	db 20, ZUBAT
+	db 19, KOFFING
 	db 20, RATICATE
-	db 21, ZUBAT
-	db 20, KOFFING
-	db 21, RATICATE
-	db 22, VULPIX
-	db 22, GROWLITHE
-	db 20, MAGBY
+	db 21, VULPIX
+	db 21, GROWLITHE
+	db 19, MAGBY
 	; nite
-	db 20, RATICATE
-	db 21, ZUBAT
-	db 20, KOFFING
-	db 21, NOCTOWL
-	db 22, GASTLY
-	db 20, MISDREAVUS
-	db 22, LICKITUNG
+	db 19, RATTATA
+	db 20, ZUBAT
+	db 19, KOFFING
+	db 20, NOCTOWL
+	db 21, GASTLY
+	db 19, MISDREAVUS
+	db 21, LICKITUNG
 	ENDC
 	end_grass_wildmons
 
 
-	def_grass_wildmons BURNED_TOWER_B1F
+def_grass_wildmons BURNED_TOWER_B1F
 	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)	
 	; morn
+	db 19, RATTATA
+	db 20, ZUBAT
+	db 19, KOFFING
 	db 20, RATICATE
-	db 21, ZUBAT
-	db 20, KOFFING
-	db 21, RATICATE
-	db 22, GROWLITHE
-	db 22, VULPIX
-	db 20, SLUGMA
+	db 21, GROWLITHE
+	db 21, VULPIX
+	db 19, SLUGMA
 	; day
+	db 19, RATTATA
+	db 20, ZUBAT
+	db 19, KOFFING
 	db 20, RATICATE
-	db 21, ZUBAT
-	db 20, KOFFING
-	db 21, RATICATE
-	db 22, GROWLITHE
-	db 22, VULPIX
-	db 20, SLUGMA
+	db 21, GROWLITHE
+	db 21, VULPIX
+	db 19, SLUGMA
 	ELIF DEF(_SILVER)
 	; morn
+	db 19, RATTATA
+	db 20, ZUBAT
+	db 19, KOFFING
 	db 20, RATICATE
-	db 21, ZUBAT
-	db 20, KOFFING
-	db 21, RATICATE
-	db 22, VULPIX
-	db 22, GROWLITHE
-	db 20, SLUGMA
+	db 21, VULPIX
+	db 21, GROWLITHE
+	db 19, SLUGMA
 	; day
+	db 19, RATTATA
+	db 20, ZUBAT
+	db 19, KOFFING
 	db 20, RATICATE
-	db 21, ZUBAT
-	db 20, KOFFING
-	db 21, RATICATE
-	db 22, VULPIX
-	db 22, GROWLITHE
-	db 20, SLUGMA
+	db 21, VULPIX
+	db 21, GROWLITHE
+	db 19, SLUGMA
 	ENDC
 	; nite
-	db 20, RATICATE
-	db 21, ZUBAT
-	db 20, KOFFING
-	db 21, ZUBAT
-	db 22, GASTLY
-	db 22, MISDREAVUS
-	db 20, HOUNDOUR
+	db 19, RATTATA
+	db 20, ZUBAT
+	db 19, KOFFING
+	db 20, ZUBAT
+	db 21, GASTLY
+	db 21, MISDREAVUS
+	db 19, HOUNDOUR
 	end_grass_wildmons
 
 
@@ -688,7 +688,7 @@ JohtoGrassWildMons:
 	db 13, BEEDRILL
 	db 14, PIDGEY
 	db 15, SPEAROW
-	db 15, PARAS
+	db 15, PINECO
 	db 14, PICHU
 	db 13, CHIKORITA
 	; day
@@ -696,7 +696,7 @@ JohtoGrassWildMons:
 	db 13, BEEDRILL
 	db 14, PIDGEY
 	db 15, SPEAROW
-	db 15, PARAS
+	db 15, PINECO
 	db 14, PICHU
 	db 13, CHIKORITA
 	; nite
@@ -713,7 +713,7 @@ JohtoGrassWildMons:
 	db 13, BEEDRILL
 	db 14, PIDGEY
 	db 15, SPEAROW
-	db 15, PARAS
+	db 15, PINECO
 	db 14, CHIKORITA
 	db 13, PICHU
 	; day
@@ -721,7 +721,7 @@ JohtoGrassWildMons:
 	db 13, BEEDRILL
 	db 14, PIDGEY
 	db 15, SPEAROW
-	db 15, PARAS
+	db 15, PINECO
 	db 14, CHIKORITA
 	db 13, PICHU
 	; nite
@@ -1654,16 +1654,16 @@ JohtoGrassWildMons:
 	db 8, HOPPIP
 	db 8, RATTATA
 	db 8, EKANS
-	db 9, MANKEY
 	db 9, AIPOM
+	db 9, TYROGUE
 	; day
 	db 7, PIDGEY
 	db 7, SPEAROW
 	db 8, HOPPIP
 	db 8, RATTATA
 	db 8, EKANS
-	db 9, MANKEY
 	db 9, AIPOM
+	db 9, TYROGUE
 	ELIF DEF(_SILVER)
 	; morn
 	db 7, SPEAROW
@@ -1671,22 +1671,22 @@ JohtoGrassWildMons:
 	db 8, HOPPIP
 	db 8, RATTATA
 	db 8, EKANS
-	db 9, MANKEY
 	db 9, AIPOM
+	db 9, TYROGUE
 	; day
 	db 7, SPEAROW
 	db 7, PIDGEY
 	db 8, HOPPIP
 	db 8, RATTATA
 	db 8, EKANS
-	db 9, MANKEY
 	db 9, AIPOM
+	db 9, TYROGUE
 	ENDC
 	; nite
 	db 7, ZUBAT
 	db 7, HOOTHOOT
 	db 8, WOOPER
-	db 8, RATTATA
+	db 8, MANKEY
 	db 8, SPINARAK
 	db 9, GASTLY
 	db 9, MISDREAVUS
@@ -1975,16 +1975,16 @@ JohtoGrassWildMons:
 	; morn
 	db 34, PIDGEOTTO
 	db 34, FEAROW
-	db 33, RATICATE
-	db 33, FLAAFFY
+	db 34, RATICATE
+	db 34, FLAAFFY
 	db 36, ARBOK
 	db 36, PRIMEAPE
 	db 34, AIPOM
 	; day
 	db 34, PIDGEOTTO
 	db 34, FEAROW
-	db 33, RATICATE
-	db 33, FLAAFFY
+	db 34, RATICATE
+	db 34, FLAAFFY
 	db 36, ARBOK
 	db 36, PRIMEAPE
 	db 34, AIPOM
@@ -1992,26 +1992,26 @@ JohtoGrassWildMons:
 	; morn
 	db 34, FEAROW
 	db 34, PIDGEOTTO
-	db 33, RATICATE
-	db 33, FLAAFFY
+	db 34, RATICATE
+	db 34, FLAAFFY
 	db 36, ARBOK
 	db 36, PRIMEAPE
 	db 34, AIPOM
 	; day
 	db 34, FEAROW
 	db 34, PIDGEOTTO
-	db 33, RATICATE
-	db 33, FLAAFFY
+	db 34, RATICATE
+	db 34, FLAAFFY
 	db 36, ARBOK
 	db 36, PRIMEAPE
 	db 34, AIPOM
 	ENDC
 	; nite
 	db 34, GOLBAT
-	db 33, RATICATE
+	db 34, RATICATE
 	db 34, NOCTOWL
 	db 36, ARIADOS
-	db 33, ARBOK
+	db 34, ARBOK
 	db 34, QUAGSIRE
 	db 36, PRIMEAPE
 	end_grass_wildmons
@@ -2023,16 +2023,16 @@ JohtoGrassWildMons:
 	; morn
 	db 34, FURRET
 	db 34, RATICATE
-	db 33, PIDGEOTTO
-	db 33, FEAROW
+	db 34, PIDGEOTTO
+	db 34, FEAROW
 	db 34, FARFETCH_D
 	db 36, AMPHAROS
 	db 36, GIRAFARIG
 	; day
 	db 34, FURRET
 	db 34, RATICATE
-	db 33, PIDGEOTTO
-	db 33, FEAROW
+	db 34, PIDGEOTTO
+	db 34, FEAROW
 	db 34, FARFETCH_D
 	db 36, AMPHAROS
 	db 36, GIRAFARIG
@@ -2040,16 +2040,16 @@ JohtoGrassWildMons:
 	; morn
 	db 34, FURRET
 	db 34, RATICATE
-	db 33, PIDGEOTTO
-	db 33, FEAROW
+	db 34, PIDGEOTTO
+	db 34, FEAROW
 	db 34, FARFETCH_D
 	db 36, AMPHAROS
 	db 36, GIRAFARIG
 	; day
 	db 34, FURRET
 	db 34, RATICATE
-	db 33, PIDGEOTTO
-	db 33, FEAROW
+	db 34, PIDGEOTTO
+	db 34, FEAROW
 	db 34, FARFETCH_D
 	db 36, AMPHAROS
 	db 36, GIRAFARIG
@@ -2057,8 +2057,8 @@ JohtoGrassWildMons:
 	; nite
 	db 34, RATICATE
 	db 34, GOLBAT
-	db 33, NOCTOWL
-	db 33, ARIADOS
+	db 34, NOCTOWL
+	db 34, ARIADOS
 	db 34, HAUNTER
 	db 36, VENOMOTH
 	db 34, GIRAFARIG

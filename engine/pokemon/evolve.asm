@@ -473,7 +473,20 @@ LearnLevelMoves:
 .skip_evos
 	ld a, [hli]
 	and a
-	jr nz, .skip_evos
+	jr z, .find_move
+	cp EVOLVE_STAT
+	jr z, .skip_extra_evo_param
+	cp EVOLVE_GENDER
+	jr z, .skip_extra_evo_param
+	inc hl
+	inc hl
+	jr .skip_evos
+
+.skip_extra_evo_param
+	inc hl
+	inc hl
+	inc hl
+	jr .skip_evos
 
 .find_move
 	ld a, [hli]
@@ -541,8 +554,20 @@ FillMoves:
 .GoToAttacks:
 	ld a, [hli]
 	and a
-	jr nz, .GoToAttacks
-	jr .GetLevel
+	jr z, .GetLevel
+	cp EVOLVE_STAT
+	jr z, .SkipExtraEvoParam
+	cp EVOLVE_GENDER
+	jr z, .SkipExtraEvoParam
+	inc hl
+	inc hl
+	jr .GoToAttacks
+
+.SkipExtraEvoParam:
+	inc hl
+	inc hl
+	inc hl
+	jr .GoToAttacks
 
 .NextMove:
 	pop de

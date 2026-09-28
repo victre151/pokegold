@@ -78,6 +78,22 @@ FoundNone:
 	ret
 
 NameRival:
+	ld hl, .MenuHeader
+	call LoadMenuHeader
+	call VerticalMenu
+	ld a, [wMenuCursorY]
+	dec a
+	jr z, .NewName
+	call CopyNameFromMenu
+	call CloseWindow
+	ld hl, wStringBuffer2
+	ld de, wRivalName
+	ld bc, NAME_LENGTH
+	call CopyBytes
+	ret
+
+.NewName:
+	call CloseWindow
 	ld b, NAME_RIVAL
 	ld de, wRivalName
 	farcall _NamingScreen
@@ -87,11 +103,26 @@ NameRival:
 	ret
 
 .DefaultName:
-IF DEF(_GOLD)
 	db "SILVER@"
-ELIF DEF(_SILVER)
-	db "GOLD@"
-ENDC
+
+.MenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 0, 10, TEXTBOX_Y - 1
+	dw .Names
+	db 1 ; default option
+
+.Names:
+	db STATICMENU_CURSOR | STATICMENU_PLACE_TITLE | STATICMENU_DISABLE_B ; flags
+	db 5 ; items
+	db "NEW NAME@"
+
+.NameArray:
+	db "SILVER@"
+	db "KAMON@"
+	db "OSCAR@"
+	db "MAX@"
+	db 2 ; title indent
+	db "NAME@"
 
 NameRater:
 	farcall _NameRater

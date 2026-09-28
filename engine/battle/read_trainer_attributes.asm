@@ -3,7 +3,16 @@ GetTrainerClassName:
 	ld a, c
 	cp RIVAL1
 	jr z, .rival
+	cp RIVAL3
+	jr z, .rival2
+	cp RIVAL4
+	jr nz, .not_rival
 
+.rival2
+	ld hl, wRival2Name
+	jr .rival
+
+.not_rival
 	ld [wCurSpecies], a
 	ld a, TRAINER_NAME
 	ld [wNamedObjectType], a
@@ -29,7 +38,16 @@ GetOTName:
 	ld a, c
 	cp RIVAL1
 	jr z, .ok
+	cp RIVAL3
+	jr z, .rival2
+	cp RIVAL4
+	jr nz, .not_rival
 
+.rival2
+	ld hl, wRival2Name
+	jr .ok
+
+.not_rival
 	ld [wCurSpecies], a
 	ld a, TRAINER_NAME
 	ld [wNamedObjectType], a

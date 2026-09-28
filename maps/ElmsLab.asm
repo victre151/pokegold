@@ -5,6 +5,18 @@
 	const ELMSLAB_POKE_BALL2
 	const ELMSLAB_POKE_BALL3
 	const ELMSLAB_OFFICER
+	const ELMSLAB_RIVAL2_GOLD
+	const ELMSLAB_RIVAL2_CRYSTAL
+
+IF DEF(_SILVER)
+DEF ELM_STARTER_1 EQU PICHU
+DEF ELM_STARTER_2 EQU TOGEPI
+DEF ELM_STARTER_3 EQU MARILL
+ELSE
+DEF ELM_STARTER_1 EQU CYNDAQUIL
+DEF ELM_STARTER_2 EQU TOTODILE
+DEF ELM_STARTER_3 EQU CHIKORITA
+ENDC
 
 ElmsLab_MapScripts:
 	def_scene_scripts
@@ -17,6 +29,30 @@ ElmsLab_MapScripts:
 	scene_const SCENE_ELMSLAB_AIDE_GIVES_POKE_BALLS
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, ElmsLabRival2Callback
+
+ElmsLabRival2Callback:
+	checkscene
+	ifequal SCENE_ELMSLAB_UNUSED, .ShowRival2
+	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
+	iftrue .HideRival2
+
+.ShowRival2:
+	readmem wPlayerGender
+	iftrue .ShowGold
+	disappear ELMSLAB_RIVAL2_GOLD
+	appear ELMSLAB_RIVAL2_CRYSTAL
+	endcallback
+
+.ShowGold:
+	disappear ELMSLAB_RIVAL2_CRYSTAL
+	appear ELMSLAB_RIVAL2_GOLD
+	endcallback
+
+.HideRival2:
+	disappear ELMSLAB_RIVAL2_GOLD
+	disappear ELMSLAB_RIVAL2_CRYSTAL
+	endcallback
 
 ElmsLabMeetElmScene:
 	sdefer ElmsLabWalkUpToElmScript
@@ -66,25 +102,10 @@ ElmCheckEverstone:
 	iftrue ElmGiveEverstoneScript
 	checkevent EVENT_TOLD_ELM_ABOUT_TOGEPI_OVER_THE_PHONE
 	iffalse ElmCheckTogepiEgg
-	setval TOGEPI
-	special FindPartyMonThatSpeciesYourTrainerID
-	iftrue ShowElmTogepiScript
-	setval TOGETIC
-	special FindPartyMonThatSpeciesYourTrainerID
-	iftrue ShowElmTogepiScript
-	writetext ElmThoughtEggHatchedText
-	waitbutton
-	closetext
-	end
+	sjump ShowElmTogepiScript
 
 ElmEggHatchedScript:
-	setval TOGEPI
-	special FindPartyMonThatSpeciesYourTrainerID
-	iftrue ShowElmTogepiScript
-	setval TOGETIC
-	special FindPartyMonThatSpeciesYourTrainerID
-	iftrue ShowElmTogepiScript
-	sjump ElmCheckGotEggAgain
+	sjump ShowElmTogepiScript
 
 ElmCheckTogepiEgg:
 	checkevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
@@ -121,8 +142,8 @@ CyndaquilPokeBallScript:
 	iftrue LookAtElmPokeBallScript
 	turnobject ELMSLAB_ELM, DOWN
 	reanchormap
-	pokepic CYNDAQUIL
-	cry CYNDAQUIL
+	pokepic ELM_STARTER_1
+	cry ELM_STARTER_1
 	waitbutton
 	closepokepic
 	opentext
@@ -134,25 +155,22 @@ CyndaquilPokeBallScript:
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	getmonname STRING_BUFFER_3, CYNDAQUIL
+	getmonname STRING_BUFFER_3, ELM_STARTER_1
 	writetext ReceivedStarterText
 	playsound SFX_CAUGHT_MON
 	waitsfx
 	promptbutton
-	givepoke CYNDAQUIL, 5, BERRY
+	givepoke ELM_STARTER_1, 5, BERRY
 	closetext
-	readvar VAR_FACING
-	ifequal RIGHT, ElmDirectionsScript
-	applymovement PLAYER, AfterCyndaquilMovement
-	sjump ElmDirectionsScript
+	sjump Rival2ChooseStarterFromCyndaquil
 
 TotodilePokeBallScript:
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
 	iftrue LookAtElmPokeBallScript
 	turnobject ELMSLAB_ELM, DOWN
 	reanchormap
-	pokepic TOTODILE
-	cry TOTODILE
+	pokepic ELM_STARTER_2
+	cry ELM_STARTER_2
 	waitbutton
 	closepokepic
 	opentext
@@ -164,23 +182,22 @@ TotodilePokeBallScript:
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	getmonname STRING_BUFFER_3, TOTODILE
+	getmonname STRING_BUFFER_3, ELM_STARTER_2
 	writetext ReceivedStarterText
 	playsound SFX_CAUGHT_MON
 	waitsfx
 	promptbutton
-	givepoke TOTODILE, 5, BERRY
+	givepoke ELM_STARTER_2, 5, BERRY
 	closetext
-	applymovement PLAYER, AfterTotodileMovement
-	sjump ElmDirectionsScript
+	sjump Rival2ChooseStarterFromTotodile
 
 ChikoritaPokeBallScript:
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
 	iftrue LookAtElmPokeBallScript
 	turnobject ELMSLAB_ELM, DOWN
 	reanchormap
-	pokepic CHIKORITA
-	cry CHIKORITA
+	pokepic ELM_STARTER_3
+	cry ELM_STARTER_3
 	waitbutton
 	closepokepic
 	opentext
@@ -192,15 +209,305 @@ ChikoritaPokeBallScript:
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	getmonname STRING_BUFFER_3, CHIKORITA
+	getmonname STRING_BUFFER_3, ELM_STARTER_3
 	writetext ReceivedStarterText
 	playsound SFX_CAUGHT_MON
 	waitsfx
 	promptbutton
-	givepoke CHIKORITA, 5, BERRY
+	givepoke ELM_STARTER_3, 5, BERRY
 	closetext
-	applymovement PLAYER, AfterChikoritaMovement
+	sjump Rival2ChooseStarterFromChikorita
+
+Rival2ChooseStarterFromCyndaquil:
+	readmem wPlayerGender
+	iftrue .Gold
+	applymovement ELMSLAB_RIVAL2_CRYSTAL, Rival2MovesToChikorita
+	sjump Rival2TakesChikorita
+
+.Gold:
+	applymovement ELMSLAB_RIVAL2_GOLD, Rival2MovesToTotodile
+	sjump Rival2TakesTotodile
+
+Rival2ChooseStarterFromTotodile:
+	readmem wPlayerGender
+	iftrue .Gold
+	applymovement ELMSLAB_RIVAL2_CRYSTAL, Rival2MovesToCyndaquil
+	sjump Rival2TakesCyndaquil
+
+.Gold:
+	applymovement ELMSLAB_RIVAL2_GOLD, Rival2MovesToChikorita
+	sjump Rival2TakesChikorita
+
+Rival2ChooseStarterFromChikorita:
+	readmem wPlayerGender
+	iftrue .Gold
+	applymovement ELMSLAB_RIVAL2_CRYSTAL, Rival2MovesToTotodile
+	sjump Rival2TakesTotodile
+
+.Gold:
+	applymovement ELMSLAB_RIVAL2_GOLD, Rival2MovesToCyndaquil
+	sjump Rival2TakesCyndaquil
+
+Rival2TakesCyndaquil:
+	getmonname STRING_BUFFER_3, ELM_STARTER_1
+	disappear ELMSLAB_POKE_BALL1
+	setevent EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
+	scall Rival2TakesStarterDialogue
+	sjump Rival2ReturnFromRivalCyndaquil
+
+Rival2TakesTotodile:
+	getmonname STRING_BUFFER_3, ELM_STARTER_2
+	disappear ELMSLAB_POKE_BALL2
+	setevent EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
+	scall Rival2TakesStarterDialogue
+	sjump Rival2ReturnFromRivalTotodile
+
+Rival2TakesChikorita:
+	getmonname STRING_BUFFER_3, ELM_STARTER_3
+	disappear ELMSLAB_POKE_BALL3
+	setevent EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
+	scall Rival2TakesStarterDialogue
+	sjump Rival2ReturnPlayerToElm
+
+Rival2ReturnFromRivalCyndaquil:
+	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	iftrue .PlayerTotodile
+	applymovement PLAYER, AfterChikoritaMovementWithRival
 	sjump ElmDirectionsScript
+
+.PlayerTotodile:
+	applymovement PLAYER, AfterTotodileMovementWithRival
+	sjump ElmDirectionsScript
+
+Rival2ReturnFromRivalTotodile:
+	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	iftrue .PlayerChikorita
+	sjump Rival2ReturnPlayerToElm
+
+.PlayerChikorita:
+	applymovement PLAYER, AfterChikoritaMovementWithRival
+	sjump ElmDirectionsScript
+
+Rival2ReturnPlayerToElm:
+	checkevent EVENT_GOT_CYNDAQUIL_FROM_ELM
+	iftrue .Cyndaquil
+	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	iftrue .Totodile
+	applymovement PLAYER, AfterChikoritaMovementWithRival
+	sjump ElmDirectionsScript
+
+.Cyndaquil:
+	readvar VAR_FACING
+	ifequal RIGHT, ElmDirectionsScript
+	applymovement PLAYER, AfterCyndaquilMovement
+	sjump ElmDirectionsScript
+
+.Totodile:
+	applymovement PLAYER, AfterTotodileMovement
+	sjump ElmDirectionsScript
+
+Rival2TakesStarterDialogue:
+	opentext
+	readmem wPlayerGender
+	iftrue .Chris
+	turnobject ELMSLAB_RIVAL2_CRYSTAL, UP
+	writetext KrisTakesStarterText
+	sjump .ReceivedStarter
+
+.Chris:
+	turnobject ELMSLAB_RIVAL2_GOLD, UP
+	writetext ChrisTakesStarterText
+
+.ReceivedStarter:
+	promptbutton
+	writetext Rival2ReceivedStarterText
+	waitbutton
+	closetext
+	end
+
+Rival2LabChallengeDialogue:
+	turnobject PLAYER, UP
+	opentext
+	readmem wPlayerGender
+	iftrue .ChrisBeforeBattle
+	turnobject ELMSLAB_RIVAL2_CRYSTAL, DOWN
+	writetext KrisLabBeforeBattleText
+	sjump .StartBattle
+
+.ChrisBeforeBattle:
+	turnobject ELMSLAB_RIVAL2_GOLD, DOWN
+	writetext ChrisLabBeforeBattleText
+
+.StartBattle:
+	waitbutton
+	closetext
+	end
+
+Rival2LabBattleTriggerLeft:
+	scall Rival2LabChallengeDialogue
+	sjump Rival2MoveToExitLeft
+
+Rival2LabBattleTriggerRight:
+	scall Rival2LabChallengeDialogue
+	sjump Rival2MoveToExitRight
+
+Rival2MoveToExitLeft:
+	checkevent EVENT_GOT_CYNDAQUIL_FROM_ELM
+	iftrue .PlayerCyndaquil
+	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	iftrue .PlayerTotodile
+	sjump .PlayerChikorita
+
+.PlayerCyndaquil:
+	readmem wPlayerGender
+	iftrue .Chris
+	applymovement ELMSLAB_RIVAL2_CRYSTAL, Rival2ExitChallengeFromChikoritaLeft
+	turnobject ELMSLAB_RIVAL2_CRYSTAL, DOWN
+	loadtrainer RIVAL4, RIVAL4_LAB_CHIKORITA
+	sjump Rival2LabBattle
+
+.Chris:
+	applymovement ELMSLAB_RIVAL2_GOLD, Rival2ExitChallengeFromTotodileLeft
+	turnobject ELMSLAB_RIVAL2_GOLD, DOWN
+	loadtrainer RIVAL3, RIVAL3_LAB_TOTODILE
+	sjump Rival2LabBattle
+
+.PlayerTotodile:
+	readmem wPlayerGender
+	iftrue .ChrisTotodile
+	applymovement ELMSLAB_RIVAL2_CRYSTAL, Rival2ExitChallengeFromCyndaquilLeft
+	turnobject ELMSLAB_RIVAL2_CRYSTAL, DOWN
+	loadtrainer RIVAL4, RIVAL4_LAB_CYNDAQUIL
+	sjump Rival2LabBattle
+
+.ChrisTotodile:
+	applymovement ELMSLAB_RIVAL2_GOLD, Rival2ExitChallengeFromChikoritaLeft
+	turnobject ELMSLAB_RIVAL2_GOLD, DOWN
+	loadtrainer RIVAL3, RIVAL3_LAB_CHIKORITA
+	sjump Rival2LabBattle
+
+.PlayerChikorita:
+	readmem wPlayerGender
+	iftrue .ChrisChikorita
+	applymovement ELMSLAB_RIVAL2_CRYSTAL, Rival2ExitChallengeFromTotodileLeft
+	turnobject ELMSLAB_RIVAL2_CRYSTAL, DOWN
+	loadtrainer RIVAL4, RIVAL4_LAB_TOTODILE
+	sjump Rival2LabBattle
+
+.ChrisChikorita:
+	applymovement ELMSLAB_RIVAL2_GOLD, Rival2ExitChallengeFromCyndaquilLeft
+	turnobject ELMSLAB_RIVAL2_GOLD, DOWN
+	loadtrainer RIVAL3, RIVAL3_LAB_CYNDAQUIL
+	sjump Rival2LabBattle
+
+Rival2MoveToExitRight:
+	checkevent EVENT_GOT_CYNDAQUIL_FROM_ELM
+	iftrue .PlayerCyndaquil
+	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	iftrue .PlayerTotodile
+	sjump .PlayerChikorita
+
+.PlayerCyndaquil:
+	readmem wPlayerGender
+	iftrue .Chris
+	applymovement ELMSLAB_RIVAL2_CRYSTAL, Rival2ExitChallengeFromChikoritaRight
+	turnobject ELMSLAB_RIVAL2_CRYSTAL, DOWN
+	loadtrainer RIVAL4, RIVAL4_LAB_CHIKORITA
+	sjump Rival2LabBattle
+
+.Chris:
+	applymovement ELMSLAB_RIVAL2_GOLD, Rival2ExitChallengeFromTotodileRight
+	turnobject ELMSLAB_RIVAL2_GOLD, DOWN
+	loadtrainer RIVAL3, RIVAL3_LAB_TOTODILE
+	sjump Rival2LabBattle
+
+.PlayerTotodile:
+	readmem wPlayerGender
+	iftrue .ChrisTotodile
+	applymovement ELMSLAB_RIVAL2_CRYSTAL, Rival2ExitChallengeFromCyndaquilRight
+	turnobject ELMSLAB_RIVAL2_CRYSTAL, DOWN
+	loadtrainer RIVAL4, RIVAL4_LAB_CYNDAQUIL
+	sjump Rival2LabBattle
+
+.ChrisTotodile:
+	applymovement ELMSLAB_RIVAL2_GOLD, Rival2ExitChallengeFromChikoritaRight
+	turnobject ELMSLAB_RIVAL2_GOLD, DOWN
+	loadtrainer RIVAL3, RIVAL3_LAB_CHIKORITA
+	sjump Rival2LabBattle
+
+.PlayerChikorita:
+	readmem wPlayerGender
+	iftrue .ChrisChikorita
+	applymovement ELMSLAB_RIVAL2_CRYSTAL, Rival2ExitChallengeFromTotodileRight
+	turnobject ELMSLAB_RIVAL2_CRYSTAL, DOWN
+	loadtrainer RIVAL4, RIVAL4_LAB_TOTODILE
+	sjump Rival2LabBattle
+
+.ChrisChikorita:
+	applymovement ELMSLAB_RIVAL2_GOLD, Rival2ExitChallengeFromCyndaquilRight
+	turnobject ELMSLAB_RIVAL2_GOLD, DOWN
+	loadtrainer RIVAL3, RIVAL3_LAB_CYNDAQUIL
+	sjump Rival2LabBattle
+
+Rival2LabBattle:
+	readmem wPlayerGender
+	iftrue .ChrisBattleText
+	winlosstext KrisLabWinText, KrisLabLossText
+	sjump .Battle
+
+.ChrisBattleText:
+	winlosstext ChrisLabWinText, ChrisLabLossText
+
+.Battle:
+	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
+	startbattle
+	dontrestartmapmusic
+	reloadmap
+	playmusic MUSIC_RIVAL_AFTER
+	opentext
+	readmem wPlayerGender
+	iftrue .ChrisAfterBattle
+	writetext KrisLabAfterBattleText
+	sjump .AfterBattleText
+
+.ChrisAfterBattle:
+	writetext ChrisLabAfterBattleText
+
+.AfterBattleText:
+	waitbutton
+	closetext
+	sjump Rival2LeavesLab
+
+Rival2LeavesLab:
+	readvar VAR_XCOORD
+	ifequal 4, .UseRightExit
+	readmem wPlayerGender
+	iftrue .Chris
+	applymovement ELMSLAB_RIVAL2_CRYSTAL, Rival2LabExitLeftMovement
+	sjump .Finish
+
+.Chris:
+	applymovement ELMSLAB_RIVAL2_GOLD, Rival2LabExitLeftMovement
+	sjump .Finish
+
+.UseRightExit:
+	readmem wPlayerGender
+	iftrue .ChrisRight
+	applymovement ELMSLAB_RIVAL2_CRYSTAL, Rival2LabExitRightMovement
+	sjump .Finish
+
+.ChrisRight:
+	applymovement ELMSLAB_RIVAL2_GOLD, Rival2LabExitRightMovement
+
+.Finish:
+	playsound SFX_EXIT_BUILDING
+	disappear ELMSLAB_RIVAL2_GOLD
+	disappear ELMSLAB_RIVAL2_CRYSTAL
+	setscene SCENE_ELMSLAB_AIDE_GIVES_POTION
+	waitsfx
+	special HealParty
+	playmapmusic
+	end
 
 DidntChooseStarterScript:
 	writetext DidntChooseStarterText
@@ -232,7 +539,7 @@ ElmDirectionsScript:
 	closetext
 	setevent EVENT_GOT_A_POKEMON_FROM_ELM
 	setevent EVENT_RIVAL_CHERRYGROVE_CITY
-	setscene SCENE_ELMSLAB_AIDE_GIVES_POTION
+	setscene SCENE_ELMSLAB_UNUSED
 	setmapscene NEW_BARK_TOWN, SCENE_NEWBARKTOWN_NOOP
 	end
 
@@ -665,16 +972,127 @@ AfterChikoritaMovement:
 	step UP
 	step_end
 
+AfterTotodileMovementWithRival:
+	step DOWN
+	step LEFT
+	step LEFT
+	step UP
+	step UP
+	step_end
+
+AfterChikoritaMovementWithRival:
+	step DOWN
+	step LEFT
+	step LEFT
+	step LEFT
+	step UP
+	step UP
+	step_end
+
+Rival2MovesToCyndaquil:
+	step DOWN
+	step RIGHT
+	step_end
+
+Rival2MovesToTotodile:
+	step DOWN
+	step DOWN
+	step RIGHT
+	step RIGHT
+	step UP
+	step_end
+
+Rival2MovesToChikorita:
+	step DOWN
+	step DOWN
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step UP
+	step_end
+
+Rival2ExitChallengeFromCyndaquilLeft:
+	step DOWN
+	step LEFT
+	step LEFT
+	step_end
+
+Rival2ExitChallengeFromTotodileLeft:
+	step DOWN
+	step LEFT
+	step LEFT
+	step LEFT
+	step_end
+
+Rival2ExitChallengeFromChikoritaLeft:
+	step DOWN
+	step LEFT
+	step LEFT
+	step LEFT
+	step LEFT
+	step_end
+
+Rival2ExitChallengeFromCyndaquilRight:
+	step DOWN
+	step LEFT
+	step_end
+
+Rival2ExitChallengeFromTotodileRight:
+	step DOWN
+	step LEFT
+	step LEFT
+	step_end
+
+Rival2ExitChallengeFromChikoritaRight:
+	step DOWN
+	step LEFT
+	step LEFT
+	step LEFT
+	step_end
+
+Rival2LabExitLeftMovement:
+	step LEFT
+	step DOWN
+	step DOWN
+	step DOWN
+	step DOWN
+	step DOWN
+	step DOWN
+	step_end
+
+Rival2LabExitRightMovement:
+	step RIGHT
+	step DOWN
+	step DOWN
+	step DOWN
+	step DOWN
+	step DOWN
+	step DOWN
+	step_end
+
 ElmText_Intro:
 	text "ELM: <PLAYER>!"
 	line "There you are!"
 
-	para "I needed to ask"
-	line "you a favor."
+	para "This is @"
+	text_ram wRival2Name
+	text ","
+	line "They are my new"
 
-	para "I have an acquain-"
-	line "tance called MR."
-	cont "#MON."
+	para "field assistant."
+
+	para "All of my"
+	line "assistants are"
+
+	para "going to be busy,"
+	line "so I need to ask"
+
+	para "you a favor."
+
+	para "I have an"
+	line "acquaintance"
+
+	para "called MR.#MON."
 
 	para "He keeps finding"
 	line "weird things and"
@@ -688,24 +1106,123 @@ ElmText_Intro:
 	para "saying that this"
 	line "time it's real."
 
-	para "It is intriguing,"
-	line "but we're busy"
-
-	para "with our #MON"
-	line "research."
-
 	para "Could you look"
-	line "into it for us?"
+	line "into it for me?"
 
 	para "I'll give you a"
 	line "#MON for a"
 	cont "partner."
+
+	para "@"
+	text_ram wRival2Name
+	text " is going"
+	line "to choose one too."
 
 	para "They're all rare"
 	line "#MON that we"
 	cont "just found."
 
 	para "Go on. Pick one!"
+	done
+
+ChrisTakesStarterText:
+	text_ram wRival2Name
+	text ":"
+	line "I think I'll"
+
+	para "choose this one!"
+	done
+
+KrisTakesStarterText:
+	text_ram wRival2Name
+	text ":"
+	line "This one looks"
+
+	para "like it will be"
+	line "a big help!"
+	done
+
+Rival2ReceivedStarterText:
+	text_ram wRival2Name
+	text " received"
+	line "@"
+	text_ram wStringBuffer3
+	text "!"
+	done
+
+ChrisLabWinText:
+	text_ram wRival2Name
+	text ":"
+	line "Whoa! You really"
+
+	para "know your stuff!"
+	done
+
+ChrisLabLossText:
+	text_ram wRival2Name
+	text ":"
+	line "Hah! That was"
+
+	para "awesome!"
+	done
+
+ChrisLabBeforeBattleText:
+	text_ram wRival2Name
+	text ":"
+	line "Hey, <PLAYER>!"
+
+	para "Let's see what"
+	line "they can do!"
+	done
+
+KrisLabWinText:
+	text_ram wRival2Name
+	text ":"
+	line "I need to know my"
+
+	para "partner better."
+	done
+
+KrisLabLossText:
+	text_ram wRival2Name
+	text ":"
+	line "Good work. Our"
+
+	para "partners learned"
+	line "a lot."
+	done
+
+KrisLabBeforeBattleText:
+	text_ram wRival2Name
+	text ":"
+	line "Let's learn what"
+
+	para "our partners can"
+	line "do."
+	done
+
+ChrisLabAfterBattleText:
+	text_ram wRival2Name
+	text ":"
+	line "MR.#MON is"
+
+	para "waiting. Get there"
+	line "before your"
+
+	para "partner gets"
+	line "restless!"
+	done
+
+KrisLabAfterBattleText:
+	text_ram wRival2Name
+	text ":"
+	line "Watch how your"
+
+	para "partner acts on"
+	line "the way."
+
+	para "MR.#MON may ask"
+	line "about it."
 	done
 
 ElmText_LetYourMonBattleIt:
@@ -720,21 +1237,36 @@ LabWhereGoingText:
 	done
 
 TakeCyndaquilText:
+	IF DEF(_SILVER)
+	text "ELM: You'll take"
+	line "PICHU?"
+	ELSE
 	text "ELM: You'll take"
 	line "CYNDAQUIL, the"
 	cont "fire #MON?"
+	ENDC
 	done
 
 TakeTotodileText:
+	IF DEF(_SILVER)
+	text "ELM: Do you want"
+	line "TOGEPI?"
+	ELSE
 	text "ELM: Do you want"
 	line "TOTODILE, the"
 	cont "water #MON?"
+	ENDC
 	done
 
 TakeChikoritaText:
+	IF DEF(_SILVER)
+	text "ELM: So, you like"
+	line "MARILL?"
+	ELSE
 	text "ELM: So, you like"
 	line "CHIKORITA, the"
 	cont "grass #MON?"
+	ENDC
 	done
 
 DidntChooseStarterText:
@@ -1225,6 +1757,8 @@ ElmsLab_MapEvents:
 	def_coord_events
 	coord_event  4,  6, SCENE_ELMSLAB_CANT_LEAVE, LabTryToLeaveScript
 	coord_event  5,  6, SCENE_ELMSLAB_CANT_LEAVE, LabTryToLeaveScript
+	coord_event  4,  6, SCENE_ELMSLAB_UNUSED, Rival2LabBattleTriggerLeft
+	coord_event  5,  6, SCENE_ELMSLAB_UNUSED, Rival2LabBattleTriggerRight
 	coord_event  4,  5, SCENE_ELMSLAB_MEET_OFFICER, MeetCopScript
 	coord_event  5,  5, SCENE_ELMSLAB_MEET_OFFICER, MeetCopScript2
 	coord_event  4,  8, SCENE_ELMSLAB_AIDE_GIVES_POTION, AideScript_WalkPotion1
@@ -1256,3 +1790,5 @@ ElmsLab_MapEvents:
 	object_event  7,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TotodilePokeBallScript, EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
 	object_event  8,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ChikoritaPokeBallScript, EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
 	object_event  5,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CopScript, EVENT_COP_IN_ELMS_LAB
+	object_event  5,  3, SPRITE_CHRIS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	object_event  5,  3, SPRITE_KRIS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2

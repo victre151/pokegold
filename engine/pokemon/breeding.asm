@@ -234,14 +234,22 @@ HatchEggs:
 	dec a
 	call SetSeenAndCaughtMon
 
-	ld a, [wCurPartySpecies]
-	cp TOGEPI
-	jr nz, .nottogepi
-	; set the event flag for hatching togepi
+	; Only Violet's scripted Odd Egg carries this marker.  Caught Pokemon and
+	; ordinary Day-Care Eggs leave this byte clear.
+	ld a, [wCurPartyMon]
+	ld hl, wPartyMon1PokerusStatus
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	inc hl
+	ld a, [hl]
+	cp ODD_EGG_CAUGHTDATA
+	jr nz, .not_odd_egg
+
+.odd_egg_hatched
 	ld de, EVENT_TOGEPI_HATCHED
 	ld b, SET_FLAG
 	call EventFlagAction
-.nottogepi
+.not_odd_egg
 
 	pop de
 
@@ -466,7 +474,20 @@ GetEggMove:
 	call GetFarByte
 	inc hl
 	and a
-	jr nz, .loop3
+	jr z, .loop4
+	cp EVOLVE_STAT
+	jr z, .skip_extra_evo_param
+	cp EVOLVE_GENDER
+	jr z, .skip_extra_evo_param
+	inc hl
+	inc hl
+	jr .loop3
+
+.skip_extra_evo_param
+	inc hl
+	inc hl
+	inc hl
+	jr .loop3
 .loop4
 	ld a, BANK("Evolutions and Attacks")
 	call GetFarByte

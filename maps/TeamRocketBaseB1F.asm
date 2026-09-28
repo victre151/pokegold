@@ -447,31 +447,31 @@ ExplodingTrap22:
 
 VoltorbExplodingTrap:
 	special FadeOutToWhite
-	cry VOLTORB
+	cry ELECTRODE
 	special FadeInFromWhite
 	setlasttalked -1
 	loadvar VAR_BATTLETYPE, BATTLETYPE_TRAP
-	loadwildmon VOLTORB, 23
+	loadwildmon ELECTRODE, 35
 	startbattle
 	end
 
 GeodudeExplodingTrap:
 	special FadeOutToWhite
-	cry GEODUDE
+	cry GRAVELER
 	special FadeInFromWhite
 	setlasttalked -1
 	loadvar VAR_BATTLETYPE, BATTLETYPE_TRAP
-	loadwildmon GEODUDE, 21
+	loadwildmon GRAVELER, 35
 	startbattle
 	end
 
 KoffingExplodingTrap:
 	special FadeOutToWhite
-	cry KOFFING
+	cry WEEZING
 	special FadeInFromWhite
 	setlasttalked -1
 	loadvar VAR_BATTLETYPE, BATTLETYPE_TRAP
-	loadwildmon KOFFING, 21
+	loadwildmon WEEZING, 35
 	startbattle
 	end
 

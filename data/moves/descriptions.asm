@@ -460,8 +460,8 @@ SupersonicDescription:
 	next "cause confusion.@"
 
 SonicboomDescription:
-	db   "Always inflicts"
-	next "20HP damage.@"
+	db   "Strikes the target"
+	next "twice.@"
 
 DisableDescription:
 	db   "Disables the foe's"
@@ -668,8 +668,8 @@ TeleportDescription:
 	next "from battle.@"
 
 NightShadeDescription:
-	db   "The user's level"
-	next "equals damage HP.@"
+	db   "A ghostly attack"
+	next "may lower SPCL.DEF.@"
 
 MimicDescription:
 	db   "Copies a move used"
@@ -784,8 +784,8 @@ SwiftDescription:
 	next "never misses.@"
 
 SkullBashDescription:
-	db   "1st turn: Prepare"
-	next "2nd turn: Attack@"
+	db   "A hard strike may"
+	next "cause paralysis.@"
 
 SpikeCannonDescription:
 	db   "Fires spikes to"
@@ -948,8 +948,8 @@ MindReaderDescription:
 	next "attack will hit.@"
 
 NightmareDescription:
-	db   "A sleeper loses"
-	next "1/4 HP every turn.@"
+	db   "Steals HP from a"
+	next "sleeping foe.@"
 
 FlameWheelDescription:
 	db   "An attack that may"
@@ -1264,8 +1264,8 @@ RockSmashDescription:
 	next "lower DEFENSE.@"
 
 WhirlpoolDescription:
-	db   "Traps the foe for"
-	next "2-5 turns.@"
+	db   "A powerful water-"
+	next "type attack.@"
 
 BeatUpDescription:
 	db   "Party #MON join"

@@ -141,6 +141,9 @@ Jasmine_BadgeSpeech:
 	line "raises #MON's"
 	cont "DEFENSE."
 
+	para "#MON up to L45"
+	line "will obey you."
+
 	para "…Um… Please take"
 	line "this too…"
 	done

@@ -90,7 +90,8 @@ DEF MON_DVS                rw
 DEF MON_PP                 rb NUM_MOVES
 DEF MON_HAPPINESS          rb
 DEF MON_POKERUS            rb
-                           rb_skip 2
+DEF MON_CAUGHTDATA         rb
+                           rb_skip
 DEF MON_LEVEL              rb
 DEF BOXMON_STRUCT_LENGTH EQU _RS
 DEF MON_STATUS             rb

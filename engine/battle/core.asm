@@ -8612,13 +8612,14 @@ GetTrainerBackpic:
 ; Load the player character's backpic (6x6) into VRAM starting from vTiles2 tile $31.
 
 ; Special exception for Dude.
-	ld hl, ChrisBackpic
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
-	jr nz, .ok
-	ld hl, DudeBackpic
+	jr z, .dude
+	farcall GetPlayerBackpic
+	ret
 
-.ok:
+.dude
+	ld hl, DudeBackpic
 	ld de, vTiles2 tile $31
 	ld b, BANK(ChrisBackpic) ; aka BANK(DudeBackpic)
 	ld c, 7 * 7

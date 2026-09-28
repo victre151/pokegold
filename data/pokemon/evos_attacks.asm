@@ -4707,7 +4707,7 @@ CrobatEvosAttacks:
 	db 0 ; no more level-up moves
 
 ChinchouEvosAttacks:
-	db EVOLVE_LEVEL, 27, LANTURN
+	db EVOLVE_LEVEL, 28, LANTURN
 	db 0 ; no more evolutions
 	db 1, BUBBLE
 	db 1, THUNDER_WAVE
@@ -6460,15 +6460,15 @@ KingdraEvosAttacks:
 PhanpyEvosAttacks:
 	db EVOLVE_LEVEL, 25, DONPHAN
 	db 0 ; no more evolutions
-	db 1, SAND_ATTACK
 	db 1, RAPID_SPIN
+	db 1, SAND_ATTACK
 	db 1, ROLLOUT
-	db 1, DOUBLE_KICK
+	db 1, TACKLE
 	db 3, GROWL
 	db 5, DEFENSE_CURL
 	db 7, MUD_SLAP
 	db 9, METAL_CLAW
-	db 11, LOW_KICK
+	db 11, ROCK_THROW
 	db 13, ENDURE
 	db 15, FOCUS_ENERGY
 	db 17, FLAIL
@@ -6476,7 +6476,7 @@ PhanpyEvosAttacks:
 	db 21, SLASH
 	db 23, DIG
 	db 25, CUT
-	db 27, VITAL_THROW
+	db 27, ROCK_SLIDE
 	db 29, DOUBLE_TEAM
 	db 31, SCREECH
 	db 33, TAKE_DOWN
@@ -6484,10 +6484,10 @@ PhanpyEvosAttacks:
 	db 37, IRON_TAIL
 	db 39, SWORDS_DANCE
 	db 41, CURSE
-	db 43, SUBMISSION
+	db 43, ANCIENTPOWER
 	db 45, DRILL_PECK
 	db 47, BODY_SLAM
-	db 50, SEISMIC_TOSS
+	db 50, THRASH
 	db 0 ; no more level-up moves
 
 DonphanEvosAttacks:
@@ -6496,7 +6496,7 @@ DonphanEvosAttacks:
 	db 5, DEFENSE_CURL
 	db 7, MUD_SLAP
 	db 9, METAL_CLAW
-	db 11, LOW_KICK
+	db 11, ROCK_THROW
 	db 13, ENDURE
 	db 15, FOCUS_ENERGY
 	db 17, FLAIL
@@ -6504,7 +6504,7 @@ DonphanEvosAttacks:
 	db 21, SLASH
 	db 23, DIG
 	db 25, CUT
-	db 27, VITAL_THROW
+	db 27, ROCK_SLIDE
 	db 29, DOUBLE_TEAM
 	db 31, SCREECH
 	db 33, TAKE_DOWN
@@ -6512,10 +6512,10 @@ DonphanEvosAttacks:
 	db 37, IRON_TAIL
 	db 39, SWORDS_DANCE
 	db 41, CURSE
-	db 43, SUBMISSION
+	db 43, ANCIENTPOWER
 	db 45, DRILL_PECK
 	db 47, BODY_SLAM
-	db 50, SEISMIC_TOSS
+	db 50, THRASH
 	db 0 ; no more level-up moves
 
 Porygon2EvosAttacks:

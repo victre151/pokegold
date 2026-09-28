@@ -182,7 +182,7 @@ JohtoWaterWildMons:
 	def_water_wildmons ROUTE_40
 	db 6 percent ; encounter rate
 	db 27, CHINCHOU
-	db 26, SEAKING
+	db 26, GOLDEEN
 	db 28, MANTINE
 	end_water_wildmons
 
@@ -190,16 +190,16 @@ JohtoWaterWildMons:
 	def_water_wildmons ROUTE_41
 	db 6 percent ; encounter rate
 	db 27, CHINCHOU
-	db 26, SEAKING
+	db 26, GOLDEEN
 	db 28, MANTINE
 	end_water_wildmons
 
 
 	def_water_wildmons ROUTE_42
 	db 4 percent ; encounter rate
-	db 35, POLIWHIRL
-	db 34, SEAKING
-	db 36, QWILFISH
+	db 29, POLIWHIRL
+	db 30, GOLDEEN
+	db 31, QWILFISH
 	end_water_wildmons
 
 
@@ -215,7 +215,7 @@ JohtoWaterWildMons:
 	db 2 percent ; encounter rate
 	db 42, POLIWHIRL
 	db 41, POLIWHIRL
-	db 43, POLIWRATH
+	db 43, POLIWHIRL
 	end_water_wildmons
 
 
@@ -229,9 +229,9 @@ JohtoWaterWildMons:
 
 	def_water_wildmons NEW_BARK_TOWN
 	db 6 percent ; encounter rate
-	db 2, TENTACOOL
-	db 1, MAGIKARP
-	db 3, POLIWAG
+	db 2, MAGIKARP
+	db 1, REMORAID
+	db 3, HORSEA
 	end_water_wildmons
 
 
@@ -262,13 +262,13 @@ JohtoWaterWildMons:
 	def_water_wildmons OLIVINE_CITY
 	db 6 percent ; encounter rate
 	IF DEF(_GOLD)
-	db 21, REMORAID
-	db 20, OMANYTE
-	db 22, KABUTO
+	db 25, OCTILLERY
+	db 24, OMANYTE
+	db 26, KABUTO
 	ELIF DEF(_SILVER)
-	db 21, REMORAID
-	db 20, KABUTO
-	db 22, OMANYTE
+	db 25, OCTILLERY
+	db 24, KABUTO
+	db 26, OMANYTE
 	ENDC
 	end_water_wildmons
 
@@ -283,7 +283,7 @@ JohtoWaterWildMons:
 
 	def_water_wildmons LAKE_OF_RAGE
 	db 4 percent ; encounter rate
-	db 35, MAGIKARP
+	db 35, GYARADOS
 	db 34, GYARADOS
 	db 36, GYARADOS
 	end_water_wildmons
@@ -293,7 +293,7 @@ JohtoWaterWildMons:
 	db 4 percent ; encounter rate
 	db 42, QUAGSIRE
 	db 41, GYARADOS
-	db 43, HORSEA
+	db 43, SEADRA
 	end_water_wildmons
 
 

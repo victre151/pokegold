@@ -189,10 +189,8 @@ Text_ReceivedFogBadge:
 
 MortyText_FogBadgeSpeech:
 	text "By having FOG-"
-	line "BADGE, #MON up"
-
-	para "to L50 will obey"
-	line "you."
+	line "BADGE, #MON up to"
+	cont "L33 will obey you."
 
 	para "Also, #MON that"
 	line "know SURF will be"

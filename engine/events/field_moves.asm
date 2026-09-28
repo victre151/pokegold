@@ -371,21 +371,40 @@ FlyToAnim:
 
 .RestorePlayerSprite_DespawnLeaves:
 	ld hl, wShadowOAMSprite00TileID
-	xor a
+	ld de, .LandingTileOrder
 	ld c, 4
 .OAMloop
+	ld a, [de]
+	inc de
 	ld [hli], a ; tile id
 rept OBJ_SIZE - 1
 	inc hl
 endr
-	inc a
 	dec c
 	jr nz, .OAMloop
+	ld a, PAL_OW_YELLOW
+	ld hl, wPlayerGender
+	bit PLAYERGENDER_FEMALE_F, [hl]
+	jr z, .palette
+	ld a, PAL_OW_BLUE
+.palette
+	ld hl, wShadowOAMSprite00Attributes
+	ld c, 4
+.attrloop
+	ld [hli], a
+rept OBJ_SIZE - 1
+	inc hl
+endr
+	dec c
+	jr nz, .attrloop
 	ld hl, wShadowOAMSprite04
 	ld bc, wShadowOAMEnd - wShadowOAMSprite04
 	xor a
 	call ByteFill
 	ret
+
+.LandingTileOrder:
+	db $01, $00, $03, $02
 
 FlyFunction_InitGFX:
 	callfar ClearSpriteAnims

@@ -1148,7 +1148,7 @@ _OakText1::
 	para "Welcome to the"
 	line "world of #MON!"
 
-	para "My name is OAK."
+	para "My name is ELM."
 
 	para "People call me the"
 	line "#MON PROF."
@@ -1194,6 +1194,33 @@ _OakText6::
 	text "Now, what did you"
 	line "say your name was?"
 	prompt
+
+_OakTextRival2::
+	text "There's another"
+	line "young TRAINER who"
+	cont "lives nearby."
+
+	para "You've known each"
+	line "other since you"
+	cont "were kids."
+
+	para "They always wanted"
+	line "to learn about"
+	cont "#MON."
+
+	para "What was their"
+	line "name again?@"
+	text_waitbutton
+	text_end
+
+_OakTextRival2Name::
+	text "Ah, yes!"
+	para "Their name is"
+	line "@"
+	text_ram wRival2Name
+	text "!@"
+	text_waitbutton
+	text_end
 
 _OakText7::
 	text "<PLAYER>, are you"
