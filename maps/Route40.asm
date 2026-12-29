@@ -16,6 +16,7 @@ Route40_MapScripts:
 	callback MAPCALLBACK_OBJECTS, Route40MonicaCallback
 
 Route40MonicaCallback:
+	variablesprite SPRITE_OLIVINE_RIVAL, SPRITE_SWIMMER_GUY
 	readvar VAR_WEEKDAY
 	ifequal MONDAY, .MonicaAppears
 	disappear ROUTE40_MONICA

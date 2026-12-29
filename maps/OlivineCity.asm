@@ -11,6 +11,7 @@ OlivineCity_MapScripts:
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, OlivineCityFlypointCallback
+	callback MAPCALLBACK_OBJECTS, OlivineCitySpriteCallback
 
 OlivineCityNoop1Scene:
 	end
@@ -20,6 +21,16 @@ OlivineCityNoop2Scene:
 
 OlivineCityFlypointCallback:
 	setflag ENGINE_FLYPOINT_OLIVINE
+	endcallback
+
+OlivineCitySpriteCallback:
+	checkevent EVENT_RIVAL_OLIVINE_CITY
+	iftrue .after_rival
+	variablesprite SPRITE_OLIVINE_RIVAL, SPRITE_RIVAL
+	endcallback
+
+.after_rival
+	variablesprite SPRITE_OLIVINE_RIVAL, SPRITE_SWIMMER_GUY
 	endcallback
 
 OlivineCityRivalSceneTop:

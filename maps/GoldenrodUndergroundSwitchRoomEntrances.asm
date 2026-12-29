@@ -132,9 +132,24 @@ UndergroundRivalBattleScript:
 	closetext
 	setevent EVENT_RIVAL_GOLDENROD_UNDERGROUND
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .Totodile
+	iftrue .PlayerTotodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .Chikorita
+	iftrue .PlayerChikorita
+	readmem wPlayerGender
+	iftrue .SilverChikorita
+	sjump .SilverTotodile
+
+.PlayerTotodile:
+	readmem wPlayerGender
+	iftrue .SilverCyndaquil
+	sjump .SilverChikorita
+
+.PlayerChikorita:
+	readmem wPlayerGender
+	iftrue .SilverTotodile
+	sjump .SilverCyndaquil
+
+.SilverTotodile:
 	winlosstext UndergroundRivalWinText, UndergroundRivalLossText
 	setlasttalked GOLDENRODUNDERGROUNDSWITCHROOMENTRANCES_RIVAL
 	loadtrainer RIVAL1, RIVAL1_4_TOTODILE
@@ -143,7 +158,7 @@ UndergroundRivalBattleScript:
 	reloadmapafterbattle
 	sjump .FinishRivalBattle
 
-.Totodile:
+.SilverChikorita:
 	winlosstext UndergroundRivalWinText, UndergroundRivalLossText
 	setlasttalked GOLDENRODUNDERGROUNDSWITCHROOMENTRANCES_RIVAL
 	loadtrainer RIVAL1, RIVAL1_4_CHIKORITA
@@ -152,7 +167,7 @@ UndergroundRivalBattleScript:
 	reloadmapafterbattle
 	sjump .FinishRivalBattle
 
-.Chikorita:
+.SilverCyndaquil:
 	winlosstext UndergroundRivalWinText, UndergroundRivalLossText
 	setlasttalked GOLDENRODUNDERGROUNDSWITCHROOMENTRANCES_RIVAL
 	loadtrainer RIVAL1, RIVAL1_4_CYNDAQUIL

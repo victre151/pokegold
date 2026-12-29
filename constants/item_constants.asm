@@ -234,6 +234,7 @@ DEF TM01 EQU const_value
 	add_tm BLIZZARD
 	add_tm HYPER_BEAM
 	add_tm SOLARBEAM
+	add_tm LEECH_SEED
 	add_tm POISONPOWDER
 	add_tm STUN_SPORE
 	add_tm SLEEP_POWDER
@@ -242,7 +243,6 @@ DEF TM01 EQU const_value
 	add_tm TOXIC
 	add_tm PSYCHIC_M
 	add_tm NIGHT_SHADE
-	add_tm DOUBLE_TEAM
 	add_tm HAZE
 	add_tm SKULL_BASH
 	const ITEM_DC

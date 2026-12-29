@@ -302,7 +302,7 @@ PokemaniacRonSeenText:
 	done
 
 PokemaniacRonBeatenText:
-	text "My NIDOKING did"
+	text "My NIDORINA did"
 	line "pretty right on!"
 	done
 

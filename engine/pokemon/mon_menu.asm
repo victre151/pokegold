@@ -129,18 +129,35 @@ PokemonActionSubmenu:
 .Actions:
 	dbw MONMENUITEM_CUT,        MonMenu_Cut
 	dbw MONMENUITEM_FLY,        MonMenu_Fly
-	dbw MONMENUITEM_SURF,       MonMenu_Surf
+	dbw MONMENUITEM_SURF,       MonMenu_WaterFieldMove
 	dbw MONMENUITEM_STRENGTH,   MonMenu_Strength
 	dbw MONMENUITEM_FLASH,      MonMenu_Flash
-	dbw MONMENUITEM_WHIRLPOOL,  MonMenu_Whirlpool
+	dbw MONMENUITEM_WHIRLPOOL,  MonMenu_WaterFieldMove
 	dbw MONMENUITEM_DIG,        MonMenu_Dig
 	dbw MONMENUITEM_TELEPORT,   MonMenu_Teleport
 	dbw MONMENUITEM_SOFTBOILED, MonMenu_Softboiled_MilkDrink
 	dbw MONMENUITEM_MILKDRINK,  MonMenu_Softboiled_MilkDrink
 	dbw MONMENUITEM_HEADBUTT,   MonMenu_Headbutt
-	dbw MONMENUITEM_WATERFALL,  MonMenu_Waterfall
+	dbw MONMENUITEM_WATERFALL,  MonMenu_WaterFieldMove
 	dbw MONMENUITEM_ROCKSMASH,  MonMenu_RockSmash
 	dbw MONMENUITEM_SWEETSCENT, MonMenu_SweetScent
+	dbw MONMENUITEM_SLASH,       MonMenu_Cut
+	dbw MONMENUITEM_THUNDERBOLT, MonMenu_Flash
+	dbw MONMENUITEM_THUNDER,     MonMenu_Flash
+	dbw MONMENUITEM_FIRE_BLAST,  MonMenu_Flash
+	dbw MONMENUITEM_FLAMETHROWER, MonMenu_Flash
+	dbw MONMENUITEM_SUBMISSION,  MonMenu_Strength
+	dbw MONMENUITEM_SEISMIC_TOSS, MonMenu_Strength
+	dbw MONMENUITEM_HYDRO_PUMP, MonMenu_WaterFieldMove
+	dbw MONMENUITEM_OCTAZOOKA, MonMenu_WaterFieldMove
+	dbw MONMENUITEM_MEGA_PUNCH, MonMenu_RockSmash
+	dbw MONMENUITEM_MEGA_KICK, MonMenu_RockSmash
+	dbw MONMENUITEM_FIRE_PUNCH, MonMenu_RockSmash
+	dbw MONMENUITEM_ICE_PUNCH, MonMenu_RockSmash
+	dbw MONMENUITEM_THUNDERPUNCH, MonMenu_RockSmash
+	dbw MONMENUITEM_DIZZY_PUNCH, MonMenu_RockSmash
+	dbw MONMENUITEM_KARATE_CHOP, MonMenu_RockSmash
+	dbw MONMENUITEM_DYNAMICPUNCH, MonMenu_RockSmash
 	dbw MONMENUITEM_STATS,      OpenPartyStats
 	dbw MONMENUITEM_SWITCH,     SwitchPartyMons
 	dbw MONMENUITEM_ITEM,       GiveTakePartyMonItem
@@ -655,21 +672,8 @@ MonMenu_Strength:
 	ld a, $3
 	ret
 
-MonMenu_Whirlpool:
-	farcall WhirlpoolFunction
-	ld a, [wFieldMoveSucceeded]
-	cp $1
-	jr nz, .Fail
-	ld b, $4
-	ld a, $2
-	ret
-
-.Fail:
-	ld a, $3
-	ret
-
-MonMenu_Waterfall:
-	farcall WaterfallFunction
+MonMenu_WaterFieldMove:
+	farcall WaterFieldMoveFunction
 	ld a, [wFieldMoveSucceeded]
 	cp $1
 	jr nz, .Fail
@@ -683,19 +687,6 @@ MonMenu_Waterfall:
 
 MonMenu_Teleport:
 	farcall TeleportFunction
-	ld a, [wFieldMoveSucceeded]
-	and a
-	jr z, .Fail
-	ld b, $4
-	ld a, $2
-	ret
-
-.Fail:
-	ld a, $3
-	ret
-
-MonMenu_Surf:
-	farcall SurfFunction
 	ld a, [wFieldMoveSucceeded]
 	and a
 	jr z, .Fail

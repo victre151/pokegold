@@ -145,7 +145,7 @@ MartGoldenrod5F1:
 	db TM_FIRE_PUNCH
 	db TM_ICE_PUNCH
 	db TM_MEGA_KICK
-	db TM_DOUBLE_TEAM
+	db TM_LEECH_SEED
 	db TM_REST
 	db -1 ; end
 

@@ -44,9 +44,24 @@ BurnedTower1FRivalBattleScript:
 	waitbutton
 	closetext
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .totodile
+	iftrue .player_totodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .chikorita
+	iftrue .player_chikorita
+	readmem wPlayerGender
+	iftrue .silver_chikorita
+	sjump .silver_totodile
+
+.player_totodile
+	readmem wPlayerGender
+	iftrue .silver_cyndaquil
+	sjump .silver_chikorita
+
+.player_chikorita
+	readmem wPlayerGender
+	iftrue .silver_totodile
+	sjump .silver_cyndaquil
+
+.silver_totodile
 	winlosstext BurnedTowerRival_WinText, BurnedTowerRival_LossText
 	setlasttalked BURNEDTOWER1F_RIVAL
 	loadtrainer RIVAL1, RIVAL1_3_TOTODILE
@@ -55,7 +70,7 @@ BurnedTower1FRivalBattleScript:
 	reloadmapafterbattle
 	sjump .returnfrombattle
 
-.totodile
+.silver_chikorita
 	winlosstext BurnedTowerRival_WinText, BurnedTowerRival_LossText
 	setlasttalked BURNEDTOWER1F_RIVAL
 	loadtrainer RIVAL1, RIVAL1_3_CHIKORITA
@@ -64,7 +79,7 @@ BurnedTower1FRivalBattleScript:
 	reloadmapafterbattle
 	sjump .returnfrombattle
 
-.chikorita
+.silver_cyndaquil
 	winlosstext BurnedTowerRival_WinText, BurnedTowerRival_LossText
 	setlasttalked BURNEDTOWER1F_RIVAL
 	loadtrainer RIVAL1, RIVAL1_3_CYNDAQUIL

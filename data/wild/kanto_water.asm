@@ -86,33 +86,9 @@ KantoWaterWildMons:
 	db 10, SEAKING
 	end_water_wildmons
 
-	def_water_wildmons ROUTE_26
-	db 6 percent ; encounter rate
-	db 30, TENTACOOL
-	db 25, TENTACOOL
-	db 30, TENTACRUEL
-	end_water_wildmons
 
-	def_water_wildmons ROUTE_27
-	db 6 percent ; encounter rate
-	db 21, TENTACOOL
-	db 20, QWILFISH
-	db 22, MANTINE
-	end_water_wildmons
 
-	def_water_wildmons TOHJO_FALLS
-	db 4 percent ; encounter rate
-	db 21, TENTACOOL
-	db 20, GOLDEEN
-	db 22, GYARADOS
-	end_water_wildmons
 
-	def_water_wildmons ROUTE_28
-	db 2 percent ; encounter rate
-	db 21, TENTACOOL
-	db 20, QWILFISH
-	db 22, MANTINE
-	end_water_wildmons
 
 	def_water_wildmons PALLET_TOWN
 	db 6 percent ; encounter rate

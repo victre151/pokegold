@@ -4,14 +4,14 @@ MACRO treemon_map
 ENDM
 
 TreeMonMaps:
-	treemon_map ROUTE_26,                  TREEMON_SET_FOREST
-	treemon_map ROUTE_27,                  TREEMON_SET_FOREST
+	treemon_map ROUTE_26,                  TREEMON_SET_LATE_FOREST
+	treemon_map ROUTE_27,                  TREEMON_SET_LATE_FOREST
 	treemon_map ROUTE_28,                  TREEMON_SET_NONE
 	treemon_map ROUTE_29,                  TREEMON_SET_CANYON
 	treemon_map ROUTE_30,                  TREEMON_SET_CANYON
 	treemon_map ROUTE_31,                  TREEMON_SET_CANYON
 	treemon_map ROUTE_32,                  TREEMON_SET_CANYON
-	treemon_map ROUTE_33,                  TREEMON_SET_CANYON
+	treemon_map ROUTE_33,                  TREEMON_SET_ROUTE_33
 	treemon_map ROUTE_34,                  TREEMON_SET_FOREST
 	treemon_map ROUTE_35,                  TREEMON_SET_FOREST
 	treemon_map ROUTE_36,                  TREEMON_SET_FOREST

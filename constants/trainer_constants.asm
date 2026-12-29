@@ -202,6 +202,8 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const STEVE ; unused
 	const ALLEN
 
+	const VR_COOL_M
+
 	trainerclass COOLTRAINERF ; 1c
 	const GWEN
 	const LOIS
@@ -223,6 +225,8 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const BETH3
 	const REENA2
 	const REENA3
+
+	const VR_COOL_F
 
 	trainerclass BEAUTY ; 1d
 	const VICTORIA
@@ -256,6 +260,10 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const ISSAC
 	const DONALD
 	const ZACH
+
+	const VR_MANIAC
+	const VR_MANIAC_2
+	const VR_MANIAC_3
 
 	trainerclass GRUNTM ; 1f
 	const GRUNTM_1
@@ -421,6 +429,8 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const RUSS ; unused
 	const NORTON ; unused
 
+	const VR_NERD
+
 	trainerclass RIVAL2 ; 2a
 	const RIVAL2_1_CHIKORITA
 	const RIVAL2_1_CYNDAQUIL
@@ -454,6 +464,9 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const DANIEL
 	const PARRY2
 	const PARRY3
+
+	const VR_HIKER_1
+	const VR_HIKER_2
 
 	trainerclass BIKER ; 2d
 	const KAZU1 ; unused
@@ -491,6 +504,9 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const IRWIN2
 	const IRWIN3
 
+	const VR_JUGGLER_1
+	const VR_JUGGLER_2
+
 	trainerclass BLACKBELT_T ; 32
 	const KENJI1
 	const YOSHI
@@ -501,6 +517,8 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const LUNG
 	const KENJI3
 	const WAI
+
+	const VR_BLACKBELT
 
 	trainerclass EXECUTIVEM ; 33
 	const EXECUTIVEM_1
@@ -655,10 +673,20 @@ DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 	const RIVAL3_LAB_CHIKORITA
 	const RIVAL3_LAB_CYNDAQUIL
 	const RIVAL3_LAB_TOTODILE
+	const RIVAL3_VIOLET_CHIKORITA
+	const RIVAL3_VIOLET_CYNDAQUIL
+	const RIVAL3_VIOLET_TOTODILE
+	const RIVAL3_ROUTE_34
+	const RIVAL3_ICE_PATH
 
 	trainerclass RIVAL4 ; 44
 	const RIVAL4_LAB_CHIKORITA
 	const RIVAL4_LAB_CYNDAQUIL
 	const RIVAL4_LAB_TOTODILE
+	const RIVAL4_VIOLET_CHIKORITA
+	const RIVAL4_VIOLET_CYNDAQUIL
+	const RIVAL4_VIOLET_TOTODILE
+	const RIVAL4_ROUTE_34
+	const RIVAL4_ICE_PATH
 
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1

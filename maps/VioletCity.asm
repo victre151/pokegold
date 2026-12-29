@@ -7,16 +7,223 @@
 	const VIOLETCITY_FRUIT_TREE
 	const VIOLETCITY_POKE_BALL1
 	const VIOLETCITY_POKE_BALL2
+	const VIOLETCITY_GOLD
+	const VIOLETCITY_CRYSTAL
 
 VioletCity_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, VioletCityFlypointCallback
+	callback MAPCALLBACK_OBJECTS, VioletCityRivalCallback
 
 VioletCityFlypointCallback:
 	setflag ENGINE_FLYPOINT_VIOLET
 	endcallback
+
+VioletCityRivalCallback:
+	checkevent EVENT_RIVAL_VIOLET_CITY_BATTLE
+	iftrue .keep_rival
+	disappear VIOLETCITY_GOLD
+	disappear VIOLETCITY_CRYSTAL
+.keep_rival
+	endcallback
+
+VioletCityRivalRoute36TopTrigger:
+	moveobject VIOLETCITY_GOLD, -4, 8
+	moveobject VIOLETCITY_CRYSTAL, -4, 8
+	sjump VioletCityRivalBattleTrigger
+
+VioletCityRivalRoute36BottomTrigger:
+	moveobject VIOLETCITY_GOLD, -4, 9
+	moveobject VIOLETCITY_CRYSTAL, -4, 9
+	sjump VioletCityRivalBattleTrigger
+
+VioletCityRivalRoute32LeftTrigger:
+	moveobject VIOLETCITY_GOLD, 14, 39
+	moveobject VIOLETCITY_CRYSTAL, 14, 39
+	sjump VioletCityRivalBattleTrigger
+
+VioletCityRivalRoute32RightTrigger:
+	moveobject VIOLETCITY_GOLD, 15, 39
+	moveobject VIOLETCITY_CRYSTAL, 15, 39
+
+VioletCityRivalBattleTrigger:
+	checkevent EVENT_RIVAL_VIOLET_CITY
+	iftrue .done
+	checkflag ENGINE_ZEPHYRBADGE
+	iffalse .done
+	checkevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
+	iffalse .done
+	readmem wPlayerSprite
+	ifequal SPRITE_CHRIS, .show_crystal
+	setevent EVENT_RIVAL_VIOLET_CITY_BATTLE
+	disappear VIOLETCITY_CRYSTAL
+	variablesprite SPRITE_WEIRD_TREE, SPRITE_CHRIS
+	special RefreshSprites
+	appear VIOLETCITY_GOLD
+	sjump .gold
+
+.show_crystal
+	setevent EVENT_RIVAL_VIOLET_CITY_BATTLE
+	disappear VIOLETCITY_GOLD
+	variablesprite SPRITE_WEIRD_TREE, SPRITE_KRIS
+	special RefreshSprites
+	appear VIOLETCITY_CRYSTAL
+	sjump .crystal
+
+.gold
+	readvar VAR_YCOORD
+	ifequal 33, .gold_route32
+	ifequal 9, .gold_route36_bottom
+	moveobject VIOLETCITY_GOLD, -4, 8
+	sjump .gold_route36_move
+.gold_route36_bottom
+	moveobject VIOLETCITY_GOLD, -4, 9
+.gold_route36_move
+	applymovement VIOLETCITY_GOLD, VioletCityRivalRoute36ApproachMovement
+	sjump .gold_arrived
+.gold_route32
+	readvar VAR_XCOORD
+	ifequal 14, .gold_route32_left
+	moveobject VIOLETCITY_GOLD, 15, 39
+	sjump .gold_route32_move
+.gold_route32_left
+	moveobject VIOLETCITY_GOLD, 14, 39
+.gold_route32_move
+	applymovement VIOLETCITY_GOLD, VioletCityRivalRoute32ApproachMovement
+.gold_arrived
+	readvar VAR_YCOORD
+	ifequal 33, .gold_faces_down
+	turnobject PLAYER, LEFT
+	sjump .gold_text
+.gold_faces_down
+	turnobject PLAYER, DOWN
+.gold_text
+	opentext
+	writetext VioletCityGoldBeforeText
+	waitbutton
+	closetext
+	sjump VioletCityGoldBattle
+
+.crystal
+	readvar VAR_YCOORD
+	ifequal 33, .crystal_route32
+	ifequal 9, .crystal_route36_bottom
+	moveobject VIOLETCITY_CRYSTAL, -4, 8
+	sjump .crystal_route36_move
+.crystal_route36_bottom
+	moveobject VIOLETCITY_CRYSTAL, -4, 9
+.crystal_route36_move
+	applymovement VIOLETCITY_CRYSTAL, VioletCityRivalRoute36ApproachMovement
+	sjump .crystal_arrived
+.crystal_route32
+	readvar VAR_XCOORD
+	ifequal 14, .crystal_route32_left
+	moveobject VIOLETCITY_CRYSTAL, 15, 39
+	sjump .crystal_route32_move
+.crystal_route32_left
+	moveobject VIOLETCITY_CRYSTAL, 14, 39
+.crystal_route32_move
+	applymovement VIOLETCITY_CRYSTAL, VioletCityRivalRoute32ApproachMovement
+.crystal_arrived
+	readvar VAR_YCOORD
+	ifequal 33, .crystal_faces_down
+	turnobject PLAYER, LEFT
+	sjump .crystal_text
+.crystal_faces_down
+	turnobject PLAYER, DOWN
+.crystal_text
+	opentext
+	writetext VioletCityCrystalBeforeText
+	waitbutton
+	closetext
+	sjump VioletCityCrystalBattle
+
+.done
+	end
+
+VioletCityGoldBattle:
+	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	iftrue .PlayerChikorita
+	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	iftrue .PlayerTotodile
+	winlosstext VioletCityGoldWinText, VioletCityGoldLossText
+	loadtrainer RIVAL3, RIVAL3_VIOLET_TOTODILE
+	sjump VioletCityRivalStartBattle
+
+.PlayerChikorita
+	winlosstext VioletCityGoldWinText, VioletCityGoldLossText
+	loadtrainer RIVAL3, RIVAL3_VIOLET_CYNDAQUIL
+	sjump VioletCityRivalStartBattle
+
+.PlayerTotodile
+	winlosstext VioletCityGoldWinText, VioletCityGoldLossText
+	loadtrainer RIVAL3, RIVAL3_VIOLET_CHIKORITA
+	sjump VioletCityRivalStartBattle
+
+VioletCityCrystalBattle:
+	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	iftrue .PlayerChikorita
+	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	iftrue .PlayerTotodile
+	winlosstext VioletCityCrystalWinText, VioletCityCrystalLossText
+	loadtrainer RIVAL4, RIVAL4_VIOLET_CHIKORITA
+	sjump VioletCityRivalStartBattle
+
+.PlayerChikorita
+	winlosstext VioletCityCrystalWinText, VioletCityCrystalLossText
+	loadtrainer RIVAL4, RIVAL4_VIOLET_TOTODILE
+	sjump VioletCityRivalStartBattle
+
+.PlayerTotodile
+	winlosstext VioletCityCrystalWinText, VioletCityCrystalLossText
+	loadtrainer RIVAL4, RIVAL4_VIOLET_CYNDAQUIL
+
+VioletCityRivalStartBattle:
+	startbattle
+	dontrestartmapmusic
+	reloadmap
+	playmusic MUSIC_RIVAL_AFTER
+	opentext
+	readmem wPlayerGender
+	iftrue .GoldAfter
+	writetext VioletCityCrystalAfterText
+	sjump .Finish
+
+.GoldAfter
+	writetext VioletCityGoldAfterText
+.Finish
+	waitbutton
+	closetext
+	readmem wPlayerGender
+	iftrue .GoldBeginLeaves
+	readvar VAR_YCOORD
+	ifequal 33, .CrystalLeavesRoute32
+	applymovement VIOLETCITY_CRYSTAL, VioletCityRivalRoute36LeavesMovement
+	sjump .CrystalLeaves
+.CrystalLeavesRoute32
+	applymovement VIOLETCITY_CRYSTAL, VioletCityRivalRoute32LeavesMovement
+.CrystalLeaves
+	disappear VIOLETCITY_CRYSTAL
+	sjump .End
+
+.GoldBeginLeaves
+	readvar VAR_YCOORD
+	ifequal 33, .GoldLeavesRoute32
+	applymovement VIOLETCITY_GOLD, VioletCityRivalRoute36LeavesMovement
+	sjump .GoldLeaves
+.GoldLeavesRoute32
+	applymovement VIOLETCITY_GOLD, VioletCityRivalRoute32LeavesMovement
+.GoldLeaves
+	disappear VIOLETCITY_GOLD
+.End
+	variablesprite SPRITE_WEIRD_TREE, SPRITE_SUDOWOODO
+	special RefreshSprites
+	clearevent EVENT_RIVAL_VIOLET_CITY_BATTLE
+	setevent EVENT_RIVAL_VIOLET_CITY
+	playmapmusic
+	end
 
 VioletCityEarlScript:
 	applymovement VIOLETCITY_EARL, VioletCitySpinningEarl_MovementData
@@ -177,6 +384,40 @@ VioletCitySpinningEarl_MovementData:
 	turn_head DOWN
 	step_end
 
+
+VioletCityRivalRoute36ApproachMovement:
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step_end
+
+
+VioletCityRivalRoute36LeavesMovement:
+	step LEFT
+	step LEFT
+	step LEFT
+	step LEFT
+	step LEFT
+	step_end
+
+VioletCityRivalRoute32ApproachMovement:
+	step UP
+	step UP
+	step UP
+	step UP
+	step UP
+	step_end
+
+VioletCityRivalRoute32LeavesMovement:
+	step DOWN
+	step DOWN
+	step DOWN
+	step DOWN
+	step DOWN
+	step_end
+
 Text_EarlAsksIfYouBeatFalkner:
 	text "Hello!"
 	line "You are trainer?"
@@ -248,6 +489,64 @@ VioletCityYoungsterText:
 	cont "dances! Cool!"
 	done
 
+VioletCityGoldBeforeText:
+	text_ram wRival2Name
+	text ":"
+	line "Hey, <PLAYER>!"
+
+	para "Let's battle"
+	line "before we go our"
+	cont "separate ways!"
+	done
+
+VioletCityCrystalBeforeText:
+	text_ram wRival2Name
+	text ": <PLAYER>!"
+
+	para "Let's battle"
+	line "before we go our"
+	cont "separate ways."
+	done
+
+VioletCityGoldWinText:
+	text_ram wRival2Name
+	text ": That was"
+	line "great!"
+	done
+
+VioletCityGoldLossText:
+	text_ram wRival2Name
+	text ":"
+	line "I won, but"
+	line "we'll both grow"
+	cont "stronger."
+	done
+
+VioletCityGoldAfterText:
+	text_ram wRival2Name
+	text ": See you"
+	line "around, <PLAYER>!"
+	done
+
+VioletCityCrystalWinText:
+	text_ram wRival2Name
+	text ": A good"
+	line "battle."
+	done
+
+VioletCityCrystalLossText:
+	text_ram wRival2Name
+	text ": I'll keep"
+	line "working harder."
+	done
+
+VioletCityCrystalAfterText:
+	text_ram wRival2Name
+	text ":"
+	line "Take care,"
+	line "<PLAYER>."
+	done
+
 VioletCitySignText:
 	text "VIOLET CITY"
 
@@ -291,6 +590,10 @@ VioletCity_MapEvents:
 	warp_event 39, 25, ROUTE_31_VIOLET_GATE, 2
 
 	def_coord_events
+	coord_event  2,  8, SCENE_ALWAYS, VioletCityRivalRoute36TopTrigger
+	coord_event  2,  9, SCENE_ALWAYS, VioletCityRivalRoute36BottomTrigger
+	coord_event 14, 33, SCENE_ALWAYS, VioletCityRivalRoute32LeftTrigger
+	coord_event 15, 33, SCENE_ALWAYS, VioletCityRivalRoute32RightTrigger
 
 	def_bg_events
 	bg_event 24, 20, BGEVENT_READ, VioletCitySign
@@ -310,3 +613,5 @@ VioletCity_MapEvents:
 	object_event 14, 29, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VioletCityFruitTree, -1
 	object_event  4,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VioletCityPPUp, EVENT_VIOLET_CITY_PP_UP
 	object_event 35,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, VioletCityRareCandy, EVENT_VIOLET_CITY_RARE_CANDY
+	object_event -4,  8, SPRITE_WEIRD_TREE, SPRITEMOVEDATA_00, 0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	object_event -4,  8, SPRITE_WEIRD_TREE, SPRITEMOVEDATA_00, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2

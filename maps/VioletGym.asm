@@ -156,8 +156,9 @@ FalknerZephyrBadgeText:
 	line "raises the attack"
 	cont "power of #MON."
 
-	para "Also, #MON up to"
-	line "L17 will obey you."
+	para "Also, #MON"
+	line "up to L17 will"
+	cont "obey you."
 
 	para "It also enables"
 	line "#MON to use"

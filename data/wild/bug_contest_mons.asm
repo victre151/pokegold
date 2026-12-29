@@ -1,7 +1,7 @@
 ContestMons:
 	;   %, species,   min, max
-	db 20, BUTTERFREE, 17, 19
-	db 20, BEEDRILL,   17, 19
+	db 24, BUTTERFREE, 17, 19
+	db 24, BEEDRILL,   17, 19
 	db 10, LEDYBA,     17, 17
 	db 10, LEDIAN,     18, 19
 	db 10, PARAS,      17, 19

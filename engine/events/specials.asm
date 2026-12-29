@@ -33,6 +33,100 @@ GameCornerPrizeMonCheckDex:
 	call ExitAllMenus
 	ret
 
+GiveOddEgg:
+	ld a, [wPartyCount]
+	cp PARTY_LENGTH
+	jp nc, .failed
+
+	ld a, 6
+	call RandomRange
+	ld c, a
+	ld b, 0
+	ld hl, .Species
+	add hl, bc
+	ld a, [hl]
+	ld [wCurPartySpecies], a
+	push bc
+	xor a ; PARTYMON
+	ld [wMonType], a
+	ld a, EGG_LEVEL
+	ld [wCurPartyLevel], a
+	farcall GiveEgg
+	pop bc
+	push bc
+	ld hl, wPartyMon1Moves
+	call .GetLastPartyMonLocation
+	ld d, h
+	ld e, l
+	pop bc
+	ld hl, .Moves
+	ld a, c
+	add a
+	add a
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld bc, NUM_MOVES
+	call CopyBytes
+
+	ld hl, wPartyMon1Moves
+	call .GetLastPartyMonLocation
+	push hl
+	ld bc, wPartyMon1PP - wPartyMon1Moves
+	add hl, bc
+	ld d, h
+	ld e, l
+	pop hl
+	predef FillPP
+
+	ld hl, wPartyMon1Happiness
+	call .GetLastPartyMonLocation
+	ld [hl], 20
+
+	ld hl, wPartyMon1DVs
+	call .GetLastPartyMonLocation
+	call Random
+	cp 50 percent + 1
+	jr nc, .not_shiny
+	ld a, ATKDEFDV_SHINY
+	ld [hli], a
+	ld a, SPDSPCDV_SHINY
+	ld [hl], a
+	jr .done
+
+.not_shiny
+	xor a
+	ld [hli], a
+	ld [hl], a
+
+.done
+	ld a, 2
+	ld [wScriptVar], a
+	ret
+
+.failed
+	xor a
+	ld [wScriptVar], a
+	ret
+
+.GetLastPartyMonLocation:
+	ld a, [wPartyCount]
+	dec a
+	ld bc, PARTYMON_STRUCT_LENGTH
+	call AddNTimes
+	ret
+
+.Species:
+	db CLEFFA, IGGLYBUFF, SMOOCHUM, MAGBY, ELEKID, TYROGUE
+
+.Moves:
+	db POUND,        CHARM, DIZZY_PUNCH, 0 ; Cleffa
+	db SING,         CHARM, DIZZY_PUNCH, 0 ; Igglybuff
+	db POUND,        LICK,  DIZZY_PUNCH, 0 ; Smoochum
+	db EMBER,        DIZZY_PUNCH, 0, 0     ; Magby
+	db QUICK_ATTACK, LEER,  DIZZY_PUNCH, 0 ; Elekid
+	db TACKLE,       DIZZY_PUNCH, 0, 0     ; Tyrogue
+
 UnusedSetSeenMon:
 	ld a, [wScriptVar]
 	dec a
@@ -117,10 +211,17 @@ NameRival:
 	db "NEW NAME@"
 
 .NameArray:
+IF DEF(_GOLD)
 	db "SILVER@"
 	db "KAMON@"
-	db "OSCAR@"
-	db "MAX@"
+	db "SATOSHI@"
+	db "KURO@"
+ELIF DEF(_SILVER)
+	db "KAMON@"
+	db "SILVER@"
+	db "SATOSHI@"
+	db "KURO@"
+ENDC
 	db 2 ; title indent
 	db "NAME@"
 

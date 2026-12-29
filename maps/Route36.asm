@@ -14,6 +14,7 @@ Route36_MapScripts:
 	callback MAPCALLBACK_OBJECTS, Route36ArthurCallback
 
 Route36ArthurCallback:
+	variablesprite SPRITE_WEIRD_TREE, SPRITE_SUDOWOODO
 	readvar VAR_WEEKDAY
 	ifequal THURSDAY, .ArthurAppears
 	disappear ROUTE36_ARTHUR

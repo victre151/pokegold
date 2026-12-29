@@ -27,9 +27,24 @@ MountMoonRivalBattleScript:
 	waitbutton
 	closetext
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .Totodile
+	iftrue .PlayerTotodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .Chikorita
+	iftrue .PlayerChikorita
+	readmem wPlayerGender
+	iftrue .SilverChikorita
+	sjump .SilverTotodile
+
+.PlayerTotodile:
+	readmem wPlayerGender
+	iftrue .SilverCyndaquil
+	sjump .SilverChikorita
+
+.PlayerChikorita:
+	readmem wPlayerGender
+	iftrue .SilverTotodile
+	sjump .SilverCyndaquil
+
+.SilverTotodile:
 	winlosstext MountMoonRivalTextWin, MountMoonRivalTextLoss
 	setlasttalked MOUNTMOON_RIVAL
 	loadtrainer RIVAL2, RIVAL2_1_TOTODILE
@@ -38,7 +53,7 @@ MountMoonRivalBattleScript:
 	reloadmapafterbattle
 	sjump .FinishBattle
 
-.Totodile:
+.SilverChikorita:
 	winlosstext MountMoonRivalTextWin, MountMoonRivalTextLoss
 	setlasttalked MOUNTMOON_RIVAL
 	loadtrainer RIVAL2, RIVAL2_1_CHIKORITA
@@ -47,7 +62,7 @@ MountMoonRivalBattleScript:
 	reloadmapafterbattle
 	sjump .FinishBattle
 
-.Chikorita:
+.SilverCyndaquil:
 	winlosstext MountMoonRivalTextWin, MountMoonRivalTextLoss
 	setlasttalked MOUNTMOON_RIVAL
 	loadtrainer RIVAL2, RIVAL2_1_CYNDAQUIL

@@ -2611,8 +2611,8 @@ AskUseNextPokemon:
 	ld a, [wMenuCursorY]
 	cp $1 ; YES
 	jr z, .loop
-	ld hl, wPartyMon1Speed
-	ld de, wEnemyMonSpeed
+	ld hl, wPartyMon1Attack
+	ld de, wEnemyMonAttack
 	jp TryToRunAwayFromBattle
 
 ForcePlayerMonChoice:
@@ -3516,14 +3516,17 @@ TryToRunAwayFromBattle:
 	ld a, [wNumFleeAttempts]
 	inc a
 	ld [wNumFleeAttempts], a
-	ld a, [hli]
+	push de
+	call GetHighestBattleStat
+	ld a, b
 	ldh [hMultiplicand + 1], a
-	ld a, [hl]
+	ld a, c
 	ldh [hMultiplicand + 2], a
-	ld a, [de]
-	inc de
+	pop hl
+	call GetHighestBattleStat
+	ld a, b
 	ldh [hEnemyMonSpeed + 0], a
-	ld a, [de]
+	ld a, c
 	ldh [hEnemyMonSpeed + 1], a
 	call SafeLoadTempTilemapToTilemap
 	ld de, hMultiplicand + 1
@@ -3633,6 +3636,33 @@ TryToRunAwayFromBattle:
 	call WaitSFX
 	call LoadTilemapToTempTilemap
 	scf
+	ret
+
+GetHighestBattleStat:
+	ld bc, 0
+	ld d, NUM_BATTLE_STATS
+.loop
+	ld a, [hli]
+	cp b
+	jr c, .next
+	jr nz, .new_high
+	ld e, [hl]
+	ld a, e
+	cp c
+	jr c, .next
+	jr z, .next
+	ld c, e
+	jr .next
+
+.new_high
+	ld b, a
+	ld a, [hl]
+	ld c, a
+
+.next
+	inc hl
+	dec d
+	jr nz, .loop
 	ret
 
 InitBattleMon:
@@ -5026,8 +5056,8 @@ BattleMenu_Run:
 	call SafeLoadTempTilemapToTilemap
 	ld a, $3
 	ld [wMenuCursorY], a
-	ld hl, wBattleMonSpeed
-	ld de, wEnemyMonSpeed
+	ld hl, wBattleMonAttack
+	ld de, wEnemyMonAttack
 	call TryToRunAwayFromBattle
 	ld a, FALSE
 	ld [wFailedToFlee], a

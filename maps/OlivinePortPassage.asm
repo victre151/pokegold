@@ -10,11 +10,9 @@ OlivinePortPassagePokefanMScript:
 	jumptextfaceplayer OlivinePortPassagePokefanMText
 
 OlivinePortPassagePokefanMText:
-	text "FAST SHIP S.S.AQUA"
-	line "sails to KANTO on"
-
-	para "Mondays and Fri-"
-	line "days."
+	text "Ship service is"
+	line "currently"
+	cont "suspended."
 	done
 
 OlivinePortPassage_MapEvents:

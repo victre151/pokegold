@@ -887,6 +887,7 @@ CountStep:
 	jr nz, .hatch
 
 .skip_egg
+
 	; Increase the EXP of (both) DayCare Pokemon by 1.
 	farcall DayCareStep
 

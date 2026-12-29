@@ -32,39 +32,7 @@ OlivinePortLeaveShipScript:
 OlivinePortSailorAtGangwayScript:
 	faceplayer
 	opentext
-	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
-	iftrue OlivinePortAlreadyRodeScript
-	writetext OlivinePortSailorGetOnBoardText
-	waitbutton
-	closetext
-	turnobject OLIVINEPORT_SAILOR1, DOWN
-	pause 10
-	playsound SFX_EXIT_BUILDING
-	disappear OLIVINEPORT_SAILOR1
-	waitsfx
-	applymovement PLAYER, OlivinePortEnterFastShipMovement
-	playsound SFX_EXIT_BUILDING
-	special FadeOutToWhite
-	waitsfx
-	checkevent EVENT_FAST_SHIP_FIRST_TIME
-	iffalse .FirstTime
-	clearevent EVENT_FAST_SHIP_PASSENGERS_EASTBOUND
-	setevent EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
-	clearevent EVENT_BEAT_COOLTRAINERM_SEAN
-	clearevent EVENT_BEAT_COOLTRAINERF_CAROL
-	clearevent EVENT_BEAT_GENTLEMAN_EDWARD
-	clearevent EVENT_BEAT_BEAUTY_CASSIE
-	clearevent EVENT_BEAT_PSYCHIC_RODNEY
-	clearevent EVENT_BEAT_SUPER_NERD_SHAWN
-	clearevent EVENT_BEAT_SAILOR_GARRETT
-	clearevent EVENT_BEAT_FISHER_JONAH
-	clearevent EVENT_BEAT_BLACKBELT_WAI
-.FirstTime:
-	clearevent EVENT_FAST_SHIP_DESTINATION_OLIVINE
-	appear OLIVINEPORT_SAILOR1
-	setmapscene FAST_SHIP_1F, SCENE_FASTSHIP1F_ENTER_SHIP
-	warp FAST_SHIP_1F, 25, 1
-	end
+	sjump OlivinePortAlreadyRodeScript
 
 OlivinePortAlreadyRodeScript:
 	writetext OlivinePortCantBoardText
@@ -73,58 +41,12 @@ OlivinePortAlreadyRodeScript:
 	end
 
 OlivinePortWalkUpToShipScript:
-	turnobject OLIVINEPORT_SAILOR3, RIGHT
-	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
-	iftrue .skip
-	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
-	iftrue .skip
 	turnobject PLAYER, LEFT
 	opentext
-	checkevent EVENT_FAST_SHIP_FIRST_TIME
-	iffalse .FirstTime
-	readvar VAR_WEEKDAY
-	ifequal SUNDAY, .NextShipMonday
-	ifequal SATURDAY, .NextShipMonday
-	ifequal TUESDAY, .NextShipFriday
-	ifequal WEDNESDAY, .NextShipFriday
-	ifequal THURSDAY, .NextShipFriday
-.FirstTime:
-	writetext OlivinePortAskBoardText
-	yesorno
-	iffalse OlivinePortNotRidingMoveAwayScript
-	writetext OlivinePortAskTicketText
-	promptbutton
-	checkitem S_S_TICKET
-	iffalse .NoTicket
-	writetext OlivinePortFlashTicketText
-	waitbutton
-	closetext
-	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
-	applymovement PLAYER, OlivinePortApproachFastShipFirstTimeMovement
-	sjump OlivinePortSailorAtGangwayScript
-
-.NoTicket:
-	writetext OlivinePortNoTicketText
+	writetext OlivinePortCantBoardText
 	waitbutton
 	closetext
 	applymovement PLAYER, OlivinePortCannotEnterFastShipMovement
-	end
-
-.NextShipMonday:
-	writetext OlivinePortMondayShipText
-	waitbutton
-	closetext
-	applymovement PLAYER, OlivinePortCannotEnterFastShipMovement
-	end
-
-.NextShipFriday:
-	writetext OlivinePortFridayShipText
-	waitbutton
-	closetext
-	applymovement PLAYER, OlivinePortCannotEnterFastShipMovement
-	end
-
-.skip:
 	end
 
 OlivinePortNotRidingScript:
@@ -141,56 +63,7 @@ OlivinePortNotRidingMoveAwayScript:
 	end
 
 OlivinePortSailorAfterHOFScript:
-	faceplayer
-	opentext
-	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
-	iftrue OlivinePortAlreadyRodeScript
-	checkevent EVENT_FAST_SHIP_FIRST_TIME
-	iffalse .FirstTime
-	readvar VAR_WEEKDAY
-	ifequal SUNDAY, .NextShipMonday
-	ifequal SATURDAY, .NextShipMonday
-	ifequal TUESDAY, .NextShipFriday
-	ifequal WEDNESDAY, .NextShipFriday
-	ifequal THURSDAY, .NextShipFriday
-.FirstTime:
-	writetext OlivinePortAskBoardText
-	yesorno
-	iffalse OlivinePortNotRidingScript
-	writetext OlivinePortAskTicketText
-	promptbutton
-	checkitem S_S_TICKET
-	iffalse .NoTicket
-	writetext OlivinePortFlashTicketText
-	waitbutton
-	closetext
-	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
-	readvar VAR_FACING
-	ifequal RIGHT, .Right
-	applymovement PLAYER, OlivinePortApproachFastShipAfterHOFMovement
-	sjump OlivinePortSailorAtGangwayScript
-
-.Right:
-	applymovement PLAYER, OlivinePortApproachFastShipAfterHOFRightMovement
-	sjump OlivinePortSailorAtGangwayScript
-
-.NoTicket:
-	writetext OlivinePortNoTicketText
-	waitbutton
-	closetext
-	end
-
-.NextShipMonday:
-	writetext OlivinePortMondayShipText
-	waitbutton
-	closetext
-	end
-
-.NextShipFriday:
-	writetext OlivinePortFridayShipText
-	waitbutton
-	closetext
-	end
+	jumptextfaceplayer OlivinePortCantBoardText
 
 OlivinePortSailorBeforeHOFScript:
 	jumptextfaceplayer OlivinePortSailorBeforeHOFText
@@ -362,16 +235,14 @@ OlivinePortFishingGuru2Text:
 	done
 
 OlivinePortYoungsterText:
-	text "S.S.AQUA uses jets"
-	line "to skim over the"
-	cont "waves!"
+	text "Ship service is"
+	line "currently"
+	cont "suspended."
 	done
 
 OlivinePortCooltrainerFText:
-	text "There are lots of"
-	line "#MON in KANTO."
-
-	para "I wish I could go…"
+	text "I hope the ship"
+	line "sails again soon."
 	done
 
 OlivinePortSailorBeforeHOFText:

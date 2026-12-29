@@ -101,6 +101,10 @@ IF DEF(_GOLD) || DEF(_SILVER)
 	spriteanimoam $00, .OAMData_GSIntroHoOh5             ; SPRITE_ANIM_OAMSET_GS_INTRO_HO_OH_5
 ENDC
 	spriteanimoam $04, .OAMData_Tree                     ; SPRITE_ANIM_OAMSET_HEADBUTT_TREE_2
+	spriteanimoam $00, .OAMData_MapGold
+	spriteanimoam $04, .OAMData_MapGold
+	spriteanimoam $00, .OAMData_MapCrystal
+	spriteanimoam $04, .OAMData_MapCrystal
 	assert_table_length NUM_SPRITE_ANIM_OAMSETS
 
 .OAMData_1x1_Palette0:
@@ -311,6 +315,20 @@ ENDC
 	dbsprite  0, -1,  0,  0, $01, PAL_OW_RED
 	dbsprite -1,  0,  0,  0, $02, PAL_OW_RED
 	dbsprite  0,  0,  0,  0, $03, PAL_OW_RED
+
+.OAMData_MapGold:
+	db 4
+	dbsprite -1, -1,  0,  0, $00, PAL_OW_YELLOW
+	dbsprite  0, -1,  0,  0, $01, PAL_OW_YELLOW
+	dbsprite -1,  0,  0,  0, $02, PAL_OW_YELLOW
+	dbsprite  0,  0,  0,  0, $03, PAL_OW_YELLOW
+
+.OAMData_MapCrystal:
+	db 4
+	dbsprite -1, -1,  0,  0, $00, PAL_OW_BLUE
+	dbsprite  0, -1,  0,  0, $01, PAL_OW_BLUE
+	dbsprite -1,  0,  0,  0, $02, PAL_OW_BLUE
+	dbsprite  0,  0,  0,  0, $03, PAL_OW_BLUE
 
 .OAMData_MagnetTrainRed:
 	db 4

@@ -21,5 +21,5 @@ ENDC
 	dn EGG_INDETERMINATE, EGG_INDETERMINATE ; egg groups
 
 	; tm/hm learnset
-	tmhm TAKE_DOWN, NIGHT_SHADE, DOUBLE_TEAM
+	tmhm TAKE_DOWN, NIGHT_SHADE
 	; end

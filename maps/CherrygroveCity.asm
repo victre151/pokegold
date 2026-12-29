@@ -114,9 +114,24 @@ CherrygroveRivalSceneNorth:
 	waitbutton
 	closetext
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .Totodile
+	iftrue .PlayerTotodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .Chikorita
+	iftrue .PlayerChikorita
+	readmem wPlayerGender
+	iftrue .SilverChikorita
+	sjump .SilverTotodile
+
+.PlayerTotodile:
+	readmem wPlayerGender
+	iftrue .SilverCyndaquil
+	sjump .SilverChikorita
+
+.PlayerChikorita:
+	readmem wPlayerGender
+	iftrue .SilverTotodile
+	sjump .SilverCyndaquil
+
+.SilverTotodile:
 	winlosstext RivalCherrygroveWinText, RivalCherrygroveLossText
 	setlasttalked CHERRYGROVECITY_RIVAL
 	loadtrainer RIVAL1, RIVAL1_1_TOTODILE
@@ -127,7 +142,7 @@ CherrygroveRivalSceneNorth:
 	iftrue .AfterVictorious
 	sjump .AfterYourDefeat
 
-.Totodile:
+.SilverChikorita:
 	winlosstext RivalCherrygroveWinText, RivalCherrygroveLossText
 	setlasttalked CHERRYGROVECITY_RIVAL
 	loadtrainer RIVAL1, RIVAL1_1_CHIKORITA
@@ -138,7 +153,7 @@ CherrygroveRivalSceneNorth:
 	iftrue .AfterVictorious
 	sjump .AfterYourDefeat
 
-.Chikorita:
+.SilverCyndaquil:
 	winlosstext RivalCherrygroveWinText, RivalCherrygroveLossText
 	setlasttalked CHERRYGROVECITY_RIVAL
 	loadtrainer RIVAL1, RIVAL1_1_CYNDAQUIL

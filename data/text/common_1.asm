@@ -1831,8 +1831,8 @@ _CantUseItemText::
 
 _UseCutText::
 	text_ram wStringBuffer2
-	text " used"
-	line "CUT!"
+	text " cleared"
+	line "the way!"
 	prompt
 
 _CutNothingText::
@@ -1841,13 +1841,13 @@ _CutNothingText::
 	prompt
 
 _BlindingFlashText::
-	text "A blinding FLASH"
+	text "A blinding light"
 	line "lights the area!@"
 	text_promptbutton
 	db "@@"
 
 _UsedSurfText::
 	text_ram wStringBuffer2
-	text " used"
-	line "SURF!"
+	text " is"
+	line "ready to swim!"
 	done

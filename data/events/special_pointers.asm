@@ -41,6 +41,7 @@ SpecialsPointers::
 	add_special ContestDropOffMons
 	add_special ContestReturnMons
 	add_special GiveParkBalls
+	add_special GiveOddEgg
 	add_special CheckMagikarpLength
 	add_special MagikarpHouseSign
 	add_special HealParty ; this is both a special and a predef
@@ -110,6 +111,7 @@ SpecialsPointers::
 	add_special RandomPhoneWildMon
 	add_special RandomPhoneMon
 	add_special LoadUsedSpritesGFX
+	add_special RefreshSprites
 	add_special PlaySlowCry
 	add_special SnorlaxAwake
 	add_special OlderHaircutBrother

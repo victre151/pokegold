@@ -50,7 +50,7 @@ else
 SHA1 := sha1sum
 endif
 
-RGBDS ?=
+RGBDS ?= /cygdrive/c/cygwin64/tools/rgbds-1.0.3/
 RGBASM  ?= $(RGBDS)rgbasm
 RGBFIX  ?= $(RGBDS)rgbfix
 RGBGFX  ?= $(RGBDS)rgbgfx

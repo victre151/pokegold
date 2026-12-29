@@ -21,9 +21,9 @@ JohtoWaterWildMons:
 
 	def_water_wildmons UNION_CAVE_B1F
 	db 2 percent ; encounter rate
-	db 25, QUAGSIRE
-	db 24, QUAGSIRE
-	db 26, QUAGSIRE
+	db  9, WOOPER
+	db  9, WOOPER
+	db  9, WOOPER
 	end_water_wildmons
 
 
@@ -86,7 +86,7 @@ JohtoWaterWildMons:
 	def_water_wildmons WHIRL_ISLAND_SW
 	db 4 percent ; encounter rate
 	db 39, QWILFISH
-	db 38, LANTURN
+	db 38, CLOYSTER
 	db 40, SEADRA
 	end_water_wildmons
 
@@ -213,9 +213,9 @@ JohtoWaterWildMons:
 
 	def_water_wildmons ROUTE_44
 	db 2 percent ; encounter rate
-	db 42, POLIWHIRL
-	db 41, POLIWHIRL
-	db 43, POLIWHIRL
+	db 36, POLIWHIRL
+	db 35, POLIWHIRL
+	db 37, POLIWHIRL
 	end_water_wildmons
 
 
@@ -291,9 +291,9 @@ JohtoWaterWildMons:
 
 	def_water_wildmons BLACKTHORN_CITY
 	db 4 percent ; encounter rate
-	db 42, QUAGSIRE
-	db 41, GYARADOS
-	db 43, SEADRA
+	db 36, QUAGSIRE
+	db 35, GYARADOS
+	db 37, SEADRA
 	end_water_wildmons
 
 
@@ -318,5 +318,33 @@ JohtoWaterWildMons:
 	ENDC
 	end_water_wildmons
 
+
+	def_water_wildmons ROUTE_26
+	db 6 percent ; encounter rate
+	db 46, TENTACRUEL
+	db 45, LANTURN
+	db 47, OCTILLERY
+	end_water_wildmons
+
+	def_water_wildmons ROUTE_27
+	db 6 percent ; encounter rate
+	db 45, TENTACRUEL
+	db 46, STARMIE
+	db 47, KINGDRA
+	end_water_wildmons
+
+	def_water_wildmons TOHJO_FALLS
+	db 4 percent ; encounter rate
+	db 45, TENTACRUEL
+	db 46, SEAKING
+	db 47, GYARADOS
+	end_water_wildmons
+
+	def_water_wildmons ROUTE_28
+	db 2 percent ; encounter rate
+	db 45, TENTACRUEL
+	db 46, QWILFISH
+	db 47, MANTINE
+	end_water_wildmons
 
 	db -1 ; end

@@ -209,8 +209,9 @@ BugsyText_FuryCutterSpeech:
 	line "the foe while it"
 	cont "deals damage."
 
-	para "Bug #MON can put"
-	line "it to great use!"
+	para "Bug #MON can"
+	line "put it to great"
+	cont "use!"
 	done
 
 BugsyText_BugMonsAreDeep:

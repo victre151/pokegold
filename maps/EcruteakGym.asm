@@ -189,8 +189,8 @@ Text_ReceivedFogBadge:
 
 MortyText_FogBadgeSpeech:
 	text "By having FOG-"
-	line "BADGE, #MON up to"
-	cont "L33 will obey you."
+	line "BADGE, #MON up"
+	cont "to L33 obey you."
 
 	para "Also, #MON that"
 	line "know SURF will be"
@@ -203,7 +203,7 @@ MortyText_FogBadgeSpeech:
 	done
 
 MortyText_ShadowBallSpeech:
-	text "TM24 contains"
+	text "TM25 contains"
 	line "NIGHT SHADE."
 
 	para "It always inflicts"

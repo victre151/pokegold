@@ -144,18 +144,22 @@ EvolveAfterBattle_MasterLoop:
 	jp z, .dont_evolve_1
 
 	push hl
-	ld a, [wEvolutionOldSpecies]
-	ld [wCurPartySpecies], a
-	xor a
+	; CopyMonToTempMon above has already loaded this mon's species and DVs.
+	; Read that stable copy rather than indexing the live party struct again.
+	ld a, TEMPMON
 	ld [wMonType], a
 	callfar GetGender
-	ld b, a
 	pop hl
 	jp c, .dont_evolve_1 ; genderless
 
+	; FarCall preserves GetGender's flags, but not its A return value.
+	; Z means female; NZ means male.
+	ld a, EVO_FEMALE
+	jr z, .got_gender
+	inc a ; EVO_MALE
+.got_gender
 	inc hl
-	ld a, [hl]
-	cp b
+	cp [hl]
 	jp nz, .dont_evolve_2
 
 	inc hl

@@ -761,7 +761,8 @@ Text_RoarOutro:
 
 	para "SHUT DOWN THEIR"
 	line "BEST MOVE AND"
-	cont "WATCH THEM STRUGGLE!"
+	cont "WATCH THEM"
+	cont "STRUGGLE!"
 	done
 
 MeetFriedaText:

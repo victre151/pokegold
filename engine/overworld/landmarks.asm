@@ -68,11 +68,7 @@ RegionCheck:
 
 .checkagain
 	cp KANTO_LANDMARK
-	jr c, .johto
-
-; Victory Road area is considered to be Johto.
-	cp LANDMARK_VICTORY_ROAD
-	jr c, .kanto
+	jr nc, .kanto
 
 .johto
 	ld e, JOHTO_REGION

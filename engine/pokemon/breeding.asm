@@ -234,18 +234,19 @@ HatchEggs:
 	dec a
 	call SetSeenAndCaughtMon
 
-	; Only Violet's scripted Odd Egg carries this marker.  Caught Pokemon and
-	; ordinary Day-Care Eggs leave this byte clear.
-	ld a, [wCurPartyMon]
-	ld hl, wPartyMon1PokerusStatus
-	ld bc, PARTYMON_STRUCT_LENGTH
-	call AddNTimes
-	inc hl
-	ld a, [hl]
-	cp ODD_EGG_CAUGHTDATA
+	; This is the first Egg to hatch during Violet's one-time egg quest.
+	ld de, EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
+	ld b, CHECK_FLAG
+	call EventFlagAction
+	ld a, c
+	and a
+	jr z, .not_odd_egg
+	ld de, EVENT_TOGEPI_HATCHED
+	ld b, CHECK_FLAG
+	call EventFlagAction
+	ld a, c
+	and a
 	jr nz, .not_odd_egg
-
-.odd_egg_hatched
 	ld de, EVENT_TOGEPI_HATCHED
 	ld b, SET_FLAG
 	call EventFlagAction

@@ -105,6 +105,22 @@ CheckPartyMove:
 	scf
 	ret
 
+CheckPartyWaterFieldMove:
+	ld d, SURF
+	call CheckPartyMove
+	ret nc
+	ld d, WHIRLPOOL
+	call CheckPartyMove
+	ret nc
+	ld d, WATERFALL
+	call CheckPartyMove
+	ret nc
+	ld d, HYDRO_PUMP
+	call CheckPartyMove
+	ret nc
+	ld d, OCTAZOOKA
+	jp CheckPartyMove
+
 FieldMoveFailed:
 	ld hl, .CantUseItemText
 	call MenuTextboxBackup
@@ -319,6 +335,14 @@ UseFlashTextScript:
 .BlankText:
 	text_end
 
+WaterFieldMoveFunction:
+	call GetFacingTileCoord
+	call CheckWaterfallTile
+	jp z, WaterfallFunction
+	call CheckWhirlpoolTile
+	jp nc, WhirlpoolFunction
+	jp SurfFunction
+
 SurfFunction:
 	call FieldMoveJumptableReset
 .loop
@@ -491,8 +515,7 @@ TrySurfOW::
 	call CheckEngineFlag
 	jr c, .quit
 
-	ld d, SURF
-	call CheckPartyMove
+	call CheckPartyWaterFieldMove
 	jr c, .quit
 
 	ld hl, wBikeFlags
@@ -681,8 +704,7 @@ Script_UsedWaterfall:
 	text_end
 
 TryWaterfallOW::
-	ld d, WATERFALL
-	call CheckPartyMove
+	call CheckPartyWaterFieldMove
 	jr c, .failed
 	ld de, ENGINE_RISINGBADGE
 	call CheckEngineFlag
@@ -1033,8 +1055,15 @@ BouldersMayMoveText:
 TryStrengthOW:
 	ld d, STRENGTH
 	call CheckPartyMove
+	jr nc, .found
+	ld d, SUBMISSION
+	call CheckPartyMove
+	jr nc, .found
+	ld d, SEISMIC_TOSS
+	call CheckPartyMove
 	jr c, .nope
 
+.found
 	ld de, ENGINE_PLAINBADGE
 	call CheckEngineFlag
 	jr c, .nope
@@ -1165,8 +1194,7 @@ DisappearWhirlpool:
 	ret
 
 TryWhirlpoolOW::
-	ld d, WHIRLPOOL
-	call CheckPartyMove
+	call CheckPartyWaterFieldMove
 	jr c, .failed
 	ld de, ENGINE_GLACIERBADGE
 	call CheckEngineFlag
@@ -1385,6 +1413,30 @@ AskRockSmashText:
 
 HasRockSmash:
 	ld d, ROCK_SMASH
+	call CheckPartyMove
+	jr nc, .yes
+	ld d, MEGA_PUNCH
+	call CheckPartyMove
+	jr nc, .yes
+	ld d, MEGA_KICK
+	call CheckPartyMove
+	jr nc, .yes
+	ld d, FIRE_PUNCH
+	call CheckPartyMove
+	jr nc, .yes
+	ld d, ICE_PUNCH
+	call CheckPartyMove
+	jr nc, .yes
+	ld d, THUNDERPUNCH
+	call CheckPartyMove
+	jr nc, .yes
+	ld d, DIZZY_PUNCH
+	call CheckPartyMove
+	jr nc, .yes
+	ld d, KARATE_CHOP
+	call CheckPartyMove
+	jr nc, .yes
+	ld d, DYNAMICPUNCH
 	call CheckPartyMove
 	jr nc, .yes
 ; no
@@ -1741,8 +1793,12 @@ GotOffBikeText:
 TryCutOW::
 	ld d, CUT
 	call CheckPartyMove
+	jr nc, .found
+	ld d, SLASH
+	call CheckPartyMove
 	jr c, .cant_cut
 
+.found
 	ld de, ENGINE_HIVEBADGE
 	call CheckEngineFlag
 	jr c, .cant_cut

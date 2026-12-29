@@ -22,6 +22,7 @@ FishGroups:
 	fishgroup 50 percent + 1, .Qwilfish_Old,         .Qwilfish_Good,         .Qwilfish_Super
 	fishgroup 50 percent + 1, .Remoraid_Old,         .Remoraid_Good,         .Remoraid_Super
 	fishgroup 50 percent + 1, .Qwilfish_NoSwarm_Old, .Qwilfish_NoSwarm_Good, .Qwilfish_NoSwarm_Super
+	fishgroup 50 percent + 1, .Route41_Old,          .Ocean_Good,            .Ocean_Super
 	assert_table_length NUM_FISHGROUPS
 
 .Shore_Old:
@@ -43,6 +44,10 @@ FishGroups:
 	db  70 percent + 1, MAGIKARP,   8
 	db  85 percent + 1, MAGIKARP,   7
 	db 100 percent,     TENTACOOL,  9
+.Route41_Old:
+	db  70 percent + 1, MAGIKARP,   8
+	db  85 percent + 1, time_group 22
+	db 100 percent,     SHELLDER,   9
 .Ocean_Good:
 	db  35 percent,     GYARADOS,   35
 	db  70 percent,     TENTACRUEL, 36
@@ -231,3 +236,4 @@ TimeFishGroups:
 	db OMASTAR,    41,  KABUTOPS,   42 ; 19
 	db TENTACRUEL, 36,  TENTACRUEL, 36 ; 20
 	db TENTACRUEL, 40,  TENTACRUEL, 40 ; 21
+	db TENTACOOL,   7,  STARYU,      7 ; 22

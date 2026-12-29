@@ -661,6 +661,10 @@ PokegearMap_InitPlayerIcon:
 	add hl, bc
 	ld [hl], $10
 	pop af
+	push af
+	cp LANDMARK_FAST_SHIP
+	call nz, SetMapPlayerIconAppearance
+	pop af
 	ld e, a
 	push bc
 	farcall GetLandmarkCoords
@@ -722,13 +726,13 @@ TownMap_GetKantoLandmarkLimits:
 	ld a, [wStatusFlags]
 	bit STATUSFLAGS_HALL_OF_FAME_F, a
 	jr z, .not_hof
-	ld d, LANDMARK_ROUTE_28
+	ld d, LANDMARK_FAST_SHIP - 1
 	ld e, LANDMARK_PALLET_TOWN
 	ret
 
 .not_hof
-	ld d, LANDMARK_ROUTE_28
-	ld e, LANDMARK_VICTORY_ROAD
+	ld d, LANDMARK_FAST_SHIP - 1
+	ld e, LANDMARK_PALLET_TOWN
 	ret
 
 PokegearRadio_Init:
@@ -2376,17 +2380,6 @@ Pokedex_GetArea:
 	ret
 
 .right
-	ld a, [wStatusFlags]
-	bit STATUSFLAGS_HALL_OF_FAME_F, a
-	ret z
-	ldh a, [hWY]
-	and a
-	ret z
-	call ClearSprites
-	xor a
-	ldh [hWY], a
-	ld a, KANTO_REGION
-	call .GetAndPlaceNest
 	ret
 
 .BlinkNestIcons:
@@ -2716,6 +2709,10 @@ TownMapPlayerIcon:
 	add hl, bc
 	ld [hl], $10
 	pop af
+	push af
+	cp LANDMARK_FAST_SHIP
+	call nz, SetMapPlayerIconAppearance
+	pop af
 	ld e, a
 	push bc
 	farcall GetLandmarkCoords
@@ -2726,6 +2723,21 @@ TownMapPlayerIcon:
 	ld hl, SPRITEANIMSTRUCT_YCOORD
 	add hl, bc
 	ld [hl], d
+	ret
+
+SetMapPlayerIconAppearance:
+	push bc
+	farcall LoadIntroPlayerOverworldPalette
+	pop bc
+	ld hl, SPRITEANIMSTRUCT_FRAMESET_ID
+	add hl, bc
+	ld a, [wPlayerGender]
+	bit PLAYERGENDER_FEMALE_F, a
+	ld a, SPRITE_ANIM_FRAMESET_MAP_GOLD
+	jr z, .set
+	ld a, SPRITE_ANIM_FRAMESET_MAP_CRYSTAL
+.set
+	ld [hl], a
 	ret
 
 LoadTownMapGFX:

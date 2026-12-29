@@ -10,13 +10,14 @@ _AlreadySurfingText::
 
 _AskSurfText::
 	text "The water is calm."
-	line "Want to SURF?"
+	para "Do you want to"
+	line "cross it?"
 	done
 
 _UseWaterfallText::
 	text_ram wStringBuffer2
-	text " used"
-	line "WATERFALL!"
+	text " is"
+	line "ready to climb!"
 	done
 
 _HugeWaterfallText::
@@ -25,8 +26,8 @@ _HugeWaterfallText::
 	done
 
 _AskWaterfallText::
-	text "Do you want to use"
-	line "WATERFALL?"
+	text "Do you want to"
+	line "climb it?"
 	done
 
 _UseDigText::
@@ -64,8 +65,8 @@ _AlreadyUsingStrengthText::
 
 _UseStrengthText::
 	text_ram wStringBuffer2
-	text " used"
-	line "STRENGTH!"
+	text " is"
+	line "ready to help!"
 	done
 
 _MoveBoulderText::
@@ -78,8 +79,8 @@ _AskStrengthText::
 	text "A #MON may be"
 	line "able to move this."
 
-	para "Want to use"
-	line "STRENGTH?"
+	para "Do you want it"
+	line "to help?"
 	done
 
 _BouldersMoveText::
@@ -94,8 +95,8 @@ _BouldersMayMoveText::
 
 _UseWhirlpoolText::
 	text_ram wStringBuffer2
-	text " used"
-	line "WHIRLPOOL!"
+	text " is"
+	line "ready to cross!"
 	prompt
 
 _MayPassWhirlpoolText::
@@ -110,8 +111,8 @@ _AskWhirlpoolText::
 	text "A whirlpool is in"
 	line "the way."
 
-	para "Want to use"
-	line "WHIRLPOOL?"
+	para "Do you want to"
+	line "cross it?"
 	done
 
 _UseHeadbuttText::
@@ -134,8 +135,8 @@ _AskHeadbuttText::
 
 _UseRockSmashText::
 	text_ram wStringBuffer2
-	text " used"
-	line "ROCK SMASH!"
+	text " broke"
+	line "the rock!"
 	prompt
 
 _MaySmashText::
@@ -147,8 +148,8 @@ _AskRockSmashText::
 	text "This rock looks"
 	line "breakable."
 
-	para "Want to use ROCK"
-	line "SMASH?"
+	para "Do you want to"
+	line "break it?"
 	done
 
 _RodBiteText::
@@ -188,7 +189,8 @@ _AskCutText::
 	text "This tree can be"
 	line "CUT!"
 
-	para "Want to use CUT?"
+	para "Do you want to"
+	line "clear it?"
 	done
 
 _CanCutText::

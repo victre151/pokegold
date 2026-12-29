@@ -11,12 +11,25 @@
 	const ROUTE34_COOLTRAINER_F1
 	const ROUTE34_COOLTRAINER_F2
 	const ROUTE34_COOLTRAINER_F3
+	const ROUTE34_GOLD
+	const ROUTE34_CRYSTAL
 
 Route34_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 	callback MAPCALLBACK_OBJECTS, Route34EggCheckCallback
+	callback MAPCALLBACK_SPRITES, Route34RivalSpriteCallback
+
+Route34RivalSpriteCallback:
+	readmem wPlayerGender
+	iftrue .gold
+	variablesprite SPRITE_OLIVINE_RIVAL, SPRITE_KRIS
+	endcallback
+
+.gold:
+	variablesprite SPRITE_OLIVINE_RIVAL, SPRITE_CHRIS
+	endcallback
 
 Route34EggCheckCallback:
 	checkflag ENGINE_DAY_CARE_MAN_HAS_EGG
@@ -44,11 +57,101 @@ Route34EggCheckCallback:
 	checkflag ENGINE_DAY_CARE_LADY_HAS_MON
 	iffalse .HideMon2
 	clearevent EVENT_DAY_CARE_MON_2
-	endcallback
+	sjump .CheckRival
 
 .HideMon2:
 	setevent EVENT_DAY_CARE_MON_2
+
+.CheckRival:
+	checkevent EVENT_RIVAL_ROUTE_34
+	iftrue .hide_rivals
+	checkevent EVENT_RIVAL_ROUTE_34_BATTLE
+	iftrue .done
+.hide_rivals:
+	disappear ROUTE34_GOLD
+	disappear ROUTE34_CRYSTAL
+.done
 	endcallback
+
+Route34RivalTrigger8:
+	moveobject ROUTE34_GOLD, 8, -1
+	moveobject ROUTE34_CRYSTAL, 8, -1
+	sjump Route34RivalTrigger
+
+Route34RivalTrigger9:
+	moveobject ROUTE34_GOLD, 9, -1
+	moveobject ROUTE34_CRYSTAL, 9, -1
+	sjump Route34RivalTrigger
+
+Route34RivalTrigger10:
+	moveobject ROUTE34_GOLD, 10, -1
+	moveobject ROUTE34_CRYSTAL, 10, -1
+	sjump Route34RivalTrigger
+
+Route34RivalTrigger11:
+	moveobject ROUTE34_GOLD, 11, -1
+	moveobject ROUTE34_CRYSTAL, 11, -1
+	sjump Route34RivalTrigger
+
+Route34RivalTrigger:
+	checkevent EVENT_RIVAL_ROUTE_34
+	iftrue .done
+	checkevent EVENT_BEAT_BUGSY
+	iffalse .done
+	setevent EVENT_RIVAL_ROUTE_34_BATTLE
+	readmem wPlayerGender
+	iftrue .show_gold
+	disappear ROUTE34_GOLD
+	appear ROUTE34_CRYSTAL
+	applymovement ROUTE34_CRYSTAL, Route34RivalApproachMovement
+	opentext
+	writetext Route34CrystalBeforeText
+	waitbutton
+	closetext
+	winlosstext Route34CrystalWinText, Route34CrystalLossText
+	loadtrainer RIVAL4, RIVAL4_ROUTE_34
+	sjump .battle
+
+.show_gold
+	disappear ROUTE34_CRYSTAL
+	appear ROUTE34_GOLD
+	applymovement ROUTE34_GOLD, Route34RivalApproachMovement
+	opentext
+	writetext Route34GoldBeforeText
+	waitbutton
+	closetext
+	winlosstext Route34GoldWinText, Route34GoldLossText
+	loadtrainer RIVAL3, RIVAL3_ROUTE_34
+
+.battle
+	startbattle
+	dontrestartmapmusic
+	reloadmap
+	playmusic MUSIC_RIVAL_AFTER
+	readmem wPlayerGender
+	iftrue .gold_leaves
+	opentext
+	writetext Route34CrystalAfterText
+	waitbutton
+	closetext
+	applymovement ROUTE34_CRYSTAL, Route34RivalLeavesMovement
+	disappear ROUTE34_CRYSTAL
+	sjump .finish
+
+.gold_leaves
+	opentext
+	writetext Route34GoldAfterText
+	waitbutton
+	closetext
+	applymovement ROUTE34_GOLD, Route34RivalLeavesMovement
+	disappear ROUTE34_GOLD
+
+.finish
+	clearevent EVENT_RIVAL_ROUTE_34_BATTLE
+	setevent EVENT_RIVAL_ROUTE_34
+	playmapmusic
+.done
+	end
 
 DayCareManScript_Outside:
 	faceplayer
@@ -83,6 +186,22 @@ DayCareMon2Script:
 	special DayCareMon2
 	closetext
 	end
+
+Route34RivalApproachMovement:
+	step DOWN
+	step DOWN
+	step DOWN
+	step_end
+
+Route34RivalLeavesMovement:
+	step RIGHT
+	step DOWN
+	step DOWN
+	step LEFT
+	step DOWN
+	step DOWN
+	step DOWN
+	step_end
 
 TrainerCamperTodd1:
 	trainer CAMPER, TODD1, EVENT_BEAT_CAMPER_TODD, CamperTodd1SeenText, CamperTodd1BeatenText, 0, .Script
@@ -629,6 +748,84 @@ Route34TrainerTipsText:
 	cont "which BERRIES."
 	done
 
+Route34GoldBeforeText:
+	text_ram wRival2Name
+	text ": <PLAYER>!"
+	line "Hey, long time no"
+	cont "see."
+
+	para "I was about to"
+	line "head back to"
+	cont "NEW BARK."
+
+	para "Let's have a"
+	line "battle!"
+	done
+
+Route34CrystalBeforeText:
+	text_ram wRival2Name
+	text ": <PLAYER>!"
+	line "Hey, long time no"
+	cont "see."
+
+	para "I was about to"
+	line "head back to"
+	cont "NEW BARK."
+
+	para "Let's have a"
+	line "battle!"
+	done
+
+Route34GoldWinText:
+	text_ram wRival2Name
+	text ":"
+	line "Nice battle!"
+	done
+
+Route34GoldLossText:
+	text_ram wRival2Name
+	text ":"
+	line "I won, but"
+	line "you'll catch up."
+	done
+
+Route34CrystalWinText:
+	text_ram wRival2Name
+	text ": Well"
+	line "fought."
+	done
+
+Route34CrystalLossText:
+	text_ram wRival2Name
+	text ": I'll keep"
+	line "training too."
+	done
+
+Route34GoldAfterText:
+	text_ram wRival2Name
+	text ": That was"
+	line "great!"
+
+	para "I'm heading back."
+	line "To NEW BARK."
+
+	para "See you later!"
+
+	done
+
+Route34CrystalAfterText:
+	text_ram wRival2Name
+	text ":"
+	line "That was a good"
+	line "battle."
+
+	para "I should head back"
+	line "to NEW BARK."
+
+	para "Take care,"
+	line "<PLAYER>."
+	done
+
 DayCareSignText:
 	text "DAY-CARE"
 
@@ -647,6 +844,10 @@ Route34_MapEvents:
 	warp_event 13, 15, DAY_CARE, 3
 
 	def_coord_events
+	coord_event  8,  3, SCENE_ALWAYS, Route34RivalTrigger8
+	coord_event  9,  3, SCENE_ALWAYS, Route34RivalTrigger9
+	coord_event 10,  3, SCENE_ALWAYS, Route34RivalTrigger10
+	coord_event 11,  3, SCENE_ALWAYS, Route34RivalTrigger11
 
 	def_bg_events
 	bg_event 12,  6, BGEVENT_READ, Route34Sign
@@ -668,3 +869,5 @@ Route34_MapEvents:
 	object_event 11, 48, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 5, TrainerCooltrainerfIrene, -1
 	object_event  3, 48, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerfJenn, -1
 	object_event  6, 51, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerCooltrainerfKate, -1
+	object_event 10,  0, SPRITE_OLIVINE_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	object_event 10,  0, SPRITE_OLIVINE_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2

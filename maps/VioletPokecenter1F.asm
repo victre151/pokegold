@@ -3,17 +3,41 @@
 	const VIOLETPOKECENTER1F_SUPER_NERD
 	const VIOLETPOKECENTER1F_GENTLEMAN
 	const VIOLETPOKECENTER1F_YOUNGSTER
-	const VIOLETPOKECENTER1F_ELMS_AIDE
+	const VIOLETPOKECENTER1F_GOLD
+	const VIOLETPOKECENTER1F_CRYSTAL
 
 VioletPokecenter1F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, VioletPokecenter1F_RivalCallback
+
+VioletPokecenter1F_RivalCallback:
+	checkevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
+	iftrue .hide
+	checkflag ENGINE_ZEPHYRBADGE
+	iffalse .hide
+	readmem wPlayerGender
+	iftrue .show_gold
+	disappear VIOLETPOKECENTER1F_GOLD
+	appear VIOLETPOKECENTER1F_CRYSTAL
+	endcallback
+
+.show_gold
+	disappear VIOLETPOKECENTER1F_CRYSTAL
+	appear VIOLETPOKECENTER1F_GOLD
+	endcallback
+
+.hide
+	setevent EVENT_ELMS_AIDE_IN_VIOLET_POKEMON_CENTER
+	disappear VIOLETPOKECENTER1F_GOLD
+	disappear VIOLETPOKECENTER1F_CRYSTAL
+	endcallback
 
 VioletPokecenterNurse:
 	jumpstd PokecenterNurseScript
 
-VioletPokecenter1F_ElmsAideScript:
+VioletPokecenter1F_RivalEggScript:
 	faceplayer
 	opentext
 	checkevent EVENT_REFUSED_TO_TAKE_EGG_FROM_ELMS_AIDE
@@ -24,38 +48,13 @@ VioletPokecenter1F_ElmsAideScript:
 	iffalse .RefusedEgg
 	readvar VAR_PARTYCOUNT
 	ifequal PARTY_LENGTH, .PartyFull
-	random 6
-	ifequal 0, .GiveCleffaEgg
-	ifequal 1, .GiveIgglybuffEgg
-	ifequal 2, .GiveTyrogueEgg
-	ifequal 3, .GiveSmoochumEgg
-	ifequal 4, .GiveElekidEgg
-	giveegg MAGBY, EGG_LEVEL
-	sjump .GotEgg
-
-.GiveCleffaEgg:
-	giveegg CLEFFA, EGG_LEVEL
-	sjump .GotEgg
-
-.GiveIgglybuffEgg:
-	giveegg IGGLYBUFF, EGG_LEVEL
-	sjump .GotEgg
-
-.GiveTyrogueEgg:
-	giveegg TYROGUE, EGG_LEVEL
-	sjump .GotEgg
-
-.GiveSmoochumEgg:
-	giveegg SMOOCHUM, EGG_LEVEL
-	sjump .GotEgg
-
-.GiveElekidEgg:
-	giveegg ELEKID, EGG_LEVEL
+	special GiveOddEgg
 
 .GotEgg:
 	getstring STRING_BUFFER_4, .eggname
 	scall .AideGivesEgg
 	setevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
+	setevent EVENT_ELMS_AIDE_IN_VIOLET_POKEMON_CENTER
 	clearevent EVENT_ELMS_AIDE_IN_LAB
 	clearevent EVENT_TOGEPI_HATCHED
 	setmapscene ROUTE_32, SCENE_ROUTE32_OFFER_SLOWPOKETAIL
@@ -63,20 +62,39 @@ VioletPokecenter1F_ElmsAideScript:
 	waitbutton
 	closetext
 	readvar VAR_FACING
-	ifequal UP, .AideWalksAroundPlayer
+	ifequal UP, .RivalWalksAroundPlayer
 	turnobject PLAYER, DOWN
-	applymovement VIOLETPOKECENTER1F_ELMS_AIDE, MovementData_AideWalksStraightOutOfPokecenter
-	playsound SFX_EXIT_BUILDING
-	disappear VIOLETPOKECENTER1F_ELMS_AIDE
-	waitsfx
-	end
+	readmem wPlayerGender
+	iftrue .GoldWalksStraightOut
+	applymovement VIOLETPOKECENTER1F_CRYSTAL, MovementData_RivalWalksStraightOutOfPokecenter
+	sjump .RivalLeaves
 
-.AideWalksAroundPlayer:
-	applymovement VIOLETPOKECENTER1F_ELMS_AIDE, MovementData_AideWalksLeftToExitPokecenter
+.GoldWalksStraightOut:
+	applymovement VIOLETPOKECENTER1F_GOLD, MovementData_RivalWalksStraightOutOfPokecenter
+	sjump .RivalLeaves
+
+.RivalWalksAroundPlayer:
+	readmem wPlayerGender
+	iftrue .GoldWalksLeft
+	applymovement VIOLETPOKECENTER1F_CRYSTAL, MovementData_RivalWalksLeftToExitPokecenter
+	sjump .FinishWalkingLeft
+
+.GoldWalksLeft:
+	applymovement VIOLETPOKECENTER1F_GOLD, MovementData_RivalWalksLeftToExitPokecenter
+.FinishWalkingLeft:
 	turnobject PLAYER, DOWN
-	applymovement VIOLETPOKECENTER1F_ELMS_AIDE, MovementData_AideFinishesLeavingPokecenter
+	readmem wPlayerGender
+	iftrue .GoldFinishesLeaving
+	applymovement VIOLETPOKECENTER1F_CRYSTAL, MovementData_RivalFinishesLeavingPokecenter
+	sjump .RivalLeaves
+
+.GoldFinishesLeaving:
+	applymovement VIOLETPOKECENTER1F_GOLD, MovementData_RivalFinishesLeavingPokecenter
+
+.RivalLeaves:
 	playsound SFX_EXIT_BUILDING
-	disappear VIOLETPOKECENTER1F_ELMS_AIDE
+	disappear VIOLETPOKECENTER1F_GOLD
+	disappear VIOLETPOKECENTER1F_CRYSTAL
 	waitsfx
 	end
 
@@ -113,19 +131,19 @@ VioletPokecenter1FGentlemanScript:
 VioletPokecenter1FYoungsterScript:
 	jumptextfaceplayer VioletPokecenter1FYoungsterText
 
-MovementData_AideWalksStraightOutOfPokecenter:
+MovementData_RivalWalksStraightOutOfPokecenter:
 	step DOWN
 	step DOWN
 	step DOWN
 	step DOWN
 	step_end
 
-MovementData_AideWalksLeftToExitPokecenter:
+MovementData_RivalWalksLeftToExitPokecenter:
 	step LEFT
 	step DOWN
 	step_end
 
-MovementData_AideFinishesLeavingPokecenter:
+MovementData_RivalFinishesLeavingPokecenter:
 	step DOWN
 	step DOWN
 	step DOWN
@@ -235,4 +253,5 @@ VioletPokecenter1F_MapEvents:
 	object_event  7,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VioletPokecenter1FSuperNerdScript, -1
 	object_event  1,  4, SPRITE_GENTLEMAN, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VioletPokecenter1FGentlemanScript, -1
 	object_event  8,  1, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, VioletPokecenter1FYoungsterScript, -1
-	object_event  4,  3, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, VioletPokecenter1F_ElmsAideScript, EVENT_ELMS_AIDE_IN_VIOLET_POKEMON_CENTER
+	object_event  4,  3, SPRITE_CHRIS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, VioletPokecenter1F_RivalEggScript, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	object_event  4,  3, SPRITE_KRIS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, VioletPokecenter1F_RivalEggScript, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2

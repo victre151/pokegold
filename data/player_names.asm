@@ -12,14 +12,14 @@ NameMenuHeader:
 PlayerNameArray:
 IF DEF(_GOLD)
 	db "GOLD@"
-	db "HIRO@"
-	db "TAYLOR@"
-	db "KARL@"
+	db "CHRIS@"
+	db "ETHAN@"
+	db "JIMMY@"
 ELIF DEF(_SILVER)
-	db "SILVER@"
-	db "KAMON@"
-	db "OSCAR@"
-	db "MAX@"
+	db "CHRIS@"
+	db "GOLD@"
+	db "ETHAN@"
+	db "JIMMY@"
 ENDC
 	db 2 ; title indent
 	db "NAME@" ; title
@@ -36,10 +36,17 @@ KrisNameMenuHeader:
 	db "NEW NAME@"
 
 KrisNameArray:
+IF DEF(_GOLD)
 	db "CRYSTAL@"
-	db "AMANDA@"
-	db "JUANA@"
-	db "JODI@"
+	db "KRIS@"
+	db "LYRA@"
+	db "MARINA@"
+ELIF DEF(_SILVER)
+	db "KRIS@"
+	db "CRYSTAL@"
+	db "LYRA@"
+	db "MARINA@"
+ENDC
 	db 2 ; title indent
 	db "NAME@" ; title
 
@@ -55,10 +62,17 @@ GoldRivalNameMenuHeader:
 	db "NEW NAME@"
 
 GoldRivalNameArray:
+IF DEF(_GOLD)
 	db "GOLD@"
-	db "HIRO@"
-	db "TAYLOR@"
-	db "KARL@"
+	db "CHRIS@"
+	db "ETHAN@"
+	db "JIMMY@"
+ELIF DEF(_SILVER)
+	db "CHRIS@"
+	db "GOLD@"
+	db "ETHAN@"
+	db "JIMMY@"
+ENDC
 	db 2 ; title indent
 	db "NAME@" ; title
 
@@ -74,9 +88,16 @@ CrystalRivalNameMenuHeader:
 	db "NEW NAME@"
 
 CrystalRivalNameArray:
+	IF DEF(_GOLD)
 	db "CRYSTAL@"
-	db "AMANDA@"
-	db "JUANA@"
-	db "JODI@"
+	db "KRIS@"
+	db "LYRA@"
+	db "MARINA@"
+ELIF DEF(_SILVER)
+	db "KRIS@"
+	db "CRYSTAL@"
+	db "LYRA@"
+	db "MARINA@"
+ENDC
 	db 2 ; title indent
 	db "NAME@" ; title

@@ -32,6 +32,23 @@ ElmsLab_MapScripts:
 	callback MAPCALLBACK_OBJECTS, ElmsLabRival2Callback
 
 ElmsLabRival2Callback:
+	; Saves made before the player-ball event was recorded need this one-time
+	; cleanup when the lab reloads.
+	checkevent EVENT_GOT_CYNDAQUIL_FROM_ELM
+	iffalse .check_totodile_ball
+	disappear ELMSLAB_POKE_BALL1
+	setevent EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
+.check_totodile_ball:
+	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	iffalse .check_chikorita_ball
+	disappear ELMSLAB_POKE_BALL2
+	setevent EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
+.check_chikorita_ball:
+	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	iffalse .check_rival2
+	disappear ELMSLAB_POKE_BALL3
+	setevent EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
+.check_rival2:
 	checkscene
 	ifequal SCENE_ELMSLAB_UNUSED, .ShowRival2
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
@@ -152,6 +169,7 @@ CyndaquilPokeBallScript:
 	iffalse DidntChooseStarterScript
 	disappear ELMSLAB_POKE_BALL1
 	setevent EVENT_GOT_CYNDAQUIL_FROM_ELM
+	setevent EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
@@ -179,6 +197,7 @@ TotodilePokeBallScript:
 	iffalse DidntChooseStarterScript
 	disappear ELMSLAB_POKE_BALL2
 	setevent EVENT_GOT_TOTODILE_FROM_ELM
+	setevent EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
@@ -206,6 +225,7 @@ ChikoritaPokeBallScript:
 	iffalse DidntChooseStarterScript
 	disappear ELMSLAB_POKE_BALL3
 	setevent EVENT_GOT_CHIKORITA_FROM_ELM
+	setevent EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
@@ -676,9 +696,11 @@ ElmGiveTicketScript:
 	writetext ElmGiveTicketText1
 	promptbutton
 	verbosegiveitem S_S_TICKET
+	iffalse .NoRoom
 	setevent EVENT_GOT_SS_TICKET_FROM_ELM
 	writetext ElmGiveTicketText2
 	waitbutton
+.NoRoom:
 	closetext
 	end
 
@@ -1577,23 +1599,17 @@ ElmGiveTicketText1:
 	para "See? It's an"
 	line "S.S.TICKET."
 
-	para "Now you can catch"
-	line "#MON in KANTO."
+	para "It's for the"
+	line "S.S.ANNE!"
 	done
 
 ElmGiveTicketText2:
-	text "The ship departs"
-	line "from OLIVINE CITY."
+	text "The ship will sail"
+	line "from OLIVINE to"
+	cont "the SEVII ISLANDS."
 
-	para "But you knew that"
-	line "already, <PLAYER>."
-
-	para "After all, you've"
-	line "traveled all over"
-	cont "with your #MON."
-
-	para "Give my regards to"
-	line "PROF.OAK in KANTO!"
+	para "New challenges"
+	line "await you there!"
 	done
 
 ElmsLabMonEggText: ; unreferenced

@@ -385,10 +385,11 @@ BugCatcherArnieBeatenText:
 	done
 
 BugCatcherArnieAfterBattleText:
-	text "My VENONAT won me"
-	line "the Bug-Catching"
+	text "My BUTTERFREE"
+	line "won me the Bug-"
+	cont "Catching Contest"
 
-	para "Contest at the"
+	para "at the"
 	line "NATIONAL PARK."
 	done
 

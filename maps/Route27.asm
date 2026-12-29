@@ -22,17 +22,17 @@ Route27Noop1Scene:
 Route27Noop2Scene:
 	end
 
-FirstStepIntoKantoLeftScene:
+Route27FisherApproachLeft:
 	turnobject ROUTE27_FISHER, LEFT
 	showemote EMOTE_SHOCK, ROUTE27_FISHER, 15
-	applymovement ROUTE27_FISHER, Route27FisherStepLeftTwiceMovement
-	sjump FirstStepIntoKantoScene_Continue
+	applymovement ROUTE27_FISHER, Route27FisherStepLeftTwice
+	sjump Route27FisherApproachContinue
 
-FirstStepIntoKantoRightScene:
+Route27FisherApproachRight:
 	turnobject ROUTE27_FISHER, LEFT
 	showemote EMOTE_SHOCK, ROUTE27_FISHER, 15
-	applymovement ROUTE27_FISHER, Route27FisherStepLeftOnceMovement
-FirstStepIntoKantoScene_Continue:
+	applymovement ROUTE27_FISHER, Route27FisherStepLeftOnce
+Route27FisherApproachContinue:
 	turnobject PLAYER, RIGHT
 	opentext
 	writetext Route27FisherHeyText
@@ -265,12 +265,12 @@ Route27TMSolarbeam:
 Route27RareCandy:
 	itemball RARE_CANDY
 
-Route27FisherStepLeftTwiceMovement:
+Route27FisherStepLeftTwice:
 	step LEFT
 	step LEFT
 	step_end
 
-Route27FisherStepLeftOnceMovement:
+Route27FisherStepLeftOnce:
 	step LEFT
 	step_end
 
@@ -282,12 +282,10 @@ Route27FisherText:
 	text "Do you know what"
 	line "you just did?"
 
-	para "You've taken your"
-	line "first step into"
-	cont "KANTO."
-
-	para "Check your #-"
-	line "GEAR MAP and see."
+	para "You just took your"
+	line "first steps on the"
+	cont "path to INDIGO"
+	cont "PLATEAU!"
 	done
 
 CooltrainermBlakeSeenText:
@@ -421,8 +419,8 @@ BirdKeeperJose2AfterBattleText:
 TohjoFallsSignText:
 	text "TOHJO FALLS"
 
-	para "The Link Between"
-	line "KANTO and JOHTO"
+	para "The road to the"
+	line "#MON LEAGUE"
 	done
 
 Route27_MapEvents:
@@ -434,8 +432,8 @@ Route27_MapEvents:
 	warp_event 36,  5, TOHJO_FALLS, 2
 
 	def_coord_events
-	coord_event 18, 10, SCENE_ROUTE27_FIRST_STEP_INTO_KANTO, FirstStepIntoKantoLeftScene
-	coord_event 19, 10, SCENE_ROUTE27_FIRST_STEP_INTO_KANTO, FirstStepIntoKantoRightScene
+	coord_event 18, 10, SCENE_ROUTE27_FIRST_STEP_INTO_KANTO, Route27FisherApproachLeft
+	coord_event 19, 10, SCENE_ROUTE27_FIRST_STEP_INTO_KANTO, Route27FisherApproachRight
 
 	def_bg_events
 	bg_event 25,  7, BGEVENT_READ, TohjoFallsSign

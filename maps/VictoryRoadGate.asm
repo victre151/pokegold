@@ -9,6 +9,15 @@ VictoryRoadGate_MapScripts:
 	scene_script VictoryRoadGateNoop2Scene, SCENE_VICTORYROADGATE_NOOP
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, VictoryRoadGateMtSilverCallback
+
+VictoryRoadGateMtSilverCallback:
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iffalse .Done
+	setevent EVENT_OPENED_MT_SILVER
+	disappear VICTORYROADGATE_BLACK_BELT1
+.Done:
+	endcallback
 
 VictoryRoadGateNoop1Scene:
 	end
@@ -46,6 +55,18 @@ VictoryRoadGateLeftBlackBeltScript:
 
 VictoryRoadGateRightBlackBeltScript:
 	jumptextfaceplayer VictoryRoadGateRightBlackBeltText
+
+VictoryRoadGateClosedEastScript:
+	opentext
+	writetext VictoryRoadGateClosedEastText
+	waitbutton
+	closetext
+	applymovement PLAYER, VictoryRoadGateStepLeftMovement
+	end
+
+VictoryRoadGateStepLeftMovement:
+	step LEFT
+	step_end
 
 VictoryRoadGateStepDownMovement:
 	step DOWN
@@ -95,12 +116,16 @@ VictoryRoadGateRightBlackBeltText:
 	line "ready for you!"
 	done
 
+VictoryRoadGateClosedEastText:
+	text "Inter-region"
+	line "travel is currently"
+	cont "suspended."
+	done
+
 VictoryRoadGate_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 17,  7, ROUTE_22, 1
-	warp_event 18,  7, ROUTE_22, 1
 	warp_event  9, 17, ROUTE_26, 1
 	warp_event 10, 17, ROUTE_26, 1
 	warp_event  9,  0, VICTORY_ROAD, 1
@@ -110,6 +135,10 @@ VictoryRoadGate_MapEvents:
 
 	def_coord_events
 	coord_event 10, 11, SCENE_VICTORYROADGATE_BADGE_CHECK, VictoryRoadGateBadgeCheckScript
+	coord_event 17,  7, SCENE_VICTORYROADGATE_BADGE_CHECK, VictoryRoadGateClosedEastScript
+	coord_event 18,  7, SCENE_VICTORYROADGATE_BADGE_CHECK, VictoryRoadGateClosedEastScript
+	coord_event 17,  7, SCENE_VICTORYROADGATE_NOOP, VictoryRoadGateClosedEastScript
+	coord_event 18,  7, SCENE_VICTORYROADGATE_NOOP, VictoryRoadGateClosedEastScript
 
 	def_bg_events
 

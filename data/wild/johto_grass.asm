@@ -411,7 +411,7 @@ def_grass_wildmons BURNED_TOWER_B1F
 	db 18, BUTTERFREE
 	db 19, PIDGEOTTO
 	db 18, BEEDRILL
-	db 19, SPEAROW
+	db 19, SKIPLOOM
 	db 20, SUNKERN
 	db 20, LEDIAN
 	db 18, YANMA
@@ -434,7 +434,7 @@ def_grass_wildmons BURNED_TOWER_B1F
 	db 18, YANMA
 	; day
 	db 18, BEEDRILL
-	db 19, SPEAROW
+	db 19, SKIPLOOM
 	db 18, BUTTERFREE
 	db 19, PIDGEOTTO
 	db 20, SUNKERN
@@ -567,58 +567,58 @@ def_grass_wildmons BURNED_TOWER_B1F
 	def_grass_wildmons UNION_CAVE_B1F
 	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
 	; morn
-	db 25, GOLBAT
-	db 24, SANDSLASH
-	db 25, GRAVELER
-	db 26, RHYHORN
-	db 25, ONIX
-	db 24, SHUCKLE
-	db 26, LARVITAR
+	db  9, ZUBAT
+	db  9, SANDSHREW
+	db  9, GEODUDE
+	db  9, RHYHORN
+	db  9, ONIX
+	db  9, SHUCKLE
+	db  9, LARVITAR
 	; day
-	db 25, GOLBAT
-	db 24, SANDSLASH
-	db 25, GRAVELER
-	db 26, RHYHORN
-	db 25, ONIX
-	db 24, SHUCKLE
-	db 26, LARVITAR
+	db  9, ZUBAT
+	db  9, SANDSHREW
+	db  9, GEODUDE
+	db  9, RHYHORN
+	db  9, ONIX
+	db  9, SHUCKLE
+	db  9, LARVITAR
 	; nite
-	db 25, GOLBAT
-	db 24, SANDSLASH
-	db 25, GRAVELER
-	db 26, RHYHORN
-	db 25, ONIX
-	db 24, SHUCKLE
-	db 26, LARVITAR
+	db  9, ZUBAT
+	db  9, SANDSHREW
+	db  9, GEODUDE
+	db  9, RHYHORN
+	db  9, ONIX
+	db  9, SHUCKLE
+	db  9, LARVITAR
 	end_grass_wildmons
 
 
 	def_grass_wildmons UNION_CAVE_B2F
 	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
 	; morn
-	db 25, GOLBAT
-	db 24, SANDSLASH
-	db 25, GRAVELER
-	db 26, RHYHORN
-	db 25, ONIX
-	db 24, SHUCKLE
-	db 26, LARVITAR
+	db  9, ZUBAT
+	db  9, SANDSHREW
+	db  9, GEODUDE
+	db  9, RHYHORN
+	db  9, ONIX
+	db  9, SHUCKLE
+	db  9, LARVITAR
 	; day
-	db 25, GOLBAT
-	db 24, SANDSLASH
-	db 25, GRAVELER
-	db 26, RHYHORN
-	db 25, ONIX
-	db 24, SHUCKLE
-	db 26, LARVITAR
+	db  9, ZUBAT
+	db  9, SANDSHREW
+	db  9, GEODUDE
+	db  9, RHYHORN
+	db  9, ONIX
+	db  9, SHUCKLE
+	db  9, LARVITAR
 	; nite
-	db 25, GOLBAT
-	db 24, SANDSLASH
-	db 25, GRAVELER
-	db 26, RHYHORN
-	db 25, ONIX
-	db 24, SHUCKLE
-	db 26, LARVITAR
+	db  9, ZUBAT
+	db  9, SANDSHREW
+	db  9, GEODUDE
+	db  9, RHYHORN
+	db  9, ONIX
+	db  9, SHUCKLE
+	db  9, LARVITAR
 	end_grass_wildmons
 
 
@@ -654,7 +654,7 @@ def_grass_wildmons BURNED_TOWER_B1F
 	def_grass_wildmons SLOWPOKE_WELL_B2F
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	; morn
-	db 25, GOLBAT
+	db 25, CLEFAIRY
 	db 24, GEODUDE
 	db 25, QUAGSIRE
 	db 26, PSYDUCK
@@ -662,7 +662,7 @@ def_grass_wildmons BURNED_TOWER_B1F
 	db 26, RHYHORN
 	db 24, CLEFFA
 	; day
-	db 25, GOLBAT
+	db 25, CLEFAIRY
 	db 24, GEODUDE
 	db 25, QUAGSIRE
 	db 26, PSYDUCK
@@ -670,7 +670,7 @@ def_grass_wildmons BURNED_TOWER_B1F
 	db 26, RHYHORN
 	db 24, CLEFFA
 	; nite
-	db 25, GOLBAT
+	db 25, CLEFAIRY
 	db 24, GEODUDE
 	db 25, QUAGSIRE
 	db 26, PSYDUCK
@@ -853,145 +853,145 @@ def_grass_wildmons BURNED_TOWER_B1F
 	def_grass_wildmons ICE_PATH_1F
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	; morn
-	db 42, GOLBAT
+	db 40, GOLBAT
+	db 39, PILOSWINE
+	db 40, GOLBAT
 	db 41, PILOSWINE
-	db 42, GOLBAT
-	db 43, PILOSWINE
-	db 41, GOLDUCK
-	db 42, JYNX
-	db 43, DELIBIRD
+	db 39, GOLDUCK
+	db 40, JYNX
+	db 41, DELIBIRD
 	; day
-	db 42, GOLBAT
+	db 40, GOLBAT
+	db 39, PILOSWINE
+	db 40, GOLBAT
 	db 41, PILOSWINE
-	db 42, GOLBAT
-	db 43, PILOSWINE
-	db 41, GOLDUCK
-	db 42, JYNX
-	db 43, DELIBIRD
+	db 39, GOLDUCK
+	db 40, JYNX
+	db 41, DELIBIRD
 	; nite
-	db 42, GOLBAT
+	db 40, GOLBAT
+	db 39, PILOSWINE
+	db 40, GOLBAT
 	db 41, PILOSWINE
-	db 42, GOLBAT
-	db 43, PILOSWINE
-	db 41, GOLDUCK
-	db 42, JYNX
-	db 43, SNEASEL
+	db 39, GOLDUCK
+	db 40, JYNX
+	db 41, SNEASEL
 	end_grass_wildmons
 
 
 	def_grass_wildmons ICE_PATH_B1F
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	; morn
-	db 42, GOLBAT
+	db 40, GOLBAT
+	db 39, PILOSWINE
+	db 40, GOLBAT
 	db 41, PILOSWINE
-	db 42, GOLBAT
-	db 43, PILOSWINE
-	db 41, GOLDUCK
-	db 42, JYNX
-	db 43, DELIBIRD
+	db 39, GOLDUCK
+	db 40, JYNX
+	db 41, DELIBIRD
 	; day
-	db 42, GOLBAT
+	db 40, GOLBAT
+	db 39, PILOSWINE
+	db 40, GOLBAT
 	db 41, PILOSWINE
-	db 42, GOLBAT
-	db 43, PILOSWINE
-	db 41, GOLDUCK
-	db 42, JYNX
-	db 43, DELIBIRD
+	db 39, GOLDUCK
+	db 40, JYNX
+	db 41, DELIBIRD
 	; nite
-	db 42, GOLBAT
+	db 40, GOLBAT
+	db 39, PILOSWINE
+	db 40, GOLBAT
 	db 41, PILOSWINE
-	db 42, GOLBAT
-	db 43, PILOSWINE
-	db 41, GOLDUCK
-	db 42, JYNX
-	db 43, SNEASEL
+	db 39, GOLDUCK
+	db 40, JYNX
+	db 41, SNEASEL
 	end_grass_wildmons
 
 
 	def_grass_wildmons ICE_PATH_B2F_MAHOGANY_SIDE
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	; morn
-	db 42, GOLBAT
+	db 40, GOLBAT
+	db 39, PILOSWINE
+	db 40, GOLBAT
 	db 41, PILOSWINE
-	db 42, GOLBAT
-	db 43, PILOSWINE
-	db 41, GOLDUCK
-	db 42, JYNX
-	db 43, DELIBIRD
+	db 39, GOLDUCK
+	db 40, JYNX
+	db 41, DELIBIRD
 	; day
-	db 42, GOLBAT
+	db 40, GOLBAT
+	db 39, PILOSWINE
+	db 40, GOLBAT
 	db 41, PILOSWINE
-	db 42, GOLBAT
-	db 43, PILOSWINE
-	db 41, GOLDUCK
-	db 42, JYNX
-	db 43, DELIBIRD
+	db 39, GOLDUCK
+	db 40, JYNX
+	db 41, DELIBIRD
 	; nite
-	db 42, GOLBAT
+	db 40, GOLBAT
+	db 39, PILOSWINE
+	db 40, GOLBAT
 	db 41, PILOSWINE
-	db 42, GOLBAT
-	db 43, PILOSWINE
-	db 41, GOLDUCK
-	db 42, JYNX
-	db 43, SNEASEL
+	db 39, GOLDUCK
+	db 40, JYNX
+	db 41, SNEASEL
 	end_grass_wildmons
 
 
 	def_grass_wildmons ICE_PATH_B2F_BLACKTHORN_SIDE
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	; morn
-	db 42, GOLBAT
+	db 40, GOLBAT
+	db 39, PILOSWINE
+	db 40, GOLBAT
 	db 41, PILOSWINE
-	db 42, GOLBAT
-	db 43, PILOSWINE
-	db 41, GOLDUCK
-	db 42, JYNX
-	db 43, DELIBIRD
+	db 39, GOLDUCK
+	db 40, JYNX
+	db 41, DELIBIRD
 	; day
-	db 42, GOLBAT
+	db 40, GOLBAT
+	db 39, PILOSWINE
+	db 40, GOLBAT
 	db 41, PILOSWINE
-	db 42, GOLBAT
-	db 43, PILOSWINE
-	db 41, GOLDUCK
-	db 42, JYNX
-	db 43, DELIBIRD
+	db 39, GOLDUCK
+	db 40, JYNX
+	db 41, DELIBIRD
 	; nite
-	db 42, GOLBAT
+	db 40, GOLBAT
+	db 39, PILOSWINE
+	db 40, GOLBAT
 	db 41, PILOSWINE
-	db 42, GOLBAT
-	db 43, PILOSWINE
-	db 41, GOLDUCK
-	db 42, JYNX
-	db 43, SNEASEL
+	db 39, GOLDUCK
+	db 40, JYNX
+	db 41, SNEASEL
 	end_grass_wildmons
 
 
 	def_grass_wildmons ICE_PATH_B3F
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	; morn
-	db 42, GOLBAT
+	db 40, GOLBAT
+	db 39, PILOSWINE
+	db 40, GOLBAT
 	db 41, PILOSWINE
-	db 42, GOLBAT
-	db 43, PILOSWINE
-	db 41, GOLDUCK
-	db 42, JYNX
-	db 43, DELIBIRD
+	db 39, GOLDUCK
+	db 40, JYNX
+	db 41, DELIBIRD
 	; day
-	db 42, GOLBAT
+	db 40, GOLBAT
+	db 39, PILOSWINE
+	db 40, GOLBAT
 	db 41, PILOSWINE
-	db 42, GOLBAT
-	db 43, PILOSWINE
-	db 41, GOLDUCK
-	db 42, JYNX
-	db 43, DELIBIRD
+	db 39, GOLDUCK
+	db 40, JYNX
+	db 41, DELIBIRD
 	; nite
-	db 42, GOLBAT
+	db 40, GOLBAT
+	db 39, PILOSWINE
+	db 40, GOLBAT
 	db 41, PILOSWINE
-	db 42, GOLBAT
-	db 43, PILOSWINE
-	db 41, GOLDUCK
-	db 42, JYNX
-	db 43, SNEASEL
+	db 39, GOLDUCK
+	db 40, JYNX
+	db 41, SNEASEL
 	end_grass_wildmons
 
 
@@ -1440,7 +1440,7 @@ def_grass_wildmons BURNED_TOWER_B1F
 	db 45, MAROWAK
 	db 45, PRIMEAPE
 	db 46, ARIADOS
-	db 47, JYNX
+	db 47, CLEFABLE
 	db 47, WOBBUFFET
 	end_grass_wildmons
 
@@ -1873,7 +1873,7 @@ def_grass_wildmons BURNED_TOWER_B1F
 	db 24, MEOWTH
 	db 25, VOLTORB
 	db 24, MAGNEMITE
-	db 25, FARFETCH_D
+	db 25, NIDORINO
 	db 26, MILTANK
 	db 26, TAUROS
 	db 25, GRANBULL
@@ -1889,7 +1889,7 @@ def_grass_wildmons BURNED_TOWER_B1F
 	db 24, MEOWTH
 	db 25, VOLTORB
 	db 24, MAGNEMITE
-	db 25, NOCTOWL
+	db 25, JIGGLYPUFF
 	db 26, ARIADOS
 	db 26, HAUNTER
 	db 25, MISDREAVUS
@@ -1898,7 +1898,7 @@ def_grass_wildmons BURNED_TOWER_B1F
 	db 24, MEOWTH
 	db 25, MAGNEMITE
 	db 24, VOLTORB
-	db 25, FARFETCH_D
+	db 25, NIDORINO
 	db 26, TAUROS
 	db 26, MILTANK
 	db 25, GRANBULL
@@ -1914,7 +1914,7 @@ def_grass_wildmons BURNED_TOWER_B1F
 	db 24, MEOWTH
 	db 25, MAGNEMITE
 	db 24, VOLTORB
-	db 25, NOCTOWL
+	db 25, JIGGLYPUFF
 	db 26, ARIADOS
 	db 26, HAUNTER
 	db 25, MISDREAVUS
@@ -1926,7 +1926,7 @@ def_grass_wildmons BURNED_TOWER_B1F
 	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
 	IF DEF(_GOLD)
 	; morn
-	db 24, PIDGEOTTO
+	db 25, NIDORINA
 	db 24, FEAROW
 	db 25, FARFETCH_D
 	db 26, MILTANK
@@ -1944,7 +1944,7 @@ def_grass_wildmons BURNED_TOWER_B1F
 	ELIF DEF(_SILVER)
 	; morn
 	db 24, FEAROW
-	db 24, PIDGEOTTO
+	db 25, NIDORINA
 	db 25, FARFETCH_D
 	db 26, TAUROS
 	db 26, MILTANK
@@ -1961,7 +1961,7 @@ def_grass_wildmons BURNED_TOWER_B1F
 	ENDC
 	; nite
 	db 24, MEOWTH
-	db 24, RATICATE
+	db 25, KADABRA
 	db 25, NOCTOWL
 	db 26, ARIADOS
 	db 26, HAUNTER
@@ -1977,39 +1977,39 @@ def_grass_wildmons BURNED_TOWER_B1F
 	db 34, FEAROW
 	db 34, RATICATE
 	db 34, FLAAFFY
-	db 36, ARBOK
+	db 36, ARCANINE
 	db 36, PRIMEAPE
 	db 34, AIPOM
 	; day
 	db 34, PIDGEOTTO
 	db 34, FEAROW
 	db 34, RATICATE
-	db 34, FLAAFFY
+	db 36, ELECTABUZZ
 	db 36, ARBOK
 	db 36, PRIMEAPE
-	db 34, AIPOM
+	db 36, SUNFLORA
 	ELIF DEF(_SILVER)
 	; morn
 	db 34, FEAROW
 	db 34, PIDGEOTTO
 	db 34, RATICATE
 	db 34, FLAAFFY
-	db 36, ARBOK
+	db 36, ARCANINE
 	db 36, PRIMEAPE
 	db 34, AIPOM
 	; day
 	db 34, FEAROW
 	db 34, PIDGEOTTO
 	db 34, RATICATE
-	db 34, FLAAFFY
+	db 36, ELECTABUZZ
 	db 36, ARBOK
 	db 36, PRIMEAPE
-	db 34, AIPOM
+	db 36, SUNFLORA
 	ENDC
 	; nite
 	db 34, GOLBAT
 	db 34, RATICATE
-	db 34, NOCTOWL
+	db 34, MAGNETON
 	db 36, ARIADOS
 	db 34, ARBOK
 	db 34, QUAGSIRE
@@ -2022,7 +2022,7 @@ def_grass_wildmons BURNED_TOWER_B1F
 	IF DEF(_GOLD)
 	; morn
 	db 34, FURRET
-	db 34, RATICATE
+	db 36, WIGGLYTUFF
 	db 34, PIDGEOTTO
 	db 34, FEAROW
 	db 34, FARFETCH_D
@@ -2039,7 +2039,7 @@ def_grass_wildmons BURNED_TOWER_B1F
 	ELIF DEF(_SILVER)
 	; morn
 	db 34, FURRET
-	db 34, RATICATE
+	db 36, WIGGLYTUFF
 	db 34, PIDGEOTTO
 	db 34, FEAROW
 	db 34, FARFETCH_D
@@ -2055,7 +2055,7 @@ def_grass_wildmons BURNED_TOWER_B1F
 	db 36, GIRAFARIG
 	ENDC
 	; nite
-	db 34, RATICATE
+	db 34, PERSIAN
 	db 34, GOLBAT
 	db 34, NOCTOWL
 	db 34, ARIADOS
@@ -2068,29 +2068,29 @@ def_grass_wildmons BURNED_TOWER_B1F
 	def_grass_wildmons ROUTE_44
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
-	db 41, PIDGEOT
-	db 41, FEAROW
-	db 42, WEEPINBELL
-	db 43, TANGELA
-	db 43, QUAGSIRE
-	db 42, LICKITUNG
-	db 42, PILOSWINE
+	db 39, PIDGEOT
+	db 39, FEAROW
+	db 40, WEEPINBELL
+	db 41, TANGELA
+	db 41, QUAGSIRE
+	db 40, LICKITUNG
+	db 40, PILOSWINE
 	; day
-	db 41, PIDGEOT
-	db 41, FEAROW
-	db 42, WEEPINBELL
-	db 43, TANGELA
-	db 43, QUAGSIRE
-	db 42, LICKITUNG
-	db 42, PILOSWINE
+	db 39, PIDGEOT
+	db 39, FEAROW
+	db 40, WEEPINBELL
+	db 41, TANGELA
+	db 41, QUAGSIRE
+	db 40, JUMPLUFF
+	db 40, SCIZOR
 	; nite
-	db 41, GOLBAT
-	db 41, RATICATE
-	db 42, GLOOM
-	db 43, NOCTOWL
-	db 43, POLIWHIRL
-	db 42, LICKITUNG
-	db 42, SNEASEL
+	db 39, GOLBAT
+	db 39, RATICATE
+	db 40, GLOOM
+	db 41, NOCTOWL
+	db 41, POLIWHIRL
+	db 40, LICKITUNG
+	db 40, SNEASEL
 	end_grass_wildmons
 
 
@@ -2184,30 +2184,203 @@ def_grass_wildmons BURNED_TOWER_B1F
 	def_grass_wildmons VICTORY_ROAD
 	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
 	; morn
-	db 52, CROBAT
-	db 51, GOLEM
-	db 52, URSARING
-	db 53, STEELIX
-	db 52, DONPHAN
-	db 53, KANGASKHAN
-	db 51, AERODACTYL
+	db 46, CROBAT
+	db 45, GOLEM
+	db 46, URSARING
+	db 47, STEELIX
+	db 46, DONPHAN
+	db 47, KANGASKHAN
+	db 45, AERODACTYL
 	; day
-	db 52, CROBAT
-	db 51, GOLEM
-	db 52, URSARING
-	db 53, STEELIX
-	db 52, DONPHAN
-	db 53, KANGASKHAN
-	db 51, AERODACTYL
+	db 46, CROBAT
+	db 45, GOLEM
+	db 46, URSARING
+	db 47, STEELIX
+	db 46, DONPHAN
+	db 47, MACHAMP
+	db 45, AERODACTYL
 	; nite
-	db 52, CROBAT
-	db 51, PARASECT
-	db 52, MAROWAK
-	db 53, STEELIX
-	db 52, ARIADOS
-	db 53, MISDREAVUS
-	db 51, GENGAR
+	db 46, CROBAT
+	db 45, PARASECT
+	db 46, MAROWAK
+	db 47, STEELIX
+	db 46, ARIADOS
+	db 47, MISDREAVUS
+	db 45, GENGAR
 	end_grass_wildmons
 
+
+	def_grass_wildmons TOHJO_FALLS
+	IF DEF(_GOLD)
+	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	ELIF DEF(_SILVER)
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	ENDC
+	; morn
+	db 46, CROBAT
+	db 46, RATICATE
+	db 46, CROBAT
+	db 45, SLOWBRO
+	db 45, RATICATE
+	db 47, SLOWBRO
+	db 47, SLOWKING
+	; day
+	db 46, CROBAT
+	db 46, RATICATE
+	db 46, CROBAT
+	db 45, SLOWBRO
+	db 45, RATICATE
+	db 47, SLOWBRO
+	db 47, SLOWKING
+	; nite
+	db 46, CROBAT
+	db 46, RATICATE
+	db 46, CROBAT
+	db 45, SLOWBRO
+	db 45, RATICATE
+	db 47, SLOWBRO
+	db 47, SLOWKING
+	end_grass_wildmons
+
+	def_grass_wildmons ROUTE_26
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	IF DEF(_GOLD)
+	; morn
+	db 46, BELLOSSOM
+	db 45, FEAROW
+	db 46, NIDOKING
+	db 46, NIDOQUEEN
+	db 45, DODRIO
+	db 47, SANDSLASH
+	db 47, RAPIDASH
+	; day
+	db 46, VICTREEBEL
+	db 45, FEAROW
+	db 46, NIDOKING
+	db 46, NIDOQUEEN
+	db 45, DODRIO
+	db 47, SANDSLASH
+	db 47, RAPIDASH
+	ELIF DEF(_SILVER)
+	; morn
+	db 46, BELLOSSOM
+	db 45, FEAROW
+	db 46, NIDOQUEEN
+	db 46, NIDOKING
+	db 45, DODRIO
+	db 47, SANDSLASH
+	db 47, RAPIDASH
+	; day
+	db 46, VICTREEBEL
+	db 45, FEAROW
+	db 46, NIDOQUEEN
+	db 46, NIDOKING
+	db 45, DODRIO
+	db 47, SANDSLASH
+	db 47, RAPIDASH
+	ENDC
+	; nite
+	db 46, RATICATE
+	db 45, VILEPLUME
+	db 46, CROBAT
+	db 46, NOCTOWL
+	db 45, ARBOK
+	db 47, QUAGSIRE
+	db 47, NIDOKING
+	end_grass_wildmons
+
+	def_grass_wildmons ROUTE_27
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	IF DEF(_GOLD)
+	; morn
+	db 45, FEAROW
+	db 45, DITTO
+	db 46, ARBOK
+	db 46, SANDSLASH
+	db 46, DODRIO
+	db 47, RAPIDASH
+	db 47, QUAGSIRE
+	; day
+	db 45, FEAROW
+	db 45, DITTO
+	db 46, ARBOK
+	db 46, SANDSLASH
+	db 46, DODRIO
+	db 47, RAPIDASH
+	db 47, QUAGSIRE
+	ELIF DEF(_SILVER)
+	; morn
+	db 45, FEAROW
+	db 45, DITTO
+	db 46, SANDSLASH
+	db 46, ARBOK
+	db 46, DODRIO
+	db 47, RAPIDASH
+	db 47, QUAGSIRE
+	; day
+	db 45, FEAROW
+	db 45, DITTO
+	db 46, SANDSLASH
+	db 46, ARBOK
+	db 46, DODRIO
+	db 47, RAPIDASH
+	db 47, QUAGSIRE
+	ENDC
+	; nite
+	db 45, CROBAT
+	db 45, RATICATE
+	db 46, NOCTOWL
+	db 46, DITTO
+	db 46, QUAGSIRE
+	db 47, ARBOK
+	db 47, SNEASEL
+	end_grass_wildmons
+
+	def_grass_wildmons ROUTE_28
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	IF DEF(_GOLD)
+	; morn
+	db 45, FEAROW
+	db 45, DITTO
+	db 46, ARBOK
+	db 46, SANDSLASH
+	db 46, TANGELA
+	db 47, URSARING
+	db 47, BLISSEY
+	; day
+	db 45, FEAROW
+	db 45, DITTO
+	db 46, ARBOK
+	db 46, SANDSLASH
+	db 46, TANGELA
+	db 47, URSARING
+	db 47, BLISSEY
+	ELIF DEF(_SILVER)
+	; morn
+	db 45, FEAROW
+	db 45, DITTO
+	db 46, SANDSLASH
+	db 46, ARBOK
+	db 46, TANGELA
+	db 47, DONPHAN
+	db 47, BLISSEY
+	; day
+	db 45, FEAROW
+	db 45, DITTO
+	db 46, SANDSLASH
+	db 46, ARBOK
+	db 46, TANGELA
+	db 47, DONPHAN
+	db 47, BLISSEY
+	ENDC
+	; nite
+	db 45, CROBAT
+	db 45, RATICATE
+	db 46, NOCTOWL
+	db 46, DITTO
+	db 46, TANGELA
+	db 47, GENGAR
+	db 47, SNEASEL
+	end_grass_wildmons
 
 	db -1 ; end

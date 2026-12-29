@@ -57,6 +57,8 @@ SpriteAnimFrameData:
 	dw .Frameset_EggHatch4
 	dw .Frameset_GSIntroHoOhLugia
 	dw .Frameset_HeadbuttTree
+	dw .Frameset_MapGold
+	dw .Frameset_MapCrystal
 	assert_table_length NUM_SPRITE_ANIM_FRAMESETS
 
 .Frameset_00:
@@ -83,6 +85,20 @@ SpriteAnimFrameData:
 	oamframe SPRITE_ANIM_OAMSET_RED_WALK_2,  8
 	oamframe SPRITE_ANIM_OAMSET_RED_WALK_1,  8
 	oamframe SPRITE_ANIM_OAMSET_RED_WALK_2,  8, B_OAM_XFLIP
+	oamrestart
+
+.Frameset_MapGold:
+	oamframe SPRITE_ANIM_OAMSET_MAP_GOLD_1, 8
+	oamframe SPRITE_ANIM_OAMSET_MAP_GOLD_2, 8
+	oamframe SPRITE_ANIM_OAMSET_MAP_GOLD_1, 8
+	oamframe SPRITE_ANIM_OAMSET_MAP_GOLD_2, 8, B_OAM_XFLIP
+	oamrestart
+
+.Frameset_MapCrystal:
+	oamframe SPRITE_ANIM_OAMSET_MAP_CRYSTAL_1, 8
+	oamframe SPRITE_ANIM_OAMSET_MAP_CRYSTAL_2, 8
+	oamframe SPRITE_ANIM_OAMSET_MAP_CRYSTAL_1, 8
+	oamframe SPRITE_ANIM_OAMSET_MAP_CRYSTAL_2, 8, B_OAM_XFLIP
 	oamrestart
 
 .Frameset_GSIntroBubble:

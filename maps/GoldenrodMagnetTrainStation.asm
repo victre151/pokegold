@@ -12,43 +12,7 @@ GoldenrodMagnetTrainStationNoopScene:
 	end
 
 GoldenrodMagnetTrainStationOfficerScript:
-	faceplayer
-	opentext
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .MagnetTrainToSaffron
-	writetext GoldenrodMagnetTrainStationOfficerTheTrainHasntComeInText
-	waitbutton
-	closetext
-	end
-
-.MagnetTrainToSaffron:
-	writetext GoldenrodMagnetTrainStationOfficerAreYouComingAboardText
-	yesorno
-	iffalse .DecidedNotToRide
-	checkitem PASS
-	iffalse .PassNotInBag
-	writetext GoldenrodMagnetTrainStationOfficerRightThisWayText
-	waitbutton
-	closetext
-	applymovement GOLDENRODMAGNETTRAINSTATION_OFFICER, GoldenrodMagnetTrainStationOfficerApproachTrainDoorMovement
-	applymovement PLAYER, GoldenrodMagnetTrainStationPlayerApproachAndEnterTrainMovement
-	setval FALSE
-	special MagnetTrain
-	warpcheck
-	newloadmap MAPSETUP_TRAIN
-	end
-
-.PassNotInBag:
-	writetext GoldenrodMagnetTrainStationOfficerYouDontHaveARailPassText
-	waitbutton
-	closetext
-	end
-
-.DecidedNotToRide:
-	writetext GoldenrodMagnetTrainStationOfficerHopeToSeeYouAgainText
-	waitbutton
-	closetext
-	end
+	jumptextfaceplayer GoldenrodMagnetTrainStationClosedText
 
 Script_ArriveFromSaffron:
 	applymovement GOLDENRODMAGNETTRAINSTATION_OFFICER, GoldenrodMagnetTrainStationOfficerApproachTrainDoorMovement
@@ -97,41 +61,9 @@ GoldenrodMagnetTrainStationPlayerLeaveTrainAndEnterStationMovement:
 	turn_head UP
 	step_end
 
-GoldenrodMagnetTrainStationOfficerTheTrainHasntComeInText:
-	text "The train hasn't"
-	line "come in…"
-
-	para "I know! I'll carry"
-	line "the passengers on"
-	cont "my back!"
-
-	para "That won't work."
-	done
-
-GoldenrodMagnetTrainStationOfficerAreYouComingAboardText:
-	text "We'll soon depart"
-	line "for SAFFRON."
-
-	para "Are you coming"
-	line "aboard?"
-	done
-
-GoldenrodMagnetTrainStationOfficerRightThisWayText:
-	text "May I see your"
-	line "rail PASS, please?"
-
-	para "OK. Right this"
-	line "way, sir."
-	done
-
-GoldenrodMagnetTrainStationOfficerYouDontHaveARailPassText:
-	text "Sorry. You don't"
-	line "have a rail PASS."
-	done
-
-GoldenrodMagnetTrainStationOfficerHopeToSeeYouAgainText:
-	text "We hope to see you"
-	line "again!"
+GoldenrodMagnetTrainStationClosedText:
+	text "The MAGNET TRAIN"
+	line "is not operating."
 	done
 
 GoldenrodMagnetTrainStationOfficerArrivedInGoldenrodText:
@@ -145,15 +77,12 @@ GoldenrodMagnetTrainStationOfficerArrivedInGoldenrodText:
 GoldenrodMagnetTrainStationGentlemanText:
 	text "I'm the PRESIDENT."
 
-	para "My dream was to"
-	line "build a train that"
+	para "I dreamed of a"
+	line "train faster than"
+	cont "any #MON."
 
-	para "is faster than any"
-	line "#MON."
-
-	para "It really brings"
-	line "JOHTO much closer"
-	cont "to KANTO."
+	para "Now the train has"
+	line "stopped running."
 	done
 
 GoldenrodMagnetTrainStation_MapEvents:
@@ -162,8 +91,6 @@ GoldenrodMagnetTrainStation_MapEvents:
 	def_warp_events
 	warp_event  8, 17, GOLDENROD_CITY, 5
 	warp_event  9, 17, GOLDENROD_CITY, 5
-	warp_event  6,  5, SAFFRON_MAGNET_TRAIN_STATION, 4
-	warp_event 11,  5, SAFFRON_MAGNET_TRAIN_STATION, 3
 
 	def_coord_events
 	coord_event 11,  6, SCENE_GOLDENRODMAGNETTRAINSTATION_ARRIVE_FROM_SAFFRON, Script_ArriveFromSaffron

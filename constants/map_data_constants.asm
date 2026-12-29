@@ -54,6 +54,7 @@ DEF NUM_MAP_PALETTES EQU const_value
 	const FISHGROUP_QWILFISH
 	const FISHGROUP_REMORAID
 	const FISHGROUP_QWILFISH_NO_SWARM
+	const FISHGROUP_ROUTE_41
 DEF NUM_FISHGROUPS EQU const_value - 1
 
 ; wMapConnections
@@ -116,6 +117,7 @@ DEF JOHTO_FLYPOINT EQU const_value
 	const FLY_LAKE_OF_RAGE
 	const FLY_BLACKTHORN
 	const FLY_MT_SILVER
+	const FLY_INDIGO
 ; kanto
 DEF KANTO_FLYPOINT EQU const_value
 	const FLY_PALLET
@@ -129,7 +131,6 @@ DEF KANTO_FLYPOINT EQU const_value
 	const FLY_SAFFRON
 	const FLY_FUCHSIA
 	const FLY_CINNABAR
-	const FLY_INDIGO
 DEF NUM_FLYPOINTS EQU const_value
 
 DEF MAX_OUTDOOR_SPRITES EQU 11 ; see engine/overworld/overworld.asm

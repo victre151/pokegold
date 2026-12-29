@@ -56,9 +56,24 @@ AzaleaTownRivalBattleScript:
 	closetext
 	setevent EVENT_RIVAL_AZALEA_TOWN
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .Totodile
+	iftrue .PlayerTotodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .Chikorita
+	iftrue .PlayerChikorita
+	readmem wPlayerGender
+	iftrue .SilverChikorita
+	sjump .SilverTotodile
+
+.PlayerTotodile:
+	readmem wPlayerGender
+	iftrue .SilverCyndaquil
+	sjump .SilverChikorita
+
+.PlayerChikorita:
+	readmem wPlayerGender
+	iftrue .SilverTotodile
+	sjump .SilverCyndaquil
+
+.SilverTotodile:
 	winlosstext AzaleaTownRivalWinText, AzaleaTownRivalLossText
 	setlasttalked AZALEATOWN_RIVAL
 	loadtrainer RIVAL1, RIVAL1_2_TOTODILE
@@ -67,7 +82,7 @@ AzaleaTownRivalBattleScript:
 	reloadmapafterbattle
 	sjump .AfterBattle
 
-.Totodile:
+.SilverChikorita:
 	winlosstext AzaleaTownRivalWinText, AzaleaTownRivalLossText
 	setlasttalked AZALEATOWN_RIVAL
 	loadtrainer RIVAL1, RIVAL1_2_CHIKORITA
@@ -76,7 +91,7 @@ AzaleaTownRivalBattleScript:
 	reloadmapafterbattle
 	sjump .AfterBattle
 
-.Chikorita:
+.SilverCyndaquil:
 	winlosstext AzaleaTownRivalWinText, AzaleaTownRivalLossText
 	setlasttalked AZALEATOWN_RIVAL
 	loadtrainer RIVAL1, RIVAL1_2_CYNDAQUIL

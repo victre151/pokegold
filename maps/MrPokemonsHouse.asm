@@ -125,18 +125,38 @@ MrPokemonsHouse_OakScript:
 	setmapscene ELMS_LAB, SCENE_ELMSLAB_MEET_OFFICER
 	specialphonecall SPECIALCALL_ROBBED
 	clearevent EVENT_COP_IN_ELMS_LAB
+	; Gold takes the weak counterpick, leaving Silver the strong one.
+	; Crystal takes the strong counterpick, leaving Silver the weak one.
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .RivalTakesChikorita
+	iftrue .PlayerTotodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .RivalTakesCyndaquil
+	iftrue .PlayerChikorita
+	; Player: Cyndaquil. Silver: Totodile as Chris, Chikorita as Crystal.
+	readmem wPlayerGender
+	iftrue .SilverTakesChikorita
+	sjump .SilverTakesTotodile
+
+.PlayerTotodile:
+	; Silver: Chikorita as Chris, Cyndaquil as Crystal.
+	readmem wPlayerGender
+	iftrue .SilverTakesCyndaquil
+	sjump .SilverTakesChikorita
+
+.PlayerChikorita:
+	; Silver: Cyndaquil as Chris, Totodile as Crystal.
+	readmem wPlayerGender
+	iftrue .SilverTakesTotodile
+	sjump .SilverTakesCyndaquil
+
+.SilverTakesTotodile:
 	setevent EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
 	end
 
-.RivalTakesChikorita:
+.SilverTakesChikorita:
 	setevent EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
 	end
 
-.RivalTakesCyndaquil:
+.SilverTakesCyndaquil:
 	setevent EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
 	end
 

@@ -14,43 +14,7 @@ SaffronMagnetTrainStationNoopScene:
 	end
 
 SaffronMagnetTrainStationOfficerScript:
-	faceplayer
-	opentext
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .MagnetTrainToGoldenrod
-	writetext SaffronMagnetTrainStationOfficerTrainIsntOperatingText
-	waitbutton
-	closetext
-	end
-
-.MagnetTrainToGoldenrod:
-	writetext SaffronMagnetTrainStationOfficerAreYouComingOnBoardText
-	yesorno
-	iffalse .DecidedNotToRide
-	checkitem PASS
-	iffalse .PassNotInBag
-	writetext SaffronMagnetTrainStationOfficerRightThisWayText
-	waitbutton
-	closetext
-	applymovement SAFFRONMAGNETTRAINSTATION_OFFICER, SaffronMagnetTrainStationOfficerApproachTrainDoorMovement
-	applymovement PLAYER, SaffronMagnetTrainStationPlayerApproachAndEnterTrainMovement
-	setval TRUE
-	special MagnetTrain
-	warpcheck
-	newloadmap MAPSETUP_TRAIN
-	end
-
-.PassNotInBag:
-	writetext SaffronMagnetTrainStationOfficerYouDontHaveAPassText
-	waitbutton
-	closetext
-	end
-
-.DecidedNotToRide:
-	writetext SaffronMagnetTrainStationOfficerHopeToSeeYouAgainText
-	waitbutton
-	closetext
-	end
+	jumptextfaceplayer SaffronMagnetTrainStationOfficerTrainIsntOperatingText
 
 Script_ArriveFromGoldenrod:
 	applymovement SAFFRONMAGNETTRAINSTATION_OFFICER, SaffronMagnetTrainStationOfficerApproachTrainDoorMovement
@@ -213,8 +177,6 @@ SaffronMagnetTrainStation_MapEvents:
 	def_warp_events
 	warp_event  8, 17, SAFFRON_CITY, 6
 	warp_event  9, 17, SAFFRON_CITY, 6
-	warp_event  6,  5, GOLDENROD_MAGNET_TRAIN_STATION, 4
-	warp_event 11,  5, GOLDENROD_MAGNET_TRAIN_STATION, 3
 
 	def_coord_events
 	coord_event 11,  6, SCENE_SAFFRONMAGNETTRAINSTATION_ARRIVE_FROM_GOLDENROD, Script_ArriveFromGoldenrod

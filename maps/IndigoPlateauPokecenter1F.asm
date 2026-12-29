@@ -89,9 +89,24 @@ PlateauRivalBattleCommon:
 	closetext
 	setevent EVENT_INDIGO_PLATEAU_POKECENTER_RIVAL
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .Totodile
+	iftrue .PlayerTotodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .Chikorita
+	iftrue .PlayerChikorita
+	readmem wPlayerGender
+	iftrue .SilverChikorita
+	sjump .SilverTotodile
+
+.PlayerTotodile:
+	readmem wPlayerGender
+	iftrue .SilverCyndaquil
+	sjump .SilverChikorita
+
+.PlayerChikorita:
+	readmem wPlayerGender
+	iftrue .SilverTotodile
+	sjump .SilverCyndaquil
+
+.SilverTotodile:
 	; Cyndaquil
 	winlosstext PlateauRivalWinText, PlateauRivalLoseText
 	setlasttalked INDIGOPLATEAUPOKECENTER1F_RIVAL
@@ -101,7 +116,7 @@ PlateauRivalBattleCommon:
 	reloadmapafterbattle
 	sjump PlateauRivalPostBattle
 
-.Totodile:
+.SilverChikorita:
 	winlosstext PlateauRivalWinText, PlateauRivalLoseText
 	setlasttalked INDIGOPLATEAUPOKECENTER1F_RIVAL
 	loadtrainer RIVAL2, RIVAL2_2_CHIKORITA
@@ -110,7 +125,7 @@ PlateauRivalBattleCommon:
 	reloadmapafterbattle
 	sjump PlateauRivalPostBattle
 
-.Chikorita:
+.SilverCyndaquil:
 	winlosstext PlateauRivalWinText, PlateauRivalLoseText
 	setlasttalked INDIGOPLATEAUPOKECENTER1F_RIVAL
 	loadtrainer RIVAL2, RIVAL2_2_CYNDAQUIL
